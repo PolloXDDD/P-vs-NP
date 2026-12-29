@@ -55,3 +55,12 @@ El [decisor de 25 estados](PvsNP/Tree/Deterministic/Machine.lean) trabaja con la
 | [Segunda pasada](PvsNP/Tree/Deterministic/Replay.lean) | como máximo 4s+2 |
 
 Cuando hay delimitador, n = 3s+3+d. La suma es 10s+3d+10, a lo sumo ⌊10n/3⌋. [`time_bound`](PvsNP/Tree/Deterministic/Correct.lean) prueba un máximo global de max(3, ⌊10n/3⌋) para cualquier palabra. La definición de P admite la cota más simple 4(n+1).
+
+## Dónde se agota el método de recuento
+
+[Barrier.lean](PvsNP/Barrier.lean) da dos comprobaciones independientes del árbol.
+
+1. Con un prefijo de t bits y r pasos restantes, si 6r ≥ t la cota de vistas ya es al menos 2^t. Esto se deduce de 2^6 ≤ 3^4. Hay como máximo 2^t prefijos binarios distintos. Por ello, si el tiempo total es al menos 7n/6, el recuento bruto anterior no basta para forzar una colisión. El factor 7/6 es una condición suficiente para detectar la limitación, sin pretensión de optimalidad.
+2. Una máquina de dos estados avanza una celda cada dos pasos y rechaza al llegar al blanco. Tras t transiciones, su cabeza está en la mitad del prefijo. Si t ≤ 2r+1, la ventana contiene el prefijo completo. Incluso entre las vistas realmente alcanzadas la aplicación es inyectiva, aunque el lenguaje sea vacío.
+
+Contar vistas distintas no basta para deducir cuánto trabajo realiza una máquina para decidir un lenguaje. Esta limitación se refiere a la cota y a la definición de vista usadas aquí.
