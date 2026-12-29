@@ -6,3 +6,4 @@ import PvsNP.Diagonal
 import PvsNP.Lookup.Dictionary
 import PvsNP.Lookup.LowerBound
 import PvsNP.Tree.LowerBound
+import PvsNP.Tree.Deterministic.Correct

@@ -35,3 +35,23 @@ $$2^k \le 2k + 8r + 10.$$
 Para k ≥ 12 y r = k+3+⌊n/128⌋ la desigualdad es imposible. [`hard_query`](PvsNP/Tree/LowerBound.lean) garantiza que el fallo ocurre en una entrada bien formada. Para cada máquina fija hay infinitos niveles que cumplen los requisitos.
 
 La conclusión se refiere al presupuesto indicado. Para excluir P habría que descartar todos los presupuestos polinómicos para un único lenguaje de NP.
+
+## Control del resultado mediante un decisor sin certificado
+
+**El lenguaje del árbol pertenece a P.** [`lower_bound_inside_p`](PvsNP/Tree/Deterministic/Correct.lean) reúne esta conclusión y la cota inferior en el mismo enunciado. El resultado descarta este candidato para separar P y NP.
+
+El [decisor de 25 estados](PvsNP/Tree/Deterministic/Machine.lean) trabaja con las mismas cintas que el verificador. Hace lo siguiente.
+
+1. Busca el primer delimitador en bloques de tres bits. Si no hay delimitador completo, rechaza.
+2. Copia la consulta hacia la izquierda en celdas alternas de la cinta de trabajo. De este modo, al volver la entrada al inicio, puede comparar el camino desde la raíz con la consulta en el orden correcto.
+3. Desciende y retrocede por el árbol. Guarda en cada celda intermedia un bit que indica si el camino coincidía hasta ese nivel. Al retroceder recupera ese bit. Acepta al encontrar una hoja marcada con una coincidencia de longitud y contenido exactos.
+
+[`split_input` y `accept_iff_found`](PvsNP/Tree/Deterministic/Semantics.lean) y el caso sin delimitador demuestran la equivalencia también en cadenas mal formadas. Así se evita atribuir una cota de tiempo para todo el lenguaje a un algoritmo que solo funcionaría en las instancias prometidas.
+
+| Parte | Coste demostrado |
+| --- | --- |
+| [Localizar el delimitador](PvsNP/Tree/Deterministic/FirstPass.lean) tras s bloques | 3s+3 |
+| [Copiar y volver](PvsNP/Tree/Deterministic/FirstPass.lean) con una consulta de longitud d | 2d+n+2 |
+| [Segunda pasada](PvsNP/Tree/Deterministic/Replay.lean) | como máximo 4s+2 |
+
+Cuando hay delimitador, n = 3s+3+d. La suma es 10s+3d+10, a lo sumo ⌊10n/3⌋. [`time_bound`](PvsNP/Tree/Deterministic/Correct.lean) prueba un máximo global de max(3, ⌊10n/3⌋) para cualquier palabra. La definición de P admite la cota más simple 4(n+1).

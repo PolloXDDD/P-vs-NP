@@ -8,6 +8,8 @@
 
 [La versión con árboles](TREE.md) comparte prefijos y da una diferencia proporcional a la longitud de la entrada. Un verificador termina en n+1 pasos, mientras que cualquier decisor sin certificado falla con n+⌊n/128⌋ pasos en entradas arbitrariamente largas. [`separation_at_fixed_rate`](PvsNP/Tree/LowerBound.lean) contiene el enunciado exacto.
 
+**El lenguaje del árbol está en P.** Un [decisor de 25 estados](PvsNP/Tree/Deterministic/Correct.lean) verifica la cota superior max(3, ⌊10n/3⌋) sin certificado y en el mismo modelo. Esto delimita lo que demuestra la diferencia anterior.
+
 [El problema del diccionario](LOOKUP.md) tiene un verificador de diez estados que siempre para en n+1 pasos. Para cada decisor sin certificado y cada constante c, hay entradas arbitrariamente largas en las que falla con n+c pasos. La [prueba cuantitativa](PvsNP/Lookup/LowerBound.lean) acota la información a la que pueden acceder los cabezales antes de agotar el tiempo. Sigue siendo posible disponer de más tiempo polinómico.
 
 ## Resultados verificados
