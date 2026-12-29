@@ -113,17 +113,28 @@ theorem cofinal_separates (v : Machine) (p b : Bound)
     exact h.refutes (m := m) (d := d) (n := 0) (by omega)
       (by omega) (by omega) (Nat.zero_le _) (fun x _ => dec x)
 
-theorem trial_of_separation {v : Machine} {p b : Bound} {L : Language}
-    (ok : Verifies v p b L) (no : ¬ InP L) (r : Nat) :
-    ∃ t, Trial v.q p b r t := by
-  obtain ⟨xs, _, long, bad⟩ := (outside_iff_defeats L).mp no r r
+theorem works_of_defeats {v : Machine} {p b : Bound} {L : Language}
+    (ok : Verifies v p b L) {r : Nat} (badLevel : Defeats L r) :
+    ∃ t, Works v p b r t := by
+  obtain ⟨xs, _, long, bad⟩ := badLevel r
   have eq : L = Project v p b :=
     funext fun x => propext ((ok.2 x).trans (project_spec v p b x).symm)
-  refine ⟨maxLength xs, v, (Control.mem_pool _ _).mpr (Nat.le_refl _),
+  refine ⟨maxLength xs,
     (halts_iff v p).mp ok.1 _, ?_⟩
   intro m hm
   obtain ⟨x,hx,h⟩ := bad m ((Control.mem_pool _ _).mp hm)
   exact ⟨x, (Prefix.mem_words _ _).mpr (length_le_maxLength hx), long _ hx, eq ▸ h⟩
+
+theorem trial_of_defeats {v : Machine} {p b : Bound} {L : Language}
+    (ok : Verifies v p b L) {r : Nat} (badLevel : Defeats L r) :
+    ∃ t, Trial v.q p b r t := by
+  obtain ⟨t,good⟩ := works_of_defeats ok badLevel
+  exact ⟨t, v, (Control.mem_pool _ _).mpr (Nat.le_refl _), good⟩
+
+theorem trial_of_separation {v : Machine} {p b : Bound} {L : Language}
+    (ok : Verifies v p b L) (no : ¬ InP L) (r : Nat) :
+    ∃ t, Trial v.q p b r t :=
+  trial_of_defeats ok ((outside_iff_defeats _).mp no r)
 
 /-- La uniformidad se concentra en las tres cotas externas. Dentro de
     cada prueba finita se puede variar la tabla completa del verificador. -/

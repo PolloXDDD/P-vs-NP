@@ -10,3 +10,5 @@ import PvsNP.Tree.Deterministic.Correct
 import PvsNP.Barrier
 import PvsNP.BitLanguages
 import PvsNP.FiniteCriterion
+import PvsNP.Uniformity
+import PvsNP.VariableTime

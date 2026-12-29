@@ -60,23 +60,25 @@ theorem distinct_tails {i j : Nat} (h : SameTail (atBit i) (atBit j)) : i = j :=
   have ok := hn (oneBit i n) (by simp [oneBit]; omega)
   exact ((oneBit_spec i j n).mp (ok.mp ((oneBit_spec i i n).mpr rfl))).symm
 
-theorem unique_selector {m : Machine} {p : Bound} {i j a b : Nat}
-    (hi : TailDecides m p (atBit i) a) (hj : TailDecides m p (atBit j) b) : i = j := by
-  apply distinct_tails
+theorem distinct_machines {F : Nat → Language}
+    (different : ∀ i j, SameTail (F i) (F j) → i = j) {m : Machine} {p : Bound} {i j a b : Nat}
+    (hi : TailDecides m p (F i) a) (hj : TailDecides m p (F j) b) : i = j := by
+  apply different
   refine ⟨max a b, fun x hx => ?_⟩
   obtain ⟨u, hu, yu⟩ := hi x (by omega)
   obtain ⟨v, hv, yv⟩ := hj x (by omega)
   have e := Option.some.inj (hu.symm.trans hv)
   rw [yu, yv, e]
 
-/-- Para cualquier cota de estados y cualquier polinomio fijo, hay un bit
-    que ninguna de esas máquinas decide en todas las entradas largas. -/
-theorem outside_pool (r : Nat) (p : Bound) :
+/-- Una familia infinita de lenguajes distintos incluso en entradas largas
+    no cabe en un número fijo de estados con un reloj común. -/
+theorem family_outside_pool (F : Nat → Language)
+    (different : ∀ i j, SameTail (F i) (F j) → i = j) (r : Nat) (p : Bound) :
     ∃ i ≤ (Control.pool r).length, ∀ m : Machine, m.q ≤ r →
-      ∀ n, ¬ TailDecides m p (atBit i) n := by
+      ∀ n, ¬ TailDecides m p (F i) n := by
   classical
   let ms := Control.pool r
-  let Candidate (i : Nat) (m : Machine) := m ∈ ms ∧ ∃ n, TailDecides m p (atBit i) n
+  let Candidate (i : Nat) (m : Machine) := m ∈ ms ∧ ∃ n, TailDecides m p (F i) n
   let pick := fun i => if h : ∃ m, Candidate i m then h.choose else selector i
   apply Classical.byContradiction
   intro all
@@ -96,7 +98,7 @@ theorem outside_pool (r : Nat) (p : Bound) :
     obtain ⟨_, n, h₁⟩ := fit i hi
     obtain ⟨_, t, h₂⟩ := fit j hj
     rw [e] at h₁
-    exact ne (unique_selector h₁ h₂)
+    exact ne (distinct_machines different h₁ h₂)
   have sub : indices.map pick ⊆ ms := by
     intro m hm
     obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hm
@@ -104,6 +106,17 @@ theorem outside_pool (r : Nat) (p : Bound) :
   have h := nd.length_le_of_subset sub
   simp [indices] at h
   omega
+
+theorem unique_selector {m : Machine} {p : Bound} {i j a b : Nat}
+    (hi : TailDecides m p (atBit i) a) (hj : TailDecides m p (atBit j) b) : i = j :=
+  distinct_machines (F := atBit) (fun _ _ => distinct_tails) hi hj
+
+/-- Para cualquier cota de estados y cualquier polinomio fijo, hay un bit
+    que ninguna de esas máquinas decide en todas las entradas largas. -/
+theorem outside_pool (r : Nat) (p : Bound) :
+    ∃ i ≤ (Control.pool r).length, ∀ m : Machine, m.q ≤ r →
+      ∀ n, ¬ TailDecides m p (atBit i) n :=
+  family_outside_pool atBit (fun _ _ => distinct_tails) r p
 
 theorem reversed_long_tests (r : Nat) :
     ∃ i, Decides (selector i) linear (atBit i) ∧ InNP (atBit i) ∧ Defeats (atBit i) r := by

@@ -25,3 +25,17 @@ Fijados esos cinco parámetros, `Trial` pregunta si hay alguna tabla de un verif
 **De las pruebas a la separación.** La tabla del verificador puede cambiar entre niveles. Como hay finitas tablas posibles, alguna sirve a niveles arbitrariamente altos. Para esa tabla, toda entrada con su certificado acaba estando cubierta por la condición de parada. Cada decisor polinómico queda cubierto por algún nivel suficientemente alto en el que la tabla funciona. Por tanto esa misma tabla define un lenguaje en NP fuera de P.
 
 La segunda dirección aplica dos veces la idea de [pasar de condiciones locales a una afirmación global](GLN.md#de-condiciones-finitas-a-una-sola-máquina). El teorema no suministra cotas externas que funcionen para todo r. Tampoco permite reemplazar todos los niveles por una colección finita de experimentos.
+
+## Qué cambia al mover una cota dentro de «para todo r»
+
+| Único recurso que se permite variar | Resultado verificado |
+| --- | --- |
+| Estados del verificador | [`variable_states`](PvsNP/Uniformity.lean) satisface cada nivel con un lenguaje en P que solo lee un bit. El reloj se mantiene lineal y la longitud máxima del certificado es cero. |
+| Longitud del certificado | [`variable_certificate`](PvsNP/Uniformity.lean) usa exactamente la misma máquina de un estado y reloj lineal. Le basta variar una constante i que limita la longitud del certificado. Todos los lenguajes obtenidos pertenecen a P. |
+| Tiempo de verificación | [`varying_time_iff`](PvsNP/VariableTime.lean) caracteriza esta versión mediante una sola máquina que termina en todo par de palabras y cuya proyección con certificados acotados queda fuera de P. La terminación por sí sola no asegura un reloj polinómico común. |
+
+En la segunda fila, el lector acepta si ve un uno antes de que termine el certificado. El contenido del certificado es irrelevante. Al permitir longitud máxima i, el lenguaje pregunta si hay un uno entre los primeros i bits de la entrada. Dos valores distintos de i producen respuestas diferentes incluso sobre entradas arbitrariamente largas. Una tabla fija de decisión con un reloj fijo solo puede representar uno de estos comportamientos a partir de cierta longitud. Una familia suficientemente grande deja por tanto una posición sin cubrir. [El decisor `checkFirst`](PvsNP/Uniformity.lean) resuelve cada caso fijo contando hasta i en su control.
+
+En la tercera fila, el sentido inverso usa que toda lista finita de ejecuciones terminadas tiene un máximo de tiempo. Ese máximo sirve como reloj constante **para ese nivel**. Hacerlo depender del nivel cambia el enunciado. Conservar una cota polinómica común es precisamente lo que permite aplicar [`polynomial_clock`](PvsNP/VariableTime.lean).
+
+Estas variantes ponen a prueba el enunciado. No prueban que una de las dos respuestas al problema abierto sea la correcta.
