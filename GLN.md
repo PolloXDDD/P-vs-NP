@@ -20,3 +20,20 @@ El [README](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae
 Una correspondencia matemática puede preservar una propiedad sin dar una forma eficiente de calcular los objetos correspondientes. Incluso la identidad entre dos conjuntos de objetos puede alterar las medidas de tamaño si se cambia la codificación. Por ejemplo, el entero 2^k necesita k+1 dígitos binarios y 2^k marcas unarias. Una cota lineal en las marcas sería exponencial en los dígitos.
 
 La lección reutilizable es especificar la relación entre modelos y probar por separado qué conserva. En complejidad interesa la respuesta **y** el tiempo en función de la longitud de entrada. Ninguna de las declaraciones examinadas proporciona esa comparación para P y NP. El ejemplo de las codificaciones tampoco separa las clases.
+
+## Inventario reproducible
+
+[Salida completa](inventory.txt) · [Script en Python](tools/inventory.py)
+
+En un árbol limpio de la revisión indicada, el script contó 129 497 archivos Lean. Desde `Results.All` alcanzó 129 496 por importaciones locales, sin incluir `Challenge`. Encontró 516 apariciones de la palabra `sorry` en este último. En los módulos alcanzados no encontró las palabras exactas `sorry`, `admit`, `sorryAx`, `axiom`, `unsafe` o `native_decide`. Los 29 nombres de resultados tienen una declaración aparente en cada lado. Las tres coincidencias con los términos de complejidad buscados son importaciones de `Mathlib.Computability.TuringMachine.Computable`.
+
+Para repetir el análisis desde la raíz de este proyecto, con una copia local de gln que contenga el commit, se puede usar un directorio temporal. La extracción requiere espacio para más de 1 GB de fuentes.
+
+```sh
+tree=$(mktemp -d)
+git -C /ruta/a/gln archive 9924a353b78b2920c20fdf585ae0e302d6206451 | tar -x -C "$tree"
+python3 tools/inventory.py "$tree" > resultado.txt
+diff -u inventory.txt resultado.txt
+```
+
+El script reconoce importaciones habituales y busca texto mediante expresiones regulares. Puede contar comentarios u omitir sintaxis no prevista. No analiza macros, no inspecciona dependencias externas, no compara tipos elaborados y no comprueba axiomas transitivos. La ausencia de una palabra tampoco excluye ideas equivalentes con otros nombres.

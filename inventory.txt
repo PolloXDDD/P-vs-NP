@@ -1,0 +1,36 @@
+comparator: 3858 Results: 29
+Lean files: 129497 reachable: 129496
+unresolved outside Mathlib/Lean/Std/Init: []
+challenge reachable: False
+challenge markers: Counter({'sorry': 516})
+solution markers: []
+complexity matches: 3 ['AbcConjecture.Preliminaries.Tensor.CatZero.CrossPolytopeFlat', 'AbcConjecture.Preliminaries.Tensor.FiniteFieldNets.BitVariables', 'AbcConjecture.Preliminaries.Tensor.ParityComputable.TernaryConstraints']
+Results.words Challenge:37621 Results.Main:111
+Results.cusp_forms_are_covers Challenge:37627 Results.Main:122
+Results.ramanujan_selberg Challenge:37630 Results.Main:127
+Results.riemann_hypothesis_standard_and_pairs Challenge:37634 Results.Main:132
+Results.base_change_induction_strong_artin Challenge:37639 Results.Main:139
+Results.purity_and_riemann_hypothesis Challenge:37643 Results.Main:146
+Results.eigenvalue_one_quarter_implies_artin Challenge:37647 Results.Main:152
+Results.cusp_forms_equiv_irreducible_representations Challenge:37650 Results.Main:157
+Results.functoriality_all_representations Challenge:37658 Results.Main:170
+Results.galois_to_automorphic Challenge:37661 Results.Main:174
+Results.riemann_hypothesis_automorphic_and_sato_tate Challenge:37664 Results.Main:178
+Results.automorphic_to_galois Challenge:37672 Results.Main:190
+Results.arithmetic_representations_de_rham Challenge:37677 Results.Main:198
+Results.weight_monodromy_theorem Challenge:37681 Results.Main:203
+Results.artin_type_implies_artin Challenge:37684 Results.Main:208
+Results.weights_zero_one_iff_abelian_varieties Challenge:37686 Results.Main:211
+Results.hasse_weil_smooth_proper Challenge:37692 Results.Main:223
+Results.section_conjecture_theorem Challenge:37699 Results.Main:234
+Results.p_curvature_theorem Challenge:37725 Results.Main:280
+Results.ramanujan Challenge:37730 Results.Main:288
+Results.riemannForMotives Challenge:37732 Results.Main:289
+Results.automorphyOfMotives Challenge:37734 Results.Main:290
+Results.grandRiemann Challenge:37736 Results.Main:291
+Results.eigenvalueOneQuarter Challenge:37738 Results.Main:292
+Results.points_are_zeros_definition Challenge:37753 Results.Definitions:59
+Results.shtukas_definition Challenge:37755 Results.Definitions:62
+Results.periodRings Challenge:37757 Results.Definitions:65
+Results.arthurForm Challenge:37770 Results.Beyond:9
+Results.genericTempered Challenge:37775 Results.Beyond:15
