@@ -25,6 +25,8 @@
 
 ### From local conditions to a global result
 
+**[Finite tableau fields as CNF](ROWS.md).** Executable one-hot and guarded-clause constructors encode each finite snapshot and read-only tape. The row constraints decode to a unique real snapshot, disjoint time rows can share one Boolean assignment, and a polynomial length-selector construction represents exactly the binary certificates within the chosen bound. Explicit clause and literal counts are proved. The remaining operation is the local tick-to-CNF translation.
+
 **[Exact finite computation windows](WINDOW.md).** A radius-T tape window reproduces every result of T transitions of the original three-tape machine. Its padded trace has exactly T+1 rows, and acceptance is equivalent to initial, local adjacency and final constraints on that trace. Lean also proves that unknown certificates can be truncated to at most min(b,T+1) bits for a prescribed size bound b. This prepares a polynomial tableau encoding without enumerating tape contents.
 
 **[Verified circuit-to-3-CNF encoding](CIRCUITS.md).** An executable Tseitin transform for ordered circuits with arbitrary unary/binary Boolean truth tables preserves satisfiability in both directions; each gate adds at most four clauses and twelve literal occurrences. Composing with dense renaming gives a quadratic bound on the concrete bit-language representation and a proven accepting run of the eleven-state SAT verifier. This supplies a component for an eventual bounded-machine-computation reduction, not the full Cook–Levin theorem.

@@ -23,3 +23,6 @@ import PvsNP.CNFParse
 import PvsNP.CNFTrial
 import PvsNP.CircuitCNF
 import PvsNP.Window
+import PvsNP.Clauses
+import PvsNP.RowCNF
+import PvsNP.TapeCNF
