@@ -51,3 +51,14 @@ $$q (2 + 81q)^{27q}.$$
 Se cuenta el estado inicial. El argumento solo necesita que la lista sea exhaustiva. No se requiere que dos tablas distintas reconozcan lenguajes distintos.
 
 Con un índice r que limita el número de estados y el tiempo a r(n+1)^r, [`separation_iff_obstructions`](PvsNP/Compactness.lean) caracteriza la separación. Debe existir **un mismo lenguaje en NP** para el que, para cada r, alguna muestra finita descarte todos los controles de ese nivel. La cota sobre el número de ejemplos no acota la longitud individual de las entradas. El teorema tampoco proporciona por sí solo ese lenguaje.
+
+## Dos formas de invertir los cuantificadores
+
+El proyecto contiene contraejemplos formales a dos atajos en el argumento anterior.
+
+1. **Una máquina por muestra.** [`Prefix.interpolation`](PvsNP/Prefix.lean) almacena como estado el prefijo leído. Hasta longitud N hay 2^(N+1) − 1 prefijos, y se reserva un índice adicional. Para cualquier lenguaje, la máquina decide su truncación en tiempo a lo sumo n+1. Una vez fijada la tabla, las entradas largas se rechazan. Esto prueba que ningún conjunto finito de valores de un lenguaje certifica por sí solo su exclusión de P. La demostración es existencial y no presupone cómo calcular las tablas de un lenguaje arbitrario.
+2. **Un lenguaje por nivel de recursos.** [`Diagonal.swapped_quantifiers`](PvsNP/Diagonal.lean) muestra que para todo r existe un lenguaje en P, y por tanto en NP, que derrota a todas las máquinas con a lo sumo r estados y tiempo r(n+1)^r. Esto es compatible con P = NP.
+
+Para el segundo resultado, la palabra formada por r ceros, un uno e i ceros identifica la máquina i del nivel r. En esa palabra la diagonal invierte la aceptación de la máquina dentro de su presupuesto. Toda máquina polinómica aparece en algún nivel con tiempo suficiente, así que [`Diagonal.outside_p`](PvsNP/Diagonal.lean) descarta P para la diagonal completa. Al truncarla por encima de las palabras del nivel r, se conserva la derrota de ese nivel y se recupera un lenguaje de P.
+
+**El obstáculo sigue siendo la pertenencia a NP de un único lenguaje que supere todos los niveles.** El exponente de la simulación diagonal varía con la entrada. La finitud de cada simulación no da un verificador de exponente fijo.

@@ -19,6 +19,8 @@
 
 [La prueba de compacidad](PvsNP/Compactness.lean) adapta un [argumento de gln](GLN.md#de-condiciones-finitas-a-una-sola-máquina). Con una cota fija de estados y de tiempo, si cada conjunto finito de entradas admite una máquina correcta, una sola máquina funciona para todas las entradas. La condición exacta para separar las clases aparece en `separation_iff_obstructions`. Requiere que un único lenguaje de NP derrote cada nivel de recursos.
 
+El mismo análisis detecta [dos errores de cuantificación](GLN.md#dos-formas-de-invertir-los-cuantificadores). [La diagonal](PvsNP/Diagonal.lean) está fuera de P, pero no se ha probado que esté en NP. Cada truncación finita admite un [decisor de tiempo lineal](PvsNP/Prefix.lean) con una tabla de estados que depende de la truncación.
+
 ### Por qué no basta con borrar el certificado
 
 En [Examples.lean](PvsNP/Examples.lean), `first` acepta cuando el primer bit del certificado vale uno. Para **toda** entrada existe el certificado válido `[true]`, de longitud uno. Con `[]` la misma máquina siempre rechaza. Lean comprueba los dos hechos y también que el lenguaje de todas las cadenas pertenece a P mediante otra máquina.
