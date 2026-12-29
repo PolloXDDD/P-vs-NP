@@ -4,6 +4,10 @@
 
 [Análisis de gln](GLN.md) · [Inventario de sus declaraciones](inventory.txt) · [Diccionario binario](LOOKUP.md) · [Control de axiomas](Audit.lean)
 
+## Una separación con tiempo restringido
+
+[El problema del diccionario](LOOKUP.md) tiene un verificador de diez estados que siempre para en n+1 pasos. Para cada decisor sin certificado y cada constante c, hay entradas arbitrariamente largas en las que falla con n+c pasos. La [prueba cuantitativa](PvsNP/Lookup/LowerBound.lean) acota la información a la que pueden acceder los cabezales antes de agotar el tiempo. Sigue siendo posible disponer de más tiempo polinómico.
+
 ## Resultados verificados
 
 | Declaración | Qué establece |
