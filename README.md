@@ -25,6 +25,8 @@
 
 ### From local conditions to a global result
 
+**[Bounded original-machine acceptance → SAT](COMPUTATION_SAT.md).** The executable CNF compiler is now sound and complete for arbitrary machines, input words, certificate-size bounds, and transition horizons. It combines fixed input, genuine variable-length certificates, all actual transitions, and final acceptance. Its output clause and literal counts are bounded by explicit polynomials; the encoded SAT instance has polynomial output length for every NP verifier in the original model. This formalizes the semantic and size parts of a Cook–Levin construction. The compiler's own transition-time bound is not yet formalized; P vs NP remains open.
+
 **[Exact transition and trace CNF](TRANSITIONS.md).** We encode each real local machine transition by guarded Boolean writes and frame copies, with 27qW³+2 cases for W=2B+1 tape positions. Lean proves the CNF equivalent to the actual tick, including halted padding and window errors, and proves polynomial clause/literal bounds. The combined trace formula is sound and complete for a prescribed read-only tape assignment.
 
 **[Finite tableau fields as CNF](ROWS.md).** Executable one-hot and guarded-clause constructors encode each finite snapshot and read-only tape. The row constraints decode to a unique real snapshot, disjoint time rows can share one Boolean assignment, and a polynomial length-selector construction represents exactly the binary certificates within the chosen bound. Explicit clause and literal counts are proved. The remaining operation is the local tick-to-CNF translation.

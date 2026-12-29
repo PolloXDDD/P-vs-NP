@@ -28,3 +28,5 @@ import PvsNP.RowCNF
 import PvsNP.TapeCNF
 import PvsNP.StepCNF
 import PvsNP.TraceCNF
+import PvsNP.ComputeCNF
+import PvsNP.PolyBounds

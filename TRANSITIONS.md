@@ -58,7 +58,7 @@ where W=2B+1. Setting B=T yields explicit polynomial size in the transition hori
 
 ## Remaining integration
 
-The trace theorem currently takes a correctly represented input and certificate as a premise. The next construction must conjoin the fixed input CNF, variable-length certificate CNF, length-selector and row/trace formulas using a single disjoint variable allocation. Its satisfiability should then be exactly existence of a certificate of length at most b accepted within T transitions, with a polynomial total size bound.
+The trace theorem takes a correctly represented input and certificate as a premise. The subsequent [bounded-computation compiler](COMPUTATION_SAT.md) now conjoins fixed input, variable-length certificate, length selector, and trace formulas using one disjoint variable allocation. Its satisfiability is exactly existence of a certificate of length at most b accepted within T transitions, with a proven polynomial total size bound.
 
 This is the next part of a Cook–Levin-style construction, not a proof of either answer to P vs NP. Even after polynomial output size is established, a formal transition-count analysis of the reduction compiler in the original machine model remains a separate requirement.
 
