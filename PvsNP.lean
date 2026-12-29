@@ -9,3 +9,4 @@ import PvsNP.Tree.LowerBound
 import PvsNP.Tree.Deterministic.Correct
 import PvsNP.Barrier
 import PvsNP.BitLanguages
+import PvsNP.FiniteCriterion
