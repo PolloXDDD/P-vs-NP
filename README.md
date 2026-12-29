@@ -25,6 +25,8 @@
 
 ### From local conditions to a global result
 
+**[Packed certificates and polynomial cost transport](PACKED.md).** A three-phase machine supports forward certificate readers even after the data ends, by encoding each data bit as a pair and providing a separate blank marker and clock. Lean proves exact simulation, totality for arbitrary tables, and preservation of globally sound forward polynomial verifiers with explicit polynomial certificate expansion. The remaining restriction is the original certificate head: revisiting earlier symbols is not yet supported.
+
 **[Constructively total fuelled verifiers](FUEL.md).** We construct a same-state wrapper using a certificate as a clock, with a proven linear transition budget and no global termination premise on its source. The resulting finite separation test needs no halting-window condition and is monotone in its horizon from the beginning. This is a sufficient strategy, not a solution to the open problem. Effects on arbitrary certificates remain to be addressed.
 
 **[New: stabilization of finite trials](STABILIZATION.md).** For a fixed verifier budget, we prove the existence of a uniform halting horizon and characterize when a row of finite trials becomes permanently true or false. Separation is equivalent to some budget having an eventually true tail in every row; equality is equivalent to every budget having an entirely empty tail of levels. These equivalences do not yet decide P vs NP.
