@@ -18,3 +18,6 @@ import PvsNP.Fuelled
 
 import PvsNP.Packed
 import PvsNP.CNF
+import PvsNP.CNFRename
+import PvsNP.CNFParse
+import PvsNP.CNFTrial

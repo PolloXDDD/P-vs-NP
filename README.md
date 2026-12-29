@@ -25,6 +25,8 @@
 
 ### From local conditions to a global result
 
+**[Exact CNF transport and a fixed-verifier separation test](CNF_TRANSPORT.md).** The executable dense renumbering preserves satisfiability and yields an output of at most (2L+4)L+C bits for L literal occurrences and C clauses, with L-bit certificates. We also prove that every accepted input is a canonical encoding of a satisfiable CNF. A single decidable finite obstruction predicate for this fixed 11-state verifier characterizes nonmembership of its language in P; success at all resource levels would separate P from NP. No such all-level success is established.
+
 **[Concrete CNF satisfiability verifier](CNF.md).** We implement an 11-state verifier in the original transition model, prove exact clause semantics, establish a linear transition budget in the explicit unary-return encoding, and prove that the resulting NP language agrees with ordinary CNF satisfiability on canonical encodings. This makes satisfiability concrete without treating a Lean evaluation or an oracle as a machine step.
 
 **[Packed certificates and polynomial cost transport](PACKED.md).** A three-phase machine supports forward certificate readers even after the data ends, by encoding each data bit as a pair and providing a separate blank marker and clock. Lean proves exact simulation, totality for arbitrary tables, and preservation of globally sound forward polynomial verifiers with explicit polynomial certificate expansion. The remaining restriction is the original certificate head: revisiting earlier symbols is not yet supported.

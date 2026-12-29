@@ -44,7 +44,7 @@ The formalization contains:
 - `language_in_np`: the bit-language `LanguageOfCNF` belongs to NP in the original machine model.
 - `language_iff_sat`: for every abstract CNF F, membership of its canonical bit encoding in `LanguageOfCNF` is equivalent to satisfiability over a total function Nat → Bool.
 
-The bit-language is defined by the actual scanner, with a polynomial certificate-size bound; its behavior off canonical encodings has not yet been identified with an independently specified parser. No claim of canonical decoding for every accepted bit string is needed for these theorems.
+The final [parser and renumbering results](CNF_TRANSPORT.md) strengthen this correspondence: every accepted bit string is a canonical encoding of a satisfiable formula. In particular, malformed input cannot enter this NP language.
 
 ## Cost and limits
 
@@ -56,7 +56,7 @@ N = 2*S + 4*L + C
 
 and therefore a verification budget of N+1 table queries. If all indices are at most k, the proven upper bound is (2k+4)L+C+1 queries. This counts the unary return path, not just the logical literals. It is not an O(L) verifier for arbitrarily large binary variable names; in particular, this is not a proof of MUMUP.
 
-For densely numbered variables, k<L, so the encoded length is at most polynomial in the occurrence count and clause count. A formal renumbering and efficient input-representation reduction from binary-index CNF remain separate tasks. A deterministic polynomial-time decider for this bit-language has not been constructed, and membership in NP does not settle P vs NP.
+For densely numbered variables, k<L, so the encoded length is at most polynomial in the occurrence count and clause count. A [formal renumbering](CNF_TRANSPORT.md) now removes dependence on the original variable magnitudes and proves a quadratic output-size bound. Compilation of this transformation from a standard binary input encoding to the exact machine model, with a transition-count bound, remains separate. A deterministic polynomial-time decider for this bit-language has not been constructed, and membership in NP does not settle P vs NP.
 
 ## Verification
 
