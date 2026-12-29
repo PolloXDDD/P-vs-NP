@@ -1,78 +1,78 @@
-# Qué se puede reutilizar de gln
+# What can be reused from gln
 
-Revisión estática de [constantterm/gln en 9924a35](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). No ejecuté Lean, Lake ni el comparador sobre ese proyecto.
+Static review of [constantterm/gln at 9924a35](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451). We did not run Lean, Lake, or the comparator on that project.
 
-## Cómo leerlo
+## How to read the project
 
-El [README](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/README.md) anuncia resultados sobre reciprocidad de Langlands para GLₙ sobre cuerpos de números, Ramanujan, Selberg y otros temas. «Gran unificación de las matemáticas» no identifica un enunciado formal único. Para evaluar una afirmación hay que precisar qué definiciones y cuantificadores usa.
+The [README](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/README.md) announces results on Langlands reciprocity for GLₙ over number fields, Ramanujan, Selberg, and other topics. “Grand unification of mathematics” does not specify a single formal statement. Evaluating a claim requires identifying the definitions and quantifiers involved.
 
-[comparator.json](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/comparator.json) designa `Challenge` como especificación y [Results.All](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/All.lean) como solución. Enumera 3858 nombres, 29 bajo `Results.`, y permite `propext`, `Quot.sound` y `Classical.choice`. Esa configuración expresa lo que se quiere comprobar. Por sí sola no certifica el resultado. Tampoco bastan los `sorry` de la especificación para juzgar los módulos de solución.
+[comparator.json](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/comparator.json) designates `Challenge` as the specification and [Results.All](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/All.lean) as the solution. It lists 3,858 names, 29 under `Results.`, and allows `propext`, `Quot.sound`, and `Classical.choice`. This configuration states what is intended to be checked. It does not by itself certify the result. Nor are occurrences of `sorry` in the specification sufficient to judge the solution modules.
 
-## Un recorrido concreto por la prueba
+## A concrete path through the proof
 
-1. [Ramanujan](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23632) cuantifica sobre representaciones cuspidales unitarias. Pide temperancia, una condición sobre los parámetros correspondientes y norma uno para los elementos de los parámetros de Satake.
-2. [Results.ramanujan_selberg](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L127-L130) extrae esa parte de `models` para datos locales admisibles. ¿Podría ser vacía la condición? [Results.words](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L111-L120) incluye `LLC`, que [exige explícitamente la existencia de esos datos](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8289). Esta observación solo cubre ese antecedente.
-3. [models](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/Main.lean#L14) aplica [glue](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/Steps.lean#L43-L51). El argumento `g` que aporta Ramanujan es `s_grand`.
-4. [s_grand](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/RamanujanGrandRiemann.lean#L25-L39) elige un cuerpo isomorfo y una representación correspondiente. Transfiere unitariedad mediante `l.uni`, usa `H.consequences.ramanujan` en ese modelo y vuelve con `ramL`. Para la norma compara parámetros de Satake. El contenido profundo de esa hipótesis requiere seguir más dependencias. Este recorrido identifica el transporte de la propiedad, sin certificar toda la cadena.
+1. [Ramanujan](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23632) quantifies over unitary cuspidal representations. It requires temperedness, a condition on the corresponding parameters, and norm one for elements of the Satake parameters.
+2. [Results.ramanujan_selberg](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L127-L130) extracts that part of `models` for admissible local data. Could the condition be vacuous? [Results.words](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L111-L120) includes `LLC`, which [explicitly requires the existence of those data](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8289). This observation covers only that antecedent.
+3. [models](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/Main.lean#L14) applies [glue](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/Steps.lean#L43-L51). Its argument `g` supplying Ramanujan is `s_grand`.
+4. [s_grand](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/NumberFields/ReciprocityModels/RamanujanGrandRiemann.lean#L25-L39) chooses an isomorphic field and corresponding representation. It transfers unitarity through `l.uni`, applies `H.consequences.ramanujan` in that model, and transfers back with `ramL`. For the norm it compares Satake parameters. Understanding the deeper content of that hypothesis requires following further dependencies. This path identifies transport of a property without certifying the entire chain.
 
-## Alcance para P frente a NP
+## Scope for P vs NP
 
-Una correspondencia matemática puede preservar una propiedad sin dar una forma eficiente de calcular los objetos correspondientes. Incluso la identidad entre dos conjuntos de objetos puede alterar las medidas de tamaño si se cambia la codificación. Por ejemplo, el entero 2^k necesita k+1 dígitos binarios y 2^k marcas unarias. Una cota lineal en las marcas sería exponencial en los dígitos.
+A mathematical correspondence can preserve a property without providing an efficient method to compute the corresponding objects. Even an identity between two sets of objects may change size measures when the encoding changes. For example, the integer 2^k needs k+1 binary digits and 2^k unary marks. A linear bound in the number of marks would be exponential in the number of binary digits.
 
-La lección reutilizable es especificar la relación entre modelos y probar por separado qué conserva. En complejidad interesa la respuesta **y** el tiempo en función de la longitud de entrada. Ninguna de las declaraciones examinadas proporciona esa comparación para P y NP. El ejemplo de las codificaciones tampoco separa las clases.
+The reusable lesson is to specify the relationship between models and prove separately what it preserves. Complexity concerns both the answer **and** time as a function of input length. None of the declarations examined supplies that comparison for P and NP. The encoding example also does not separate the classes.
 
-## Inventario reproducible
+## Reproducible inventory
 
-[Salida completa](inventory.txt) · [Script en Python](tools/inventory.py)
+[Full output](inventory.txt) · [Python script](tools/inventory.py)
 
-En un árbol limpio de la revisión indicada, el script contó 129 497 archivos Lean. Desde `Results.All` alcanzó 129 496 por importaciones locales, sin incluir `Challenge`. Encontró 516 apariciones de la palabra `sorry` en este último. En los módulos alcanzados no encontró las palabras exactas `sorry`, `admit`, `sorryAx`, `axiom`, `unsafe` o `native_decide`. Los 29 nombres de resultados tienen una declaración aparente en cada lado. Las tres coincidencias con los términos de complejidad buscados son importaciones de `Mathlib.Computability.TuringMachine.Computable`.
+On a clean tree at the indicated revision, the script counted 129,497 Lean files. From `Results.All` it reached 129,496 through local imports, excluding `Challenge`. It found 516 occurrences of the word `sorry` in the latter. In the reached modules, it found no exact occurrences of `sorry`, `admit`, `sorryAx`, `axiom`, `unsafe`, or `native_decide`. The 29 result names have apparent declarations on both sides. The three matches for the complexity terms searched are imports of `Mathlib.Computability.TuringMachine.Computable`.
 
-Para repetir el análisis desde la raíz de este proyecto, con una copia local de gln que contenga el commit, se puede usar un directorio temporal. La extracción requiere espacio para más de 1 GB de fuentes.
+To reproduce the analysis from this project's root, using a local copy of gln containing the commit, use a temporary directory. Extraction requires space for more than 1 GB of sources.
 
 ```sh
 tree=$(mktemp -d)
-git -C /ruta/a/gln archive 9924a353b78b2920c20fdf585ae0e302d6206451 | tar -x -C "$tree"
-python3 tools/inventory.py "$tree" > resultado.txt
-diff -u inventory.txt resultado.txt
+git -C /path/to/gln archive 9924a353b78b2920c20fdf585ae0e302d6206451 | tar -x -C "$tree"
+python3 tools/inventory.py "$tree" > result.txt
+diff -u inventory.txt result.txt
 ```
 
-El script reconoce importaciones habituales y busca texto mediante expresiones regulares. Puede contar comentarios u omitir sintaxis no prevista. No analiza macros, no inspecciona dependencias externas, no compara tipos elaborados y no comprueba axiomas transitivos. La ausencia de una palabra tampoco excluye ideas equivalentes con otros nombres.
+The script recognizes conventional imports and searches text using regular expressions. It may count comments or miss unexpected syntax. It does not analyze macros, inspect external dependencies, compare elaborated types, or check transitive axiom dependencies. Absence of a word does not exclude equivalent ideas expressed under different names.
 
-## De condiciones finitas a una sola máquina
+## From finite conditions to one machine
 
-Un segundo argumento sí permite formular un teorema directamente sobre el modelo de este repositorio. En [`exists_smul`, líneas 55–67](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/IntegralRepresentations/InducedCharacter.lean#L55-L67) se busca un elemento de un grupo compacto que cumpla simultáneamente una condición por cada elemento de un anillo. `exists_coeff` empaqueta un conjunto finito de condiciones en los coeficientes de un polinomio. La compacidad permite extraer un solo elemento que cumple todas.
+In [`exists_smul`, lines 55–67](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/IntegralRepresentations/InducedCharacter.lean#L55-L67), the goal is an element of a compact group simultaneously satisfying a condition for each element of a ring. `exists_coeff` packages finitely many conditions in polynomial coefficients. Compactness extracts a single element satisfying all conditions.
 
-En [Compactness.lean](PvsNP/Compactness.lean) el candidato es el control de una máquina. Cada entrada impone que el candidato pare a tiempo y dé la respuesta correcta. Al acotar los estados hay finitos controles y podemos demostrar el paso de intersección sin topología. Si cada candidato falla, basta elegir una entrada fallida por candidato para obtener una muestra finita que los descarta a todos.
+In [Compactness.lean](PvsNP/Compactness.lean), the candidate is a machine control. Each input requires the candidate to halt in time and give a correct answer. Bounding states gives finitely many controls, so the intersection step can be proved without topology. If each candidate fails, selecting a failed input for each produces a finite sample ruling them all out.
 
-[FiniteControl.lean](PvsNP/FiniteControl.lean) prueba la cobertura de la lista para el alfabeto real de la máquina. Hay tres símbolos en cada cinta, luego 27 lecturas por estado. Podemos parar con dos respuestas o elegir un estado siguiente, un símbolo para escribir y tres movimientos. Para q estados el tamaño de la lista es
+[FiniteControl.lean](PvsNP/FiniteControl.lean) proves coverage of the enumeration for the machine's actual alphabet. There are three symbols per tape and hence 27 possible readings per state. The machine can halt with one of two answers or choose a next state, a symbol to write, and three moves. For q states, the list length is
 
-$$q (2 + 81q)^{27q}.$$
+$$q(2+81q)^{27q}.$$
 
-Se cuenta el estado inicial. El argumento solo necesita que la lista sea exhaustiva. No se requiere que dos tablas distintas reconozcan lenguajes distintos.
+This includes the initial state. The argument needs only an exhaustive list, not that different tables recognize different languages.
 
-Con un índice r que limita el número de estados y el tiempo a r(n+1)^r, [`separation_iff_obstructions`](PvsNP/Compactness.lean) caracteriza la separación. Debe existir **un mismo lenguaje en NP** para el que, para cada r, alguna muestra finita descarte todos los controles de ese nivel. La cota sobre el número de ejemplos no acota la longitud individual de las entradas. El teorema tampoco proporciona por sí solo ese lenguaje.
+With an index r bounding both the number of states and time by r(n+1)^r, [`separation_iff_obstructions`](PvsNP/Compactness.lean) characterizes separation. There must exist **one and the same language in NP** such that, for every r, some finite sample rules out every control at that level. The number of examples does not bound the individual lengths of inputs. The theorem itself does not provide such a language.
 
-## Dos formas de invertir los cuantificadores
+## Two ways to reverse the quantifiers
 
-El proyecto contiene contraejemplos formales a dos atajos en el argumento anterior.
+The project contains formal counterexamples to two shortcuts in the preceding argument.
 
-1. **Una máquina por muestra.** [`Prefix.interpolation`](PvsNP/Prefix.lean) almacena como estado el prefijo leído. Hasta longitud N hay 2^(N+1) − 1 prefijos, y se reserva un índice adicional. Para cualquier lenguaje, la máquina decide su truncación en tiempo a lo sumo n+1. Una vez fijada la tabla, las entradas largas se rechazan. Esto prueba que ningún conjunto finito de valores de un lenguaje certifica por sí solo su exclusión de P. La demostración es existencial y no presupone cómo calcular las tablas de un lenguaje arbitrario.
-2. **Un lenguaje por nivel de recursos.** [`Diagonal.swapped_quantifiers`](PvsNP/Diagonal.lean) muestra que para todo r existe un lenguaje en P, y por tanto en NP, que derrota a todas las máquinas con a lo sumo r estados y tiempo r(n+1)^r. Esto es compatible con P = NP.
+1. **One machine per sample.** [`Prefix.interpolation`](PvsNP/Prefix.lean) stores the prefix already read in its state. Up to length N there are 2^(N+1) − 1 prefixes, with one additional reserved index. For any language, the machine decides its truncation in at most n+1 steps. Once the table is fixed, longer inputs are rejected. Thus no finite set of language values by itself certifies exclusion from P. The proof is existential and does not assume a method to compute tables for arbitrary languages.
+2. **One language per resource level.** [`Diagonal.swapped_quantifiers`](PvsNP/Diagonal.lean) shows that for every r there exists a language in P, and therefore in NP, defeating every machine with at most r states and budget r(n+1)^r. This is compatible with P = NP.
 
-Para el segundo resultado, la palabra formada por r ceros, un uno e i ceros identifica la máquina i del nivel r. En esa palabra la diagonal invierte la aceptación de la máquina dentro de su presupuesto. Toda máquina polinómica aparece en algún nivel con tiempo suficiente, así que [`Diagonal.outside_p`](PvsNP/Diagonal.lean) descarta P para la diagonal completa. Al truncarla por encima de las palabras del nivel r, se conserva la derrota de ese nivel y se recupera un lenguaje de P.
+For the second result, the word with r zeros, a one, and i zeros identifies machine i at level r. On that word the diagonal reverses the machine's acceptance within its budget. Every polynomial-time machine appears at some level with sufficient time, so [`Diagonal.outside_p`](PvsNP/Diagonal.lean) excludes P for the full diagonal. Truncating above the words at level r preserves the defeat of that level and recovers a language in P.
 
-**El obstáculo sigue siendo la pertenencia a NP de un único lenguaje que supere todos los niveles.** El exponente de la simulación diagonal varía con la entrada. La finitud de cada simulación no da un verificador de exponente fijo.
+**The obstacle remains the NP membership of one language defeating all levels.** The exponent of the diagonal simulation varies with the input. Finiteness of each simulation does not provide a fixed-exponent verifier.
 
-## Descartar excepciones finitas
+## Disregarding finite exceptions
 
-En [`cusp_eq_of_satake_eventually_eq`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/AutomorphicForms/ModelComparison/StrongMultiplicityOne.lean#L15-L24) una coincidencia fuera de un conjunto finito de lugares lleva a una conclusión global para ciertas formas cuspidales. La analogía que se puede demostrar para lenguajes es más débil. Si dos lenguajes coinciden salvo en un conjunto finito de palabras, tienen la misma pertenencia a P y la misma pertenencia a NP. Los lenguajes pueden seguir siendo diferentes.
+In [`cusp_eq_of_satake_eventually_eq`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/AutomorphicForms/ModelComparison/StrongMultiplicityOne.lean#L15-L24), agreement outside a finite set of places yields a global conclusion for certain cuspidal forms. The analogy that can be proved for languages is weaker. If two languages agree except on a finite set of words, they have the same membership in P and NP. They may still be distinct languages.
 
-La construcción de [Splice.lean](PvsNP/Splice.lean) corrige la tabla hasta longitud N. Para entradas más largas vuelve al inicio sin tocar el certificado y reproduce la máquina original, con 2N+2 pasos de preparación. [Cofinite.lean](PvsNP/Cofinite.lean) prueba que se conserva el grado de la cota de tiempo y la cota de longitud del certificado.
+The construction in [Splice.lean](PvsNP/Splice.lean) corrects the table up to length N. On longer inputs it returns to the beginning without touching the certificate and reproduces the original machine, with 2N+2 preparation steps. [Cofinite.lean](PvsNP/Cofinite.lean) proves that the time-bound degree and certificate-length bound are preserved.
 
-Por tanto [`separation_iff_long_tests`](PvsNP/Obstructions.lean) permite exigir que todas las entradas de cada muestra superen cualquier umbral elegido previamente. También se prueba que, de existir un separador, se puede ajustar a cualquier tabla finita sin perder la separación. Esto explica por qué las pruebas experimentales de longitud fija no identifican un separador.
+Consequently, [`separation_iff_long_tests`](PvsNP/Obstructions.lean) permits requiring every input in each sample to exceed an arbitrarily chosen threshold. It also proves that any separator, if it exists, can be adjusted to an arbitrary finite table without losing separation. This explains why fixed-length experiments cannot identify a separator.
 
-### Incluso las muestras largas admiten un falso positivo
+### Even long samples can give a false positive
 
-[`reversed_long_tests`](PvsNP/BitLanguages.lean) permite fijar el nivel r antes de elegir el lenguaje. Basta entonces un lenguaje que pregunta si el bit i de la entrada vale uno, con rechazo si falta. Para una máquina y un reloj fijos, dos posiciones diferentes no pueden describir la misma respuesta en todas las palabras largas. Entre más posiciones que máquinas debe quedar una que ninguna máquina del nivel r decida en todas las entradas largas. Sin embargo, el selector que cuenta hasta i decide este lenguaje en n+1 pasos.
+[`reversed_long_tests`](PvsNP/BitLanguages.lean) allows fixing level r before choosing the language. It suffices to choose a language asking whether input bit i equals one, rejecting if the bit is absent. For a fixed machine and clock, two different positions cannot describe the same answer on all long words. With more positions than machines, one position must remain that no machine at level r decides on every long input. Nevertheless, a selector counting to i decides that language in n+1 steps.
 
-La diferencia está en si i puede crecer con r. Un único i fijo acaba teniendo su propio selector en algún nivel.
+The difference is whether i may grow with r. A single fixed i eventually has its own selector at some level.

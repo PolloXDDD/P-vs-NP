@@ -1,8 +1,7 @@
 import PvsNP.Splice
 
-/-! Las clases de tiempo son invariantes bajo un número finito de cambios.
-    La construcción conserva el grado de la cota y, en NP, el tamaño de
-    certificado. -/
+/-! Time classes are invariant under finitely many changes. The construction
+    preserves the degree of the bound and, in NP, the certificate size. -/
 set_option autoImplicit false
 namespace PvsNP
 
@@ -88,7 +87,7 @@ theorem SameTail.inNP_iff {L K : Language} (h : SameTail L K) : InNP L ↔ InNP 
   · rintro ⟨size, hv⟩; exact ⟨size, h.transfer_certificates hv⟩
   · rintro ⟨size, hv⟩; exact ⟨size, h.symm.transfer_certificates hv⟩
 
-/-- Cualquier candidato que falle solo en entradas acotadas se puede reparar. -/
+/-- Any candidate failing only on bounded-length inputs can be repaired. -/
 theorem outside_iff_arbitrarily_long (L : Language) :
     ¬ InP L ↔ ∀ (m : Machine) (p : Bound) (n : Nat),
       ∃ x : Bits, n < x.length ∧ ¬ CorrectAt m p L x := by

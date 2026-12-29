@@ -1,10 +1,10 @@
 import PvsNP.Obstructions
 
 /-!
-Una caracterización en dos pasos. Al nivel r se comprueba únicamente la
-parada del verificador sobre un conjunto finito, y se permite elegir una
-tabla de verificación distinta para cada nivel. Las cotas externas s, p, b
-permanecen fijas. El predicado interior es decidible.
+A two-step characterization. At level r, verifier halting is checked
+only over a finite set, and a different verifier table may be chosen
+at each level. The outer bounds s, p, b remain fixed.
+The inner predicate is decidable.
 -/
 set_option autoImplicit false
 namespace PvsNP.Criterion
@@ -17,8 +17,8 @@ theorem le_max {l : List Nat} {x : Nat} (hx : x ∈ l) : x ≤ l.foldr max 0 := 
     · subst y; exact Nat.le_max_left _ _
     · exact Nat.le_trans (ih h) (Nat.le_max_right _ _)
 
-/-- Dentro de una lista finita algún candidato sirve para niveles
-    arbitrariamente altos, aunque no se haya elegido siempre el mismo. -/
+/-- In a finite list, one candidate works at arbitrarily high levels,
+    even if different candidates were originally chosen. -/
 theorem cofinal {α : Type} (pool : List α) (works : α → Nat → Prop)
     (h : ∀ n, ∃ a ∈ pool, works a n) :
     ∃ a ∈ pool, ∀ n, ∃ r, n ≤ r ∧ works a r := by
@@ -35,15 +35,15 @@ def Project (v : Machine) (p b : Bound) (x : Bits) : Prop :=
   ∃ w ∈ Prefix.words (b.atSize x.length),
     v.eval x w (p.atSize (x.length + w.length)) = some true
 
-/-- Incluye tanto las pruebas de parada como todos los certificados de
-    todas las palabras usadas para refutar a los decisores. -/
+/-- Includes both halting tests and all certificates for all words
+    used to refute the deciders. -/
 def horizon (b : Bound) (r t : Nat) := max r (max t (b.atSize t))
 
 def Works (v : Machine) (p b : Bound) (r t : Nat) : Prop :=
   HaltOn v p (horizon b r t) ∧ ∀ m ∈ Control.pool r, ∃ x ∈ Prefix.words t, r < x.length ∧
     ¬ CorrectAt m (budget r) (Project v p b) x
 
-/-- Todos los cuantificadores en esta prueba local están acotados por listas. -/
+/-- All quantifiers in this local trial are bounded by lists. -/
 def Trial (s : Nat) (p b : Bound) (r t : Nat) : Prop :=
   ∃ v ∈ Control.pool s, Works v p b r t
 
@@ -136,8 +136,8 @@ theorem trial_of_separation {v : Machine} {p b : Bound} {L : Language}
     ∃ t, Trial v.q p b r t :=
   trial_of_defeats ok ((outside_iff_defeats _).mp no r)
 
-/-- La uniformidad se concentra en las tres cotas externas. Dentro de
-    cada prueba finita se puede variar la tabla completa del verificador. -/
+/-- Uniformity is concentrated in the three outer bounds. Within each
+    finite trial the entire verifier table may vary. -/
 theorem separation_iff_trials :
     ¬ PEqualsNP ↔ ∃ (s : Nat) (p b : Bound), ∀ r, ∃ t, Trial s p b r t := by
   constructor

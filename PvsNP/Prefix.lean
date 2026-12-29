@@ -1,6 +1,6 @@
 import PvsNP.Compactness
 
-/-! Qué se pierde al eliminar la cota uniforme sobre el número de estados. -/
+/-! What is lost by removing the uniform state-count bound. -/
 
 set_option autoImplicit false
 namespace PvsNP
@@ -15,7 +15,7 @@ theorem load_append (u v : Bits) : load (u ++ v) u.length = v.head? := by
 
 namespace Prefix
 
-/-- Palabras de longitud a lo sumo n, incluida la palabra vacía. -/
+/-- Words of length at most n, including the empty word. -/
 def words : Nat → List Bits
   | 0 => [[]]
   | n + 1 => [] :: ((words n).map (false :: ·) ++ (words n).map (true :: ·))
@@ -47,7 +47,7 @@ theorem read_code {u : Bits} {n : Nat} (hu : u.length ≤ n) :
   have seen := List.idxOf_lt_length_iff.mpr ((mem_words u n).mpr hu)
   simp [readState, code, List.getElem?_eq_getElem seen, List.getElem_idxOf seen]
 
-/-- La tabla almacena el prefijo ya leído. Al exceder el límite rechaza. -/
+/-- The table stores the prefix already read and rejects beyond the limit. -/
 abbrev machine (n : Nat) (answer : Bits → Bool) : Machine where
   q := (words n).length + 1
   start := code n []
@@ -87,8 +87,8 @@ theorem eval (n : Nat) (f : Bits → Bool) (x : Bits) :
 
 def truncate (L : Language) (n : Nat) : Language := fun x => x.length ≤ n ∧ L x
 
-/-- Para cada ventana se puede ajustar hasta un lenguaje arbitrario.
-    La tabla depende de la ventana y puede tener tamaño exponencial. -/
+/-- Any arbitrary language can be fitted to each finite window.
+    The table depends on the window and may be exponentially large. -/
 theorem interpolation (L : Language) (n : Nat) :
     ∃ m : Machine, m.q = 2 ^ (n + 1) ∧ Decides m linear (truncate L n) ∧
       Fits m linear L n := by
@@ -108,8 +108,8 @@ theorem truncate_in_p (L : Language) (n : Nat) : InP (truncate L n) := by
   obtain ⟨m, _, h, _⟩ := interpolation L n
   exact ⟨m, linear, h⟩
 
-/-- Toda propiedad certificable por un conjunto finito de valores del
-lenguaje y que excluya a P es vacía. -/
+/-- Every property certified by finitely many language values and
+    excluding P is empty. -/
 theorem no_finite_separator (property : Language → Prop)
     (locality : ∀ L, property L → ∃ xs : List Bits, ∀ K : Language,
       (∀ x ∈ xs, L x ↔ K x) → property K)

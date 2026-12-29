@@ -1,7 +1,7 @@
 import PvsNP.Locality
 
-/-! La vista del decisor al cabo de t transiciones determina todas sus
-    respuestas con r transiciones más, de forma simultánea para cada sufijo. -/
+/-! A decider view after t transitions determines all its answers after
+    r additional transitions, simultaneously for every suffix. -/
 
 set_option autoImplicit false
 namespace PvsNP.Locality
@@ -54,7 +54,7 @@ theorem same_resume (m : Machine) {x y : Bits} {r : Nat} (c d : Cut m.q)
       exact close_append len (close_of_window inp) z
     · exact close_of_window work
 
-/-- La igualdad de las vistas persiste para cualquier consulta posterior. -/
+/-- Equality of views persists for every subsequent query. -/
 theorem same_answer (m : Machine) {x y : Bits} {r : Nat} (len : x.length = y.length)
     (h : observe m r x = observe m r y) (z : Bits) :
     m.eval (x ++ z) [] (x.length + r) = m.eval (y ++ z) [] (y.length + r) := by

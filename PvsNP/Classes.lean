@@ -3,7 +3,7 @@ import PvsNP.Machine
 set_option autoImplicit false
 namespace PvsNP
 
-/-- Cotas de la forma c (n + 1)^k, que incluyen la cota cero. -/
+/-- Bounds of the form c (n + 1)^k, including the zero bound. -/
 structure Bound where
   c : Nat
   k : Nat
@@ -18,7 +18,7 @@ def Decides (m : Machine) (p : Bound) (L : Language) : Prop :=
 
 def InP (L : Language) : Prop := ∃ m p, Decides m p L
 
-/-- El verificador debe parar incluso con certificados demasiado largos. -/
+/-- The verifier must halt even for certificates that are too long. -/
 def Total (m : Machine) (p : Bound) : Prop :=
   ∀ x w : Bits, ∃ b, m.eval x w (p.atSize (x.length + w.length)) = some b
 
@@ -31,7 +31,7 @@ def WithCertificates (size : Bound) (L : Language) : Prop :=
 
 def InNP (L : Language) : Prop := ∃ size, WithCertificates size L
 
-/-- Pregunta abierta para las definiciones anteriores. -/
+/-- The open question for the preceding definitions. -/
 def PEqualsNP : Prop := ∀ L, InP L ↔ InNP L
 
 theorem Decides.verifies {m : Machine} {p : Bound} {L : Language}
@@ -59,7 +59,7 @@ theorem p_subset_np {L : Language} (h : InP L) : InNP L := by
   obtain ⟨m, p, hm⟩ := h
   exact ⟨⟨0, 0⟩, m.blind, p, hm.verifies _⟩
 
-/-- Si la longitud máxima es cero, el único certificado posible es []. -/
+/-- If the maximum length is zero, the only possible certificate is []. -/
 theorem empty_certificate_iff (L : Language) :
     WithCertificates ⟨0, 0⟩ L ↔ InP L := by
   constructor

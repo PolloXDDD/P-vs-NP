@@ -1,44 +1,44 @@
-# Consultas a un diccionario binario
+# Binary dictionary queries
 
-El problema de prueba es distinguir el efecto de un certificado y el de disponer de más tiempo en el modelo de tres cintas de este proyecto. La tarea tiene un verificador explícito de diez estados. En todas las cadenas, incluso fuera del formato, se usa la semántica determinista de [`scan`](PvsNP/Lookup/Verifier.lean) con cuantificación existencial del certificado.
+This test problem distinguishes the effect of a certificate from the effect of allowing more time in the project's three-tape model. It has an explicit ten-state verifier. For every string, including those outside the encoding format, we use the deterministic semantics of [`scan`](PvsNP/Lookup/Verifier.lean) with existential quantification over certificates.
 
-## Codificación
+## Encoding
 
-Cada registro empieza por `10` y cada bit b del registro se escribe `0b`. Tras los registros se escribe `11` y la consulta en orden inverso, sin duplicar sus bits. Por ejemplo, para los registros `0` y `10` y la consulta `10` la entrada es
+Every record starts with `10` and each record bit b is written as `0b`. After the records, write `11` followed by the query in reverse order, without duplicating its bits. For example, for records `0` and `10` and query `10`, the input is
 
 ```text
 10 00 | 10 01 00 | 11 01
 ```
 
-Las barras y los espacios solo muestran el agrupamiento. El certificado `01` selecciona el segundo registro. El verificador coloca los bits seleccionados en una pila y al leer la consulta los retira en orden inverso. Para aceptar deben terminar simultáneamente la pila y la entrada.
+Bars and spaces only indicate grouping. The certificate `01` selects the second record. The verifier pushes selected bits onto a stack and pops them in reverse order while reading the query. Acceptance requires that the stack and input end simultaneously.
 
-- [`run_scan` y `eval_scan`](PvsNP/Lookup/Verifier.lean) relacionan la ejecución física y el analizador para toda entrada y todo certificado. Hay respuesta en como máximo n+1 consultas a la tabla, independientemente de la longitud del certificado.
-- [`scan_take` e `in_np`](PvsNP/Lookup/Verifier.lean) muestran que bastan n bits de certificado y que el lenguaje pertenece a NP en el modelo definido.
-- [`membership`](PvsNP/Lookup/Dictionary.lean) prueba que, en toda entrada codificada, la aceptación equivale a la pertenencia de la palabra consultada a la lista de registros. Incluye registros repetidos, registros vacíos y la lista vacía.
+- [`run_scan` and `eval_scan`](PvsNP/Lookup/Verifier.lean) relate machine execution and the parser for every input and certificate. An answer is obtained in at most n+1 table queries, independently of certificate length.
+- [`scan_take` and `in_np`](PvsNP/Lookup/Verifier.lean) show that n certificate bits suffice and that the language belongs to NP in the defined model.
+- [`membership`](PvsNP/Lookup/Dictionary.lean) proves that on every encoded input, acceptance corresponds to membership of the queried word in the record list. It includes repeated records, empty records, and the empty list.
 
-Esta tarea permite estudiar una cota temporal concreta. Un resultado sobre n+1 pasos no decide qué ocurre con todos los polinomios.
+This task permits investigation of a concrete time bound. A result about n+1 steps does not determine what happens for all polynomials.
 
-## Cota inferior para toda tabla de transición
+## Lower bound for every transition table
 
-[Resultado en Lean](PvsNP/Lookup/LowerBound.lean) · [Familia de entradas](PvsNP/Lookup/Family.lean) · [Localidad](PvsNP/Locality.lean) · [Vistas](PvsNP/Observations.lean)
+[Lean result](PvsNP/Lookup/LowerBound.lean) · [Input family](PvsNP/Lookup/Family.lean) · [Locality](PvsNP/Locality.lean) · [Views](PvsNP/Observations.lean)
 
-Sea una máquina determinista de q estados. Para **cada** k ≥ 10 con 4q ≤ 2^k hay un diccionario y una consulta de longitud total
+Let a deterministic machine have q states. For **each** k ≥ 10 satisfying 4q ≤ 2^k, there is a dictionary and query of total length
 
 $$n=(2k+4)2^k+k+3$$
 
-en los que la máquina sin certificado da una respuesta incorrecta o no se detiene en
+on which the machine without a certificate either answers incorrectly or fails to halt within
 
 $$n+\lfloor 2^k/16\rfloor$$
 
-transiciones. Con k = 10, el resultado cubre cada decisor de hasta 256 estados en alguna entrada de 24 589 bits, con presupuesto de 24 653 pasos. La entrada puede depender del decisor. El verificador siempre responde en 24 590 pasos o menos y la aceptación del lenguaje cuantifica sobre certificados.
+transitions. With k = 10, this covers every decider of at most 256 states on some input of 24,589 bits with a budget of 24,653 steps. The input may depend on the decider. The verifier always answers in at most 24,590 steps, and acceptance of the language quantifies over certificates.
 
-### Demostración
+### Proof
 
-1. Para cada clave de k bits hay un registro con un bit de presencia y la clave. Se consulta la palabra cuyo primer bit vale uno seguida de la clave. Los 2^(2^k) vectores de presencia generan diccionarios de igual longitud t = (2k+4)2^k, distinguibles por consultas de k+3 bits.
-2. El cabezal de entrada empieza en la posición cero. En las primeras t transiciones solo puede leer posiciones menores que t. Si quedan r pasos, importa como máximo una ventana de radio r alrededor de cada cabezal. La cinta del certificado permanece en blanco. Esto permite movimientos en ambas direcciones y escrituras en toda la cinta de trabajo.
-3. Una vista incluye un posible resultado de parada o bien el estado, la posición de entrada y las dos ventanas. La posición absoluta del cabezal de trabajo se elimina por simetría de traslación. Hay como máximo 2 + q(2t+1)3^(4r+2) vistas. Dos prefijos de igual longitud con la misma vista darán la misma respuesta para **todo** sufijo común con r pasos restantes.
-4. Si se acierta en todas las consultas, la aplicación que envía vectores de presencia a vistas debe ser inyectiva. [`Covers.cost`](PvsNP/Lookup/LowerBound.lean) deduce 2^k ≤ q+2k+8r+9. Sustituir r = k+3+⌊2^k/16⌋ contradice la desigualdad bajo las hipótesis dadas.
+1. For each k-bit key there is one record containing a presence bit and the key. The query is the word beginning with one followed by the key. The 2^(2^k) presence vectors generate dictionaries of equal length t = (2k+4)2^k, distinguishable by queries of k+3 bits.
+2. The input head begins at position zero. In the first t transitions it can read only positions less than t. If r steps remain, at most a radius-r window around each head matters. The certificate tape stays blank. This allows moves in both directions and writes anywhere on the work tape.
+3. A view includes a possible halting result or the state, input head position, and two windows. The absolute work-head position is eliminated by translation symmetry. There are at most 2 + q(2t+1)3^(4r+2) views. Two equal-length prefixes with the same view give the same answer for **every** common suffix with r steps remaining.
+4. If all queries are answered correctly, the map from presence vectors to views must be injective. [`Covers.cost`](PvsNP/Lookup/LowerBound.lean) obtains 2^k ≤ q+2k+8r+9. Substituting r = k+3+⌊2^k/16⌋ contradicts this inequality under the stated hypotheses.
 
-La construcción adapta el paso de [`SiegelPigeonhole.lean` en gln](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AbelianVarieties/MumfordTate/TateForms/Heights/AuxiliaryFunction/SiegelPigeonhole.lean#L10-L33) que asocia una observación acotada a cada subconjunto. Aquí las observaciones son discretas y se demuestra que su igualdad conserva las respuestas futuras. No hace falta asumir un resultado de teoría de números.
+The construction adapts the step of [`SiegelPigeonhole.lean` in gln](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AbelianVarieties/MumfordTate/TateForms/Heights/AuxiliaryFunction/SiegelPigeonhole.lean#L10-L33) that assigns a bounded observation to each subset. Here the observations are discrete, and we prove that their equality preserves future answers. No number-theoretic result needs to be assumed.
 
-**Alcance.** [`no_constant_overhead`](PvsNP/Lookup/LowerBound.lean) excluye todo presupuesto n+c con c constante. El resultado depende del alfabeto y de la unidad de tiempo del modelo. No excluye 2n ni n², y no es una separación de P y NP.
+**Scope.** [`no_constant_overhead`](PvsNP/Lookup/LowerBound.lean) rules out every budget n+c with constant c. The result depends on the model's alphabet and time unit. It does not rule out 2n or n² and is not a separation of P and NP.

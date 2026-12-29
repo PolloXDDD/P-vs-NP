@@ -1,12 +1,12 @@
 import PvsNP.Prefix
 
-/-! Una diagonal fuera de P y la diferencia entre una familia de lenguajes
-    y un lenguaje uniforme. No hay hipótesis de pertenencia de la diagonal a NP. -/
+/-! A diagonal outside P and the difference between a family of languages
+    and one uniform language. No assumption puts the diagonal in NP. -/
 
 set_option autoImplicit false
 namespace PvsNP.Diagonal
 
-/-- Una palabra distinta por nivel y por posición de la tabla. -/
+/-- A distinct word for every level and table position. -/
 def tag (r i : Nat) : Bits := List.replicate r false ++ true :: List.replicate i false
 
 def parse : Bits → Nat × Nat
@@ -21,7 +21,7 @@ theorem parse_tag (r i : Nat) : parse (tag r i) = (r, i) := by
     have h : tag (r+1) i = false :: tag r i := by simp [tag, List.replicate_succ]
     rw [h, parse, ih]
 
-/-- El tiempo es polinómico para cada r fijo, pero r forma parte de la entrada. -/
+/-- Time is polynomial for each fixed r, but r is part of the input. -/
 def answer (x : Bits) : Bool :=
   let (r, i) := parse x
   match (Control.pool r)[i]? with
@@ -50,16 +50,16 @@ theorem outside_p : ¬ InP language := by
   exact (not_restricted_iff_misses _ _ _).mpr
     ⟨tests r, by simp [tests], fails r⟩ restricted
 
-/-- La diagonal admite aproximaciones lineales para toda ventana finita,
-    aunque ninguna máquina polinómica cubre todas las ventanas. -/
+/-- The diagonal admits linear approximations on every finite window,
+    although no polynomial-time machine covers all windows. -/
 theorem no_unbounded_compactness :
     (∀ n, ∃ m : Machine, Fits m linear language n) ∧ ¬ InP language := by
   refine ⟨fun n => ?_, outside_p⟩
   obtain ⟨m, _, _, fit⟩ := Prefix.interpolation language n
   exact ⟨m, fit⟩
 
-/-- Si se deja elegir el lenguaje *después* del nivel r, incluso P
-    proporciona un contraejemplo a todas las máquinas de ese nivel. -/
+/-- If the language can be chosen *after* level r, even P
+    supplies a counterexample to all machines at that level. -/
 theorem swapped_quantifiers (r : Nat) :
     ∃ L : Language, InP L ∧ InNP L ∧ Misses L r (budget r) (tests r) := by
   let n := maxLength (tests r)

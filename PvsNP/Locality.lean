@@ -1,9 +1,9 @@
 import PvsNP.Compactness
 
 /-!
-Tras leer a lo sumo t símbolos, la parte de una cinta que puede influir en
-las r transiciones siguientes está contenida en una ventana de radio r.
-Todas las máquinas de este archivo son las del modelo original.
+After reading at most t symbols, the part of a tape that can affect the
+next r transitions lies within a window of radius r.
+All machines in this file use the original model.
 -/
 set_option autoImplicit false
 namespace PvsNP.Locality
@@ -53,7 +53,7 @@ theorem run_congr (m : Machine) (x y : Bits) (r : Nat) (c d : Config m.q)
     · rfl
     · exact ih _ _ rfl (inp.shift _) ((work.write _).shift _)
 
-/-- A los t pasos ya se obtuvo la respuesta o se conserva una configuración. -/
+/-- After t steps, either the answer has been obtained or a configuration remains. -/
 inductive Cut (q : Nat) where
   | halt (b : Bool)
   | live (c : Config q)

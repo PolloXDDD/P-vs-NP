@@ -2,8 +2,8 @@ import PvsNP.Cofinite
 import PvsNP.Diagonal
 
 /-!
-Al combinar el argumento de compacidad con la reparación de errores finitos,
-se pueden exigir obstrucciones por encima de cualquier longitud elegida.
+Combining compactness with finite-error repair allows us to require
+obstructions beyond any chosen length threshold.
 -/
 set_option autoImplicit false
 namespace PvsNP
@@ -46,7 +46,7 @@ theorem outside_iff_defeats (L : Language) : ¬ InP L ↔ ∀ r, Defeats L r := 
     obtain ⟨r, m, hm, ok⟩ := (inP_iff_restricted L).mp h
     exact (defeats_iff L r).mp (all r) m hm 0 fun x _ => ok x
 
-/-- El verificador y el lenguaje se fijan ANTES de variar las dos cotas. -/
+/-- Fix the verifier and language BEFORE varying the two bounds. -/
 theorem separation_iff_long_tests :
     ¬ PEqualsNP ↔ ∃ L, InNP L ∧ ∀ r n, LongTests L r n := by
   change ¬ PEqualsNP ↔ ∃ L, InNP L ∧ ∀ r, Defeats L r
@@ -67,7 +67,7 @@ theorem replacePrefix_tail (L K : Language) (n : Nat) :
     SameTail L (replacePrefix L K n) :=
   ⟨n, fun x hx => by simp [replacePrefix, Nat.not_le_of_lt hx]⟩
 
-/-- Si hay un separador, hay uno que coincide con cualquier tabla finita. -/
+/-- If a separator exists, one agrees with any finite table. -/
 theorem separation_iff_dense :
     ¬ PEqualsNP ↔ ∀ (K : Language) (n : Nat),
       ∃ L, InNP L ∧ ¬ InP L ∧ ∀ x : Bits, x.length ≤ n → (L x ↔ K x) := by

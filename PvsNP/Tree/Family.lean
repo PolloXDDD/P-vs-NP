@@ -1,7 +1,7 @@
 import PvsNP.Tree.Encoding
 import PvsNP.Lookup.Family
 
-/-! Árboles binarios completos con un bit por hoja. -/
+/-! Complete binary trees with one bit per leaf. -/
 set_option autoImplicit false
 namespace PvsNP.Tree
 

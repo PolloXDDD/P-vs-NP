@@ -1,9 +1,9 @@
 import PvsNP.Prefix
 
 /-!
-Un verificador de diccionarios sobre bits. La cinta del certificado elige
-un registro. Primero damos la semántica de una pila, luego probamos que
-una máquina del proyecto la implementa en una transición por bit.
+A binary dictionary verifier. The certificate tape selects a record.
+First specify stack semantics, then prove that a machine in this model
+implements them in one transition per bit.
 -/
 
 set_option autoImplicit false
@@ -39,7 +39,7 @@ inductive Command where
   | pop
   | reject
 
-/-- 0b codifica un dato, 10 abre un registro y 11 introduce la consulta. -/
+/-- 0b encodes a data bit, 10 opens a record, and 11 introduces the query. -/
 def command (p : Phase) (b : Bool) (w d : Symbol) : Command :=
   match p with
   | seek => .go (if b then seekMark else seekBit)
@@ -84,7 +84,7 @@ abbrev verifier : Machine where
     | none => .halt (finish p d)
     | some b => instruction p (command p b w d)
 
-/-- Contenido de una cinta a partir de su cabezal, hacia la derecha. -/
+/-- Contents of a tape from its head toward the right. -/
 def Reads (t : Tape) (i : Int) (xs : Bits) : Prop :=
   ∀ j : Nat, t (i + (j : Int)) = xs[j]?
 
@@ -107,8 +107,8 @@ theorem Reads.cert {t : Tape} {i : Int} {xs : Bits} (h : Reads t i xs) (p : Phas
   · subst p; exact h.tail
   · simpa [certMove, restCert, hp, Move.apply] using h
 
-/-- En escritura el cabezal apunta a la primera celda libre. En comparación
-    apunta a la cima y se desplaza hacia la izquierda. -/
+/-- While writing, the head points to the first free cell. During comparison
+    it points to the top of the stack and moves leftward. -/
 def Stores (c : Config 10) (p : Phase) (xs : Bits) : Prop :=
   ∀ j : Nat, c.work (c.head - (if p = checkBits then 0 else 1) - (j : Int)) = xs[j]?
 
@@ -211,15 +211,15 @@ theorem eval_long (x w : Bits) :
   rw [linear_at]
   exact verifier.run_mono x w (n := x.length + 1) (by omega) _ _ (eval_scan x w)
 
-/-- En palabras arbitrarias el analizador fija la semántica. En entradas
-    de diccionario probaremos la especificación independiente de consulta. -/
+/-- For arbitrary words the parser defines the semantics. For dictionary
+    inputs we prove the independent query specification. -/
 def language : Language := fun x =>
   ∃ w : Bits, w.length ≤ x.length ∧ scan seek w [] x = true
 
 def certSize : Bound := ⟨1, 1⟩
 
-/-- Si sobran bits de certificado tras leer toda la entrada, son irrelevantes.
-    Un certificado corto termina en blanco, interpretado como no elegir. -/
+/-- Extra certificate bits after the entire input is read are irrelevant.
+    A short certificate ends in blanks, interpreted as not selecting. -/
 theorem scan_take (x : Bits) (t : Phase) (w stack : Bits) (n : Nat)
     (h : x.length ≤ n) : scan t (w.take n) stack x = scan t w stack x := by
   induction x generalizing n t w stack with

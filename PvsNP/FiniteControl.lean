@@ -1,14 +1,14 @@
 import PvsNP.Classes
 
-/-! El control finito se enumera desde su tabla, sin postular que hay
-finitas máquinas. Las listas grandes sirven para pruebas, no para ejecutarse. -/
+/-! Enumerate finite controls from their tables without postulating that
+    there are finitely many machines. Large lists serve proofs, not execution. -/
 
 set_option autoImplicit false
 namespace PvsNP.Control
 
 variable {α β : Type}
 
-/-- Se asigna un valor de `ys` a cada argumento de `xs`. -/
+/-- Assign a value from `ys` to every argument in `xs`. -/
 def tables [DecidableEq α] (ys : List β) (fallback : β) : List α → List (α → β)
   | [] => [fun _ => fallback]
   | a :: xs => (tables ys fallback xs).flatMap fun f =>

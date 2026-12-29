@@ -1,6 +1,6 @@
 import PvsNP.Tree.Deterministic.Replay
 
-/-! Número exacto de transiciones de la primera pasada y del rebobinado. -/
+/-! Exact transition count for the first pass and rewinding. -/
 set_option autoImplicit false
 namespace PvsNP.Tree.Deterministic
 open State

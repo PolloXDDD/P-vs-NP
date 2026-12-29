@@ -1,6 +1,6 @@
 import PvsNP.Tree.Family
 
-/-! Con prefijos compartidos, la diferencia temporal es proporcional a n. -/
+/-! With shared prefixes, the time difference is proportional to n. -/
 set_option autoImplicit false
 namespace PvsNP.Tree
 open Locality
@@ -102,8 +102,8 @@ theorem infinitely_often (m : Machine) (n₀ : Nat) :
   obtain ⟨x, len, bad⟩ := hard_input m k (by unfold k; omega) (by unfold k at *; omega)
   exact ⟨x, by rw [len, inputSize]; unfold k; omega, bad⟩
 
-/-- Dentro del mismo modelo, el verificador consume a lo sumo n+1
-    transiciones y ningún decisor acierta siempre en n+⌊n/128⌋. -/
+/-- In the same model, the verifier uses at most n+1 transitions
+    and no decider is always correct within n+⌊n/128⌋. -/
 theorem separation_at_fixed_rate :
     (∃ v, Verifies v linear linear language ∧
       ∀ x w : Bits, ∃ b, v.eval x w (x.length + 1) = some b) ∧

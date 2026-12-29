@@ -1,8 +1,8 @@
 import PvsNP.Tree.Deterministic.FirstPass
 import PvsNP.Tree.LowerBound
 
-/-! Decisión sin certificado con la misma cinta de trabajo y el mismo
-    alfabeto que en la cota inferior. -/
+/-! Decision without a certificate, using the same work tape and alphabet
+    as in the lower bound. -/
 set_option autoImplicit false
 namespace PvsNP.Tree.Deterministic
 open State
@@ -39,8 +39,8 @@ theorem eval_missing (ts : List Token) (z x : Bits)
   have no : ¬ language x := by rw [hx]; exact missing_boundary ts [] z hz
   exact ⟨false, first.trans (short_run next hz 0), by simp [no]⟩
 
-/-- La primera pasada, copia, rebobinado y segunda pasada caben en este
-    presupuesto para toda palabra binaria, válida o no. -/
+/-- The first pass, copying, rewinding, and second pass fit this budget
+    for every binary word, whether valid or not. -/
 theorem time_bound (x : Bits) : Answers machine x (max 3 (10*x.length/3)) := by
   rcases split_input x with ⟨ts,b,y,hx⟩ | ⟨ts,z,hz,hx⟩
   · have len : x.length = 3*ts.length + (3+y.length) := by
@@ -56,7 +56,7 @@ theorem decides : Decides machine bound language := by
 
 theorem in_p : InP language := ⟨machine, bound, decides⟩
 
-/-- El mismo lenguaje satisface la cota inferior estricta y pertenece a P. -/
+/-- The same language satisfies the strict lower bound and belongs to P. -/
 theorem lower_bound_inside_p :
     InP language ∧ InNP language ∧
     ∀ m : Machine, ∀ n₀, ∃ x : Bits, n₀ ≤ x.length ∧

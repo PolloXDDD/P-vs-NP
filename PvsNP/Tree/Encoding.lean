@@ -1,6 +1,6 @@
 import PvsNP.Tree.Verifier
 
-/-! Semántica independiente de los árboles completos o no completos. -/
+/-! Independent semantics of complete and incomplete trees. -/
 set_option autoImplicit false
 namespace PvsNP.Tree
 open Stage
@@ -109,8 +109,8 @@ theorem unanswered (p : Bits) : ¬ Accept false s (query p) := by
   rintro ⟨w, hw⟩
   exact Bool.false_ne_true hw
 
-/-- Una consulta sigue la rama izquierda en cero y la derecha en uno.
-    Debe terminar exactamente en una hoja marcada. -/
+/-- A query follows the left branch for zero and right branch for one.
+    It must end exactly at a marked leaf. -/
 theorem membership (t : Data) (p : Bits) :
     language (code t ++ query p) ↔ Path t p := by
   change Accept false [] (code t ++ query p) ↔ _

@@ -2,8 +2,8 @@ import PvsNP.Lookup.Dictionary
 import PvsNP.Observations
 
 /-!
-Con M claves de k bits formamos 2^M diccionarios, todos de la misma longitud.
-La palabra `true :: clave` está presente exactamente cuando su bit vale uno.
+With M k-bit keys we form 2^M dictionaries, all of equal length.
+The word `true :: key` is present exactly when its presence bit is one.
 -/
 set_option autoImplicit false
 namespace PvsNP.Lookup
@@ -114,8 +114,8 @@ theorem dictionary_length {k : Nat} {xs : Bits} (hx : xs.length = 2^k) :
     (by rw [vectors_length, hx]), vectors_length]
   rfl
 
-/-- Todas las consultas tienen k+3 bits. Si dan las mismas respuestas,
-    cada clave tiene el mismo bit de pertenencia. -/
+/-- All queries have k+3 bits. If they yield identical answers,
+    every key has the same membership bit. -/
 theorem distinguish {k : Nat} {xs ys : Bits}
     (hx : xs.length = 2^k) (hy : ys.length = 2^k)
     (same : ∀ key ∈ vectors k,

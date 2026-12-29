@@ -1,7 +1,7 @@
 import PvsNP.Lookup.Verifier
 
-/-! Corrección del verificador en entradas codificadas. La especificación
-    es pertenencia ordinaria a una lista de palabras binarias. -/
+/-! Verifier correctness on encoded inputs. The specification
+    is ordinary membership in a list of binary words. -/
 
 set_option autoImplicit false
 namespace PvsNP.Lookup

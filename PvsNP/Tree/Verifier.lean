@@ -1,9 +1,9 @@
 import PvsNP.Lookup.Dictionary
 
 /-!
-El prefijo contiene instrucciones de tres bits para recorrer un árbol.
-Cada hoja puede congelar la ruta en la cinta de trabajo. Tras el
-delimitador, la máquina compara esa ruta con la consulta.
+The prefix contains three-bit instructions to traverse a tree. Each leaf
+can freeze the path on the work tape. After the delimiter, the machine
+compares the path with the query.
 -/
 set_option autoImplicit false
 namespace PvsNP.Tree
@@ -92,7 +92,7 @@ abbrev verifier : Machine where
   start := encode (.read false start)
   transition := fun s => step (decode s)
 
-/-- La cima está a distancia 1 en lectura y a distancia 0 en comparación. -/
+/-- The stack top is at distance 1 while reading and distance 0 while comparing. -/
 def Stack (c : Config 15) (offset : Int) (xs : Bits) : Prop :=
   ∀ j : Nat, c.work (c.head - offset - (j : Int)) = xs[j]?
 

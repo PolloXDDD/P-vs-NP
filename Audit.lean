@@ -57,8 +57,8 @@ import PvsNP
 #guard_msgs in
 #print axioms PvsNP.Examples.allStrings_in_p
 
-/- Control extensible. Comprueba también los teoremas nuevos sin que el autor
-   tenga que recordar añadir un #print por cada nueva declaración. -/
+/- Extensible audit: check new theorems without requiring the author
+   to add a #print for every new declaration. -/
 open Lean in
 run_cmd do
   let env ← getEnv
@@ -66,11 +66,11 @@ run_cmd do
   let mut count : Nat := 0
   for (name, info) in env.constants do
     if !(`PvsNP).isPrefixOf name then continue
-    if info.isAxiom then throwError "Axioma local encontrado en {name}"
+    if info.isAxiom then throwError "Local axiom found in {name}"
     if !info.isTheorem then continue
     count := count + 1
     for ax in ← collectAxioms name do
       unless allowed.contains ax do
-        throwError "El teorema {name} depende del axioma no permitido {ax}"
-  if count == 0 then throwError "No se encontraron teoremas"
-  logInfo m!"Comprobación de axiomas superada para {count} declaraciones de teorema en PvsNP."
+        throwError "Theorem {name} depends on disallowed axiom {ax}"
+  if count == 0 then throwError "No theorems found"
+  logInfo m!"Axiom audit passed for {count} theorem declarations in PvsNP."

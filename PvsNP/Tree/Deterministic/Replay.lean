@@ -1,7 +1,7 @@
 import PvsNP.Tree.Deterministic.Storage
 
-/-! Segunda pasada. Cada instrucción del recorrido usa a lo sumo cuatro
-    pasos, aunque las escrituras deban ocupar celdas intercaladas. -/
+/-! Second pass. Each traversal instruction uses at most four steps,
+    even when writes must occupy interleaved cells. -/
 set_option autoImplicit false
 namespace PvsNP.Tree.Deterministic
 open State

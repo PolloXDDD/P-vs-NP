@@ -1,14 +1,14 @@
 import PvsNP.BitLanguages
 import PvsNP.FiniteCriterion
 
-/-! Qué falla si se varía una cota externa a la vez. -/
+/-! What fails when one outer bound is varied at a time. -/
 set_option autoImplicit false
 namespace PvsNP.Uniformity
 open BitLanguages Criterion
 open Lookup (Reads reads_load)
 
-/-- Un estado basta para preguntar si hay un 1 durante los primeros
-    |w| bits. El contenido de w es irrelevante. -/
+/-- One state suffices to test for a 1 among the first |w| bits.
+    The contents of w are irrelevant. -/
 abbrev reader : Machine where
   q := 1
   start := 0
@@ -76,7 +76,7 @@ theorem distinct_seen (i j : Nat) (h : SameTail (seen i) (seen j)) : i = j := by
   simp only [seen_oneBit] at a b
   omega
 
-/-- Un decisor que lleva en su estado el número de bits pendientes. -/
+/-- A decider that stores the number of remaining bits in its state. -/
 abbrev checkFirst (i : Nat) : Machine where
   q := i+1
   start := ⟨i,Nat.lt_succ_self _⟩
@@ -109,16 +109,16 @@ theorem seen_decides (i : Nat) : Decides (checkFirst i) linear (seen i) := by
   exact ⟨_, check_run i x x {state := (checkFirst i).start} (reads_load _),
     List.contains_iff_mem.symm⟩
 
-/-- Con tiempo lineal y certificado vacío, dejar crecer solo los estados
-    permite superar cada prueba con un lenguaje de P. -/
+/-- With linear time and an empty certificate, allowing only the state count
+    to grow suffices to pass every trial using a language in P. -/
 theorem variable_states (r : Nat) :
     ∃ i t, InP (atBit i) ∧ Works (selector i).blind linear ⟨0,0⟩ r t := by
   obtain ⟨i, dec, _, fail⟩ := reversed_long_tests r
   obtain ⟨t,good⟩ := works_of_defeats (dec.verifies ⟨0,0⟩) fail
   exact ⟨i,t,⟨_,_,dec⟩,good⟩
 
-/-- Con una sola tabla de un estado y tiempo lineal, dejar variar solo
-    la cota CONSTANTE de certificado también basta para cada nivel. -/
+/-- With one fixed table containing one state and a linear clock, varying
+    only the CONSTANT certificate bound also suffices at every level. -/
 theorem variable_certificate (r : Nat) :
     ∃ i t, InP (seen i) ∧ Works reader linear ⟨i,0⟩ r t := by
   obtain ⟨i, _, fail⟩ := family_outside_pool seen distinct_seen r (budget r)

@@ -2,9 +2,8 @@ import PvsNP.Obstructions
 import PvsNP.Lookup.Verifier
 
 /-!
-Incluso con ejemplos arbitrariamente largos, el orden de los
-cuantificadores sigue siendo imprescindible. Un lenguaje que lee UN bit
-basta si se le permite depender de la cota de estados.
+Even with arbitrarily long examples, quantifier order remains essential.
+A language that reads ONE bit suffices if it may depend on the state bound.
 -/
 set_option autoImplicit false
 namespace PvsNP.BitLanguages
@@ -70,8 +69,8 @@ theorem distinct_machines {F : Nat → Language}
   have e := Option.some.inj (hu.symm.trans hv)
   rw [yu, yv, e]
 
-/-- Una familia infinita de lenguajes distintos incluso en entradas largas
-    no cabe en un número fijo de estados con un reloj común. -/
+/-- An infinite family of languages distinct even on long inputs cannot fit
+    a fixed state count and common clock. -/
 theorem family_outside_pool (F : Nat → Language)
     (different : ∀ i j, SameTail (F i) (F j) → i = j) (r : Nat) (p : Bound) :
     ∃ i ≤ (Control.pool r).length, ∀ m : Machine, m.q ≤ r →
@@ -111,8 +110,8 @@ theorem unique_selector {m : Machine} {p : Bound} {i j a b : Nat}
     (hi : TailDecides m p (atBit i) a) (hj : TailDecides m p (atBit j) b) : i = j :=
   distinct_machines (F := atBit) (fun _ _ => distinct_tails) hi hj
 
-/-- Para cualquier cota de estados y cualquier polinomio fijo, hay un bit
-    que ninguna de esas máquinas decide en todas las entradas largas. -/
+/-- For any state bound and fixed polynomial, there is a bit that none
+    of those machines decides correctly on all long inputs. -/
 theorem outside_pool (r : Nat) (p : Bound) :
     ∃ i ≤ (Control.pool r).length, ∀ m : Machine, m.q ≤ r →
       ∀ n, ¬ TailDecides m p (atBit i) n :=

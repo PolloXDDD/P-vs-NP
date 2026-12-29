@@ -1,9 +1,9 @@
 import PvsNP.FiniteControl
 
 /-!
-Una versión finita del argumento de intersección de `exists_smul` de gln.
-Para refutar una familia finita de candidatos basta un contraejemplo por
-candidato. Las entradas y la propiedad que se exige pueden ser infinitas.
+A finite version of the intersection argument in gln's `exists_smul`.
+Refuting a finite family of candidates requires at most one counterexample
+per candidate. The inputs and required property may be infinite.
 -/
 
 set_option autoImplicit false
@@ -12,7 +12,7 @@ namespace PvsNP
 section
 variable {α β : Type}
 
-/-- Elegimos como máximo una prueba fallida por candidato. -/
+/-- Choose at most one failed test per candidate. -/
 theorem finite_obstruction (candidates : List α) (ok : α → β → Prop)
     (fail : ∀ a ∈ candidates, ∃ x, ¬ ok a x) :
     ∃ tests : List β, tests.length ≤ candidates.length ∧
@@ -44,7 +44,7 @@ theorem finite_compactness (candidates : List α) (ok : α → β → Prop)
 
 end
 
-/-- Tanto agotar el tiempo como dar una respuesta errónea cuentan como fallo. -/
+/-- Both exhausting the clock and answering incorrectly count as failure. -/
 def CorrectAt (m : Machine) (p : Bound) (L : Language) (x : Bits) : Prop :=
   ∃ b, m.eval x [] (p.atSize x.length) = some b ∧ (L x ↔ b = true)
 
@@ -57,7 +57,7 @@ def Restricted (L : Language) (s : Nat) (p : Bound) : Prop :=
 def Misses (L : Language) (s : Nat) (p : Bound) (tests : List Bits) : Prop :=
   ∀ m : Machine, m.q ≤ s → ∃ x ∈ tests, ¬ CorrectAt m p L x
 
-/-- Se conserva una única cota de tiempo y de estados para todas las muestras. -/
+/-- Retain a single time and state bound across all samples. -/
 theorem restricted_iff_tests (L : Language) (s : Nat) (p : Bound) :
     Restricted L s p ↔
       ∀ tests : List Bits, tests.length ≤ (Control.pool s).length →
@@ -109,7 +109,7 @@ theorem restricted_iff_windows (L : Language) (s : Nat) (p : Bound) :
     obtain ⟨m, hs, fit⟩ := h (maxLength tests)
     exact ⟨m, hs, fun x hx => fit x (length_le_maxLength hx)⟩
 
-/-- Un único índice domina simultáneamente estados, coeficiente y grado. -/
+/-- One index bounds the state count, coefficient, and degree simultaneously. -/
 def budget (r : Nat) : Bound := ⟨r, r⟩
 
 theorem dominated (p : Bound) {r : Nat} (hc : p.c ≤ r) (hk : p.k ≤ r) (n : Nat) :
@@ -137,7 +137,7 @@ theorem inP_iff_uniform_windows (L : Language) :
     InP L ↔ ∃ r, ∀ n, ∃ m : Machine, m.q ≤ r ∧ Fits m (budget r) L n := by
   simp only [inP_iff_restricted, restricted_iff_windows]
 
-/-- Para separar las clases hace falta el mismo lenguaje para todos los índices. -/
+/-- Separating the classes requires the same language for every index. -/
 theorem separation_iff_obstructions :
     ¬ PEqualsNP ↔ ∃ L, InNP L ∧ ∀ r, ∃ tests : List Bits,
       tests.length ≤ (Control.pool r).length ∧ Misses L r (budget r) tests := by

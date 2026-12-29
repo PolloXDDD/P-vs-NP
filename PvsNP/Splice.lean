@@ -1,8 +1,8 @@
 import PvsNP.Prefix
 
 /-!
-Sustitución de las respuestas de longitud ≤ N sin tocar el certificado.
-La máquina ampliada usa exactamente el mismo alfabeto que la original.
+Replacing answers of length ≤ N without touching the certificate.
+The enlarged machine uses exactly the same alphabet as the original.
 -/
 
 set_option autoImplicit false

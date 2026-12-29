@@ -3,7 +3,7 @@ import PvsNP.Classes
 set_option autoImplicit false
 namespace PvsNP.Examples
 
-/-- El verificador acepta exactamente cuando el primer bit del certificado es 1. -/
+/-- The verifier accepts exactly when the first certificate bit is 1. -/
 def first : Machine where
   q := 1
   start := 0
@@ -30,12 +30,12 @@ theorem empty_fails : ¬ Decides first one allStrings := by
   rw [hb] at r
   exact Bool.false_ne_true (Option.some.inj (show some false = some true from r))
 
-/-- El fallo anterior solo concierne a una máquina. Otra decide el lenguaje. -/
+/-- The preceding failure concerns only one machine; another decides the language. -/
 theorem allStrings_in_p : InP allStrings := by
   let accept : Machine := ⟨1, 0, fun _ _ _ _ => .halt true⟩
   exact ⟨accept, one, fun _ => ⟨true, rfl, by simp [allStrings]⟩⟩
 
-/-- Simulación de lectura, escritura y desplazamiento. -/
+/-- Simulation of reading, writing, and moving. -/
 def copy : Machine where
   q := 3
   start := 0

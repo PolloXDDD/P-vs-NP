@@ -1,9 +1,8 @@
 import PvsNP.Lookup.Family
 
 /-!
-El principio del palomar se aplica a las vistas, no a las configuraciones
-completas. Una cinta de trabajo ilimitada solo puede aportar los símbolos
-que el cabezal tenga tiempo de visitar.
+Apply the pigeonhole principle to views, not full configurations.
+An unlimited work tape contributes only symbols that the head has time to visit.
 -/
 
 set_option autoImplicit false
@@ -18,8 +17,8 @@ theorem Answers.mono {m : Machine} {x : Bits} {a b : Nat}
   obtain ⟨v, hv, ok⟩ := h
   exact ⟨v, m.run_mono x [] hle _ v hv, ok⟩
 
-/-- Se prueban únicamente estas entradas bien formadas. No se supone
-    que la máquina se comporte bien fuera de esta familia. -/
+/-- Test only these well-formed inputs. No assumption is made about
+    machine behavior outside this family. -/
 def Covers (m : Machine) (k r : Nat) : Prop :=
   ∀ xs : Bits, xs.length = 2^k → ∀ key ∈ vectors k,
     Answers m (dictionary k xs ++ query (true :: key)) (prefixSize k + r)
@@ -80,7 +79,7 @@ theorem capacity_bound (q k r : Nat) :
   rw [Nat.pow_succ 2 (q+2*k+8*r+8)]
   omega
 
-/-- Precio de distinguir todos los diccionarios del nivel k. -/
+/-- Cost of distinguishing all dictionaries at level k. -/
 theorem Covers.cost {m : Machine} {k r : Nat} (h : Covers m k r) :
     2^k ≤ m.q + 2*k + 8*r + 9 := by
   have le := Nat.le_trans h.capacity_required (capacity_bound _ _ _)
@@ -105,8 +104,8 @@ theorem not_covers (m : Machine) (k : Nat) (hk : 10 ≤ k) (hq : 4*m.q ≤ 2^k) 
   unfold extra at necessary
   omega
 
-/-- Para cada tamaño admisible hay una consulta concreta que la máquina
-    no resuelve con n + 2^k/16 pasos. -/
+/-- For every admissible size, there is a concrete query the machine
+    fails to resolve within n + 2^k/16 steps. -/
 theorem hard_query (m : Machine) (k : Nat) (hk : 10 ≤ k) (hq : 4*m.q ≤ 2^k) :
     ∃ xs : Bits, xs.length = 2^k ∧ ∃ key ∈ vectors k,
       ¬ Answers m (dictionary k xs ++ query (true :: key)) (inputSize k + extra k) := by
@@ -127,8 +126,8 @@ theorem hard_input (m : Machine) (k : Nat) (hk : 10 ≤ k) (hq : 4*m.q ≤ 2^k) 
   exact ⟨_, len, by rw [len]; exact bad⟩
 
 
-/-- Ninguna constante aditiva basta. Hay contraejemplos por encima
-    de cualquier umbral de longitud exigido. -/
+/-- No additive constant suffices. Counterexamples occur beyond
+    every required length threshold. -/
 theorem no_constant_overhead (m : Machine) (c n₀ : Nat) :
     ∃ x : Bits, n₀ ≤ x.length ∧ ¬ Answers m x (x.length + c) := by
   let k := 10 + 4*m.q + 16*c + n₀

@@ -1,7 +1,7 @@
 import PvsNP.Tree.Deterministic.Machine
 
-/-! Invariantes de la cinta. La expresión h − 2|s| es el origen fijo
-    de la consulta cuando la pila lógica contiene s. -/
+/-! Tape invariants. The expression h − 2|s| is the fixed query origin
+    when the logical stack contains s. -/
 set_option autoImplicit false
 namespace PvsNP.Tree.Deterministic
 
@@ -52,8 +52,8 @@ theorem Layout.pop {b : Bool} (a : Layout t h q (b :: s)) :
     rw [show h-1-1-1-2*(k : Int) = h-1-2*((k+1 : Nat) : Int) by omega]
     exact a.flags (k+1)
 
-/-- Al copiar de derecha a izquierda, quedan libres todas las celdas
-    hasta la primera celda a la derecha del cabezal, incluida. -/
+/-- While copying from right to left, all cells up to and including
+    the first cell to the right of the head remain free. -/
 structure Copied (t : Tape) (h : Int) (q : Bits) : Prop where
   clear : ∀ i : Int, i ≤ h + 1 → t i = none
   data : ∀ k : Nat, t (h + 2 + 2*k) = q[k]?

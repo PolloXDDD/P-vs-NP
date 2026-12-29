@@ -1,7 +1,7 @@
 import PvsNP.Tree.Encoding
 
-/-! Eliminación del certificado en este lenguaje particular. El formato
-    siguiente describe todas las entradas, incluso las que no son árboles. -/
+/-! Eliminating the certificate for this particular language. The
+    following format describes every input, including non-tree inputs. -/
 set_option autoImplicit false
 namespace PvsNP.Tree.Deterministic
 
@@ -50,7 +50,7 @@ theorem split_input (x : Bits) :
     · exact Or.inr ⟨t :: ts, z, hz, by rw [pack, ht, List.append_assoc, e]; rfl⟩
 termination_by x.length
 
-/-- Especificación determinista en términos de la ruta actual. -/
+/-- Deterministic specification in terms of the current path. -/
 def Found (s y : Bits) : List Token → Prop
   | [] => False
   | .push b :: ts => Found (b :: s) y ts
@@ -113,8 +113,8 @@ theorem missing_boundary (ts : List Token) (s z : Bits) (hz : z.length < 3) :
       rw [bits, mark_step, locked_pack]
       exact fun h => h.elim (ih _) fun p => short_reject s z true hz p.2
 
-/-- La consulta se guarda al revés. El bit indica que la ruta ya recorrida
-    es un prefijo de la consulta almacenada. -/
+/-- Store the query in reverse order. The bit indicates that the path
+    already traversed is a prefix of the stored query. -/
 def agrees (q : Bits) : Bits → Bool
   | [] => true
   | b :: s => agrees q s && q[s.length]? == some b

@@ -1,9 +1,9 @@
 import PvsNP.Tree.Deterministic.Semantics
 
 /-!
-Primera pasada en busca del delimitador. Se copia la consulta hacia la
-izquierda en celdas alternas, se rebobina la entrada y se recorre el árbol.
-Las celdas intermedias guardan un bit de coincidencia por nivel.
+First pass searches for the delimiter. Copy the query leftward into
+alternating cells, rewind the input, and traverse the tree. Intermediate
+cells store a match bit for each level.
 -/
 set_option autoImplicit false
 namespace PvsNP.Tree.Deterministic
@@ -104,7 +104,7 @@ def proceed (x : Bits) (i h : Int) (t : Tape) (n : Nat) : Micro → Option Bool
   | .move s u v => run x s (u.apply i) (v.apply h) t n
   | .write s u v b => run x s (u.apply i) (v.apply h) (writeAt t h b) n
 
-/-- Una instrucción del intérprete corresponde exactamente a una transición. -/
+/-- One interpreter instruction corresponds exactly to one transition. -/
 theorem run_succ (x : Bits) (s : State) (i h : Int) (t : Tape) (n : Nat) :
     run x s i h t (n+1) = proceed x i h t n (delta s (load x i) (t h)) := by
   unfold run

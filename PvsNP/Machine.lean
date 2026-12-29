@@ -1,6 +1,6 @@
 import Std
 
-/-! Máquina determinista con dos cintas de lectura y una de trabajo. -/
+/-! Deterministic machine with two read-only tapes and one work tape. -/
 set_option autoImplicit false
 namespace PvsNP
 
@@ -44,7 +44,7 @@ def Config.advance {q : Nat} (c : Config q) (s : Fin q) (b : Symbol)
 
 namespace Machine
 
-/-- Cada consulta a la tabla, incluso la de parada, consume una unidad. -/
+/-- Each table query, including the halting query, consumes one unit. -/
 def run (m : Machine) (x w : Bits) : Nat → Config m.q → Option Bool
   | 0, _ => none
   | n + 1, c =>
@@ -55,7 +55,7 @@ def run (m : Machine) (x w : Bits) : Nat → Config m.q → Option Bool
 def eval (m : Machine) (x w : Bits) (fuel : Nat) : Option Bool :=
   m.run x w fuel { state := m.start }
 
-/-- Una vez obtenida la respuesta, ampliar el presupuesto no la cambia. -/
+/-- Once an answer is obtained, increasing the budget does not change it. -/
 theorem run_mono (m : Machine) (x w : Bits) {n t : Nat} (h : n ≤ t)
     (c : Config m.q) (b : Bool) (r : m.run x w n c = some b) :
     m.run x w t c = some b := by
@@ -70,7 +70,7 @@ theorem run_mono (m : Machine) (x w : Bits) {n t : Nat} (h : n ≤ t)
       · exact r
       · exact ih (Nat.le_of_succ_le_succ h) _ r
 
-/-- La segunda cinta se interpreta siempre como una cinta en blanco. -/
+/-- Interpret the second tape as blank throughout execution. -/
 abbrev blind (m : Machine) : Machine :=
   { m with transition := fun s a _ d => m.transition s a none d }
 

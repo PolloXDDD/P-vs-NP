@@ -1,8 +1,8 @@
 import PvsNP.FiniteCriterion
 
 /-!
-Si se varía solo el reloj de verificación entre niveles, la compacidad
-produce un verificador que siempre termina, sin un tiempo polinómico uniforme.
+If only the verification clock varies between levels, compactness
+produces a verifier that always terminates, without a uniform polynomial time bound.
 -/
 set_option autoImplicit false
 namespace PvsNP.Criterion
@@ -54,8 +54,8 @@ theorem varying_forward (v : Machine) (b : Bound)
     exact no (CorrectAt.weaken (m := m) (p := d) ⟨a,ha,eq.trans yes⟩
       (dominated d (r := r) (by omega) (by omega) _))
 
-/-- Para cualquier lista finita de condiciones monótonas, si cada una
-    se cumple a algún tiempo, hay un tiempo común. -/
+/-- For a finite list of monotone conditions, if each holds at some time,
+    there is a common time. -/
 theorem finite_time {α : Type} (xs : List α) (good : α → Nat → Prop)
     (mon : ∀ a i j, i ≤ j → good a i → good a j)
     (event : ∀ a, ∃ n, good a n) :
@@ -105,8 +105,8 @@ theorem varying_reverse {v : Machine} {b : Bound}
   rintro ⟨z,hz,iff⟩
   exact miss ⟨z,hz,eq.symm.trans iff⟩
 
-/-- Este cambio de orden de cuantificadores conserva la exclusión de P
-    pero cambia la hipótesis sobre el tiempo de verificación. -/
+/-- This change in quantifier order preserves exclusion from P
+    but changes the hypothesis on verification time. -/
 theorem varying_time_iff :
     (∃ (s : Nat) (b : Bound), ∀ r, ∃ p t, Trial s p b r t) ↔
     ∃ (v : Machine) (b : Bound), Terminates v ∧ ¬ InP (EventuallyAccepts v b) := by

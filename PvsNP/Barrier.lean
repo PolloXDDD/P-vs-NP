@@ -1,14 +1,14 @@
 import PvsNP.Lookup.Family
 
 /-!
-Límite del recuento usado en este repositorio. Se distingue la cota
-numérica del número real de vistas alcanzables.
+A limitation of the counting method used here. We distinguish the numerical
+bound from the actual number of reachable views.
 -/
 set_option autoImplicit false
 namespace PvsNP.Locality
 
-/-- Con t ≤ 6r, la cota bruta ya permite tantas vistas como prefijos
-    binarios de longitud t. Se usa 2^6 ≤ 3^4. -/
+/-- With t ≤ 6r, the coarse count already allows as many views as binary
+    prefixes of length t, using 2^6 ≤ 3^4. -/
 theorem capacity_saturated (q t r : Nat) (hq : 1 ≤ q) (h : t ≤ 6*r) :
     2^t ≤ capacity q t r := by
   have basic : (2^6)^r ≤ (3^4)^r := Nat.pow_le_pow_left (by decide) r
@@ -34,8 +34,8 @@ theorem counting_requires_short_suffix (m : Machine) {xs : List Bits} {t r : Nat
   have low := capacity_saturated m.q t r (by omega) h
   omega
 
-/-- Si el tiempo es al menos 7/6 de la longitud total, el contraste
-    entre la cota de vistas y el número de prefijos no da contradicción. -/
+/-- If time is at least 7/6 of total length, comparing the view bound
+    and number of prefixes yields no contradiction. -/
 theorem no_counting_contradiction (m : Machine) {xs : List Bits} {t r d : Nat}
     (distinct : xs.Nodup) (size : ∀ x ∈ xs, x.length = t)
     (clock : 7 * (t+d) ≤ 6 * (t+r)) :
@@ -45,8 +45,8 @@ theorem no_counting_contradiction (m : Machine) {xs : List Bits} {t r d : Nat}
   have := counting_requires_short_suffix m distinct size h
   omega
 
-/-- Una máquina total de dos estados avanza una posición cada dos pasos
-    y rechaza al llegar al blanco. -/
+/-- A total two-state machine advances one position every two steps
+    and rejects upon reaching a blank. -/
 abbrev halfSpeed : Machine where
   q := 2
   start := 0
@@ -118,8 +118,8 @@ theorem middle (x : Bits) :
   obtain ⟨d,hd,pos⟩ := half_cut x x.length { state := 0 } (by simp) (by simp)
   exact ⟨d,hd,by simpa using pos⟩
 
-/-- Incluso contando únicamente vistas alcanzables, esta máquina conserva
-    una vista diferente por prefijo una vez que el radio cubre media entrada. -/
+/-- Even when counting only reachable views, this machine retains a
+    different view for each prefix once the radius covers half the input. -/
 theorem half_view_injective {x y : Bits} {r : Nat} (len : x.length = y.length)
     (enough : x.length ≤ 2*r+1) (same : observe halfSpeed r x = observe halfSpeed r y) :
     x = y := by
