@@ -25,6 +25,8 @@
 
 ### From local conditions to a global result
 
+**[Exact transition and trace CNF](TRANSITIONS.md).** We encode each real local machine transition by guarded Boolean writes and frame copies, with 27qW³+2 cases for W=2B+1 tape positions. Lean proves the CNF equivalent to the actual tick, including halted padding and window errors, and proves polynomial clause/literal bounds. The combined trace formula is sound and complete for a prescribed read-only tape assignment.
+
 **[Finite tableau fields as CNF](ROWS.md).** Executable one-hot and guarded-clause constructors encode each finite snapshot and read-only tape. The row constraints decode to a unique real snapshot, disjoint time rows can share one Boolean assignment, and a polynomial length-selector construction represents exactly the binary certificates within the chosen bound. Explicit clause and literal counts are proved. The remaining operation is the local tick-to-CNF translation.
 
 **[Exact finite computation windows](WINDOW.md).** A radius-T tape window reproduces every result of T transitions of the original three-tape machine. Its padded trace has exactly T+1 rows, and acceptance is equivalent to initial, local adjacency and final constraints on that trace. Lean also proves that unknown certificates can be truncated to at most min(b,T+1) bits for a prescribed size bound b. This prepares a polynomial tableau encoding without enumerating tape contents.

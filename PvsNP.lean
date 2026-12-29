@@ -26,3 +26,5 @@ import PvsNP.Window
 import PvsNP.Clauses
 import PvsNP.RowCNF
 import PvsNP.TapeCNF
+import PvsNP.StepCNF
+import PvsNP.TraceCNF

@@ -53,6 +53,8 @@ The `encodeTape` assignment witness represents any actual tape in its own interv
 
 ## Scope
 
+The subsequent [transition and trace construction](TRANSITIONS.md) now completes the local tick-to-CNF step and gives exact polynomial bounds for a full trace with prescribed read-only tape assignments.
+
 This establishes exact validity and representation of all tableau fields, plus tools for conditioned updates. It does not yet impose the machine's transition rule between time rows. The next step is to enumerate polynomially many combinations of state, head positions and currently read symbols, emit guarded instructions and copy all untouched cells. The full trace will then combine these transitions with the initial row and the final acceptance condition. A proof that arbitrary bounded computation has a polynomial-size CNF must count the resulting clauses, not merely the row variables.
 
 ## Verification
