@@ -37,3 +37,17 @@ diff -u inventory.txt resultado.txt
 ```
 
 El script reconoce importaciones habituales y busca texto mediante expresiones regulares. Puede contar comentarios u omitir sintaxis no prevista. No analiza macros, no inspecciona dependencias externas, no compara tipos elaborados y no comprueba axiomas transitivos. La ausencia de una palabra tampoco excluye ideas equivalentes con otros nombres.
+
+## De condiciones finitas a una sola máquina
+
+Un segundo argumento sí permite formular un teorema directamente sobre el modelo de este repositorio. En [`exists_smul`, líneas 55–67](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/IntegralRepresentations/InducedCharacter.lean#L55-L67) se busca un elemento de un grupo compacto que cumpla simultáneamente una condición por cada elemento de un anillo. `exists_coeff` empaqueta un conjunto finito de condiciones en los coeficientes de un polinomio. La compacidad permite extraer un solo elemento que cumple todas.
+
+En [Compactness.lean](PvsNP/Compactness.lean) el candidato es el control de una máquina. Cada entrada impone que el candidato pare a tiempo y dé la respuesta correcta. Al acotar los estados hay finitos controles y podemos demostrar el paso de intersección sin topología. Si cada candidato falla, basta elegir una entrada fallida por candidato para obtener una muestra finita que los descarta a todos.
+
+[FiniteControl.lean](PvsNP/FiniteControl.lean) prueba la cobertura de la lista para el alfabeto real de la máquina. Hay tres símbolos en cada cinta, luego 27 lecturas por estado. Podemos parar con dos respuestas o elegir un estado siguiente, un símbolo para escribir y tres movimientos. Para q estados el tamaño de la lista es
+
+$$q (2 + 81q)^{27q}.$$
+
+Se cuenta el estado inicial. El argumento solo necesita que la lista sea exhaustiva. No se requiere que dos tablas distintas reconozcan lenguajes distintos.
+
+Con un índice r que limita el número de estados y el tiempo a r(n+1)^r, [`separation_iff_obstructions`](PvsNP/Compactness.lean) caracteriza la separación. Debe existir **un mismo lenguaje en NP** para el que, para cada r, alguna muestra finita descarte todos los controles de ese nivel. La cota sobre el número de ejemplos no acota la longitud individual de las entradas. El teorema tampoco proporciona por sí solo ese lenguaje.

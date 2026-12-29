@@ -15,6 +15,10 @@
 | [InP.complement_mem](PvsNP/Complement.lean) | Invertir la respuesta al parar conserva el tiempo y decide el complemento. |
 | [p_subset_coNP](PvsNP/Complement.lean) | P ⊆ coNP. |
 
+### El paso de lo local a lo global
+
+[La prueba de compacidad](PvsNP/Compactness.lean) adapta un [argumento de gln](GLN.md#de-condiciones-finitas-a-una-sola-máquina). Con una cota fija de estados y de tiempo, si cada conjunto finito de entradas admite una máquina correcta, una sola máquina funciona para todas las entradas. La condición exacta para separar las clases aparece en `separation_iff_obstructions`. Requiere que un único lenguaje de NP derrote cada nivel de recursos.
+
 ### Por qué no basta con borrar el certificado
 
 En [Examples.lean](PvsNP/Examples.lean), `first` acepta cuando el primer bit del certificado vale uno. Para **toda** entrada existe el certificado válido `[true]`, de longitud uno. Con `[]` la misma máquina siempre rechaza. Lean comprueba los dos hechos y también que el lenguaje de todas las cadenas pertenece a P mediante otra máquina.
@@ -40,4 +44,4 @@ lake build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-Solo se usa la biblioteca incluida con Lean. El primer comando incluye cinco pruebas ejecutables sobre cintas, certificados y agotamiento de pasos. El segundo comprueba con `#guard_msgs` las dependencias de axiomas de 14 teoremas. En esta versión aparecen como máximo `propext` y `Quot.sound`. Es un control de las pruebas escritas, independiente de la cuestión de si las definiciones representan el problema deseado.
+Solo se usa la biblioteca incluida con Lean. El primer comando incluye cinco pruebas ejecutables sobre cintas, certificados y agotamiento de pasos. El segundo comprueba con `#guard_msgs` las dependencias de axiomas de 14 teoremas. También inspecciona las declaraciones de teorema del espacio de nombres `PvsNP`. Rechaza axiomas locales y dependencias distintas de `propext`, `Quot.sound` y `Classical.choice`. Es un control de las pruebas escritas, independiente de la cuestión de si las definiciones representan el problema deseado.

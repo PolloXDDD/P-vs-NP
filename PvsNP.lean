@@ -1,3 +1,4 @@
 import PvsNP.Classes
 import PvsNP.Examples
 import PvsNP.Complement
+import PvsNP.Compactness

@@ -1,3 +1,4 @@
+import Lean
 import PvsNP
 
 /-- info: 'PvsNP.Machine.run_mono' depends on axioms: [propext, Quot.sound] -/
@@ -55,3 +56,21 @@ import PvsNP
 /-- info: 'PvsNP.Examples.allStrings_in_p' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms PvsNP.Examples.allStrings_in_p
+
+/- Control extensible. Comprueba también los teoremas nuevos sin que el autor
+   tenga que recordar añadir un #print por cada nueva declaración. -/
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
+  let mut count : Nat := 0
+  for (name, info) in env.constants do
+    if !(`PvsNP).isPrefixOf name then continue
+    if info.isAxiom then throwError "Axioma local encontrado en {name}"
+    if !info.isTheorem then continue
+    count := count + 1
+    for ax in ← collectAxioms name do
+      unless allowed.contains ax do
+        throwError "El teorema {name} depende del axioma no permitido {ax}"
+  if count == 0 then throwError "No se encontraron teoremas"
+  logInfo m!"Comprobación de axiomas superada para {count} declaraciones de teorema en PvsNP."
