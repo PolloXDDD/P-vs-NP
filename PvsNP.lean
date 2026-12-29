@@ -22,3 +22,4 @@ import PvsNP.CNFRename
 import PvsNP.CNFParse
 import PvsNP.CNFTrial
 import PvsNP.CircuitCNF
+import PvsNP.Window
