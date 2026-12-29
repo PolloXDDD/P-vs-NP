@@ -2,7 +2,7 @@
 
 **La pregunta sigue abierta en este proyecto.** La [definición de `PEqualsNP`](PvsNP/Classes.lean) formula la igualdad en un modelo explícito de máquinas. Aquí se prueban resultados conocidos y se comprueba por qué una estrategia sencilla no demuestra la inclusión inversa.
 
-[Análisis de gln](GLN.md) · [Inventario de sus declaraciones](inventory.txt) · [Control de axiomas](Audit.lean)
+[Análisis de gln](GLN.md) · [Inventario de sus declaraciones](inventory.txt) · [Diccionario binario](LOOKUP.md) · [Control de axiomas](Audit.lean)
 
 ## Resultados verificados
 

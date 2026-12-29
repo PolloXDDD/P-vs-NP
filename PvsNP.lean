@@ -3,3 +3,4 @@ import PvsNP.Examples
 import PvsNP.Complement
 import PvsNP.Compactness
 import PvsNP.Diagonal
+import PvsNP.Lookup.Dictionary
