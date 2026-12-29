@@ -62,3 +62,17 @@ El proyecto contiene contraejemplos formales a dos atajos en el argumento anteri
 Para el segundo resultado, la palabra formada por r ceros, un uno e i ceros identifica la máquina i del nivel r. En esa palabra la diagonal invierte la aceptación de la máquina dentro de su presupuesto. Toda máquina polinómica aparece en algún nivel con tiempo suficiente, así que [`Diagonal.outside_p`](PvsNP/Diagonal.lean) descarta P para la diagonal completa. Al truncarla por encima de las palabras del nivel r, se conserva la derrota de ese nivel y se recupera un lenguaje de P.
 
 **El obstáculo sigue siendo la pertenencia a NP de un único lenguaje que supere todos los niveles.** El exponente de la simulación diagonal varía con la entrada. La finitud de cada simulación no da un verificador de exponente fijo.
+
+## Descartar excepciones finitas
+
+En [`cusp_eq_of_satake_eventually_eq`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Functoriality/Statements/AutomorphicForms/ModelComparison/StrongMultiplicityOne.lean#L15-L24) una coincidencia fuera de un conjunto finito de lugares lleva a una conclusión global para ciertas formas cuspidales. La analogía que se puede demostrar para lenguajes es más débil. Si dos lenguajes coinciden salvo en un conjunto finito de palabras, tienen la misma pertenencia a P y la misma pertenencia a NP. Los lenguajes pueden seguir siendo diferentes.
+
+La construcción de [Splice.lean](PvsNP/Splice.lean) corrige la tabla hasta longitud N. Para entradas más largas vuelve al inicio sin tocar el certificado y reproduce la máquina original, con 2N+2 pasos de preparación. [Cofinite.lean](PvsNP/Cofinite.lean) prueba que se conserva el grado de la cota de tiempo y la cota de longitud del certificado.
+
+Por tanto [`separation_iff_long_tests`](PvsNP/Obstructions.lean) permite exigir que todas las entradas de cada muestra superen cualquier umbral elegido previamente. También se prueba que, de existir un separador, se puede ajustar a cualquier tabla finita sin perder la separación. Esto explica por qué las pruebas experimentales de longitud fija no identifican un separador.
+
+### Incluso las muestras largas admiten un falso positivo
+
+[`reversed_long_tests`](PvsNP/BitLanguages.lean) permite fijar el nivel r antes de elegir el lenguaje. Basta entonces un lenguaje que pregunta si el bit i de la entrada vale uno, con rechazo si falta. Para una máquina y un reloj fijos, dos posiciones diferentes no pueden describir la misma respuesta en todas las palabras largas. Entre más posiciones que máquinas debe quedar una que ninguna máquina del nivel r decida en todas las entradas largas. Sin embargo, el selector que cuenta hasta i decide este lenguaje en n+1 pasos.
+
+La diferencia está en si i puede crecer con r. Un único i fijo acaba teniendo su propio selector en algún nivel.
