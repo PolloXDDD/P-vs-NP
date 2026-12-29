@@ -17,3 +17,4 @@ import PvsNP.HaltingBridge
 import PvsNP.Fuelled
 
 import PvsNP.Packed
+import PvsNP.CNF
