@@ -1,0 +1,43 @@
+# P frente a NP en Lean 4
+
+**La pregunta sigue abierta en este proyecto.** La [definición de `PEqualsNP`](PvsNP/Classes.lean) formula la igualdad en un modelo explícito de máquinas. Aquí se prueban resultados conocidos y se comprueba por qué una estrategia sencilla no demuestra la inclusión inversa.
+
+[Análisis de gln](GLN.md) · [Inventario de sus declaraciones](inventory.txt) · [Control de axiomas](Audit.lean)
+
+## Resultados verificados
+
+| Declaración | Qué establece |
+| --- | --- |
+| [Machine.blind_run](PvsNP/Machine.lean) | La máquina que ignora la segunda cinta reproduce la ejecución con certificado vacío para toda configuración y todo presupuesto de pasos. |
+| [Decides.verifies](PvsNP/Classes.lean) | El decisor transformado verifica el mismo lenguaje con el mismo polinomio de tiempo y cualquier cota de longitud de certificado. |
+| [p_subset_np](PvsNP/Classes.lean) | P ⊆ NP. Basta presentar la palabra vacía. |
+| [empty_certificate_iff](PvsNP/Classes.lean) | La clase con longitud máxima de certificado cero coincide con P. |
+| [InP.complement_mem](PvsNP/Complement.lean) | Invertir la respuesta al parar conserva el tiempo y decide el complemento. |
+| [p_subset_coNP](PvsNP/Complement.lean) | P ⊆ coNP. |
+
+### Por qué no basta con borrar el certificado
+
+En [Examples.lean](PvsNP/Examples.lean), `first` acepta cuando el primer bit del certificado vale uno. Para **toda** entrada existe el certificado válido `[true]`, de longitud uno. Con `[]` la misma máquina siempre rechaza. Lean comprueba los dos hechos y también que el lenguaje de todas las cadenas pertenece a P mediante otra máquina.
+
+El orden de los cuantificadores importa. En NP se permite que el certificado dependa de la entrada. Probar que una máquina concreta falla con el certificado vacío deja abierta la posibilidad de que otra máquina decida el lenguaje en tiempo polinómico. Para resolver la pregunta faltaría demostrar NP ⊆ P o exhibir un lenguaje de NP que quede fuera de P.
+
+## Modelo y alcance
+
+- Cada entrada y certificado es una lista de bits. Hay dos cintas de solo lectura y una de trabajo, infinitas en ambos sentidos, con blanco distinto de ambos bits. Los cabezales comienzan en la posición cero.
+- El control tiene un número finito de estados. Cada transición lee tres símbolos y se detiene o escribe en la cinta de trabajo y desplaza los cabezales a lo sumo una posición. La tabla es una función entre tipos finitos y se fija antes de cuantificar sobre entradas.
+- El coste es el número de consultas a la tabla, incluida la parada. El coste de evaluar el intérprete de Lean es otra magnitud. `none` significa que se agotó el presupuesto. Rechazar produce `some false`.
+- Las cotas tienen forma c(n+1)^k con c y k naturales fijos. Para P se mide la entrada y la cinta de certificado comienza vacía. Para NP la longitud permitida del certificado se acota en función de la entrada y el verificador debe parar para **todo** par en tiempo polinómico en su longitud total.
+- Se eligió una variante de máquina de Turing multicinta. El proyecto no formaliza la equivalencia con una biblioteca externa ni con cada formulación del [problema del Clay Mathematics Institute](https://www.claymath.org/millennium/p-vs-np/).
+
+La idea metodológica tomada de [gln](GLN.md) es identificar la propiedad que debe conservar el cambio de representación. Aquí la igualdad de ejecuciones para todo presupuesto permite controlar simultáneamente la respuesta y el tiempo. No se importa gln ni se presupone la validez de sus teoremas.
+
+## Comprobación local
+
+Con Lean **4.34.1** y Lake, desde esta carpeta, ejecutar
+
+```sh
+lake build
+lake env lean -DwarningAsError=true Audit.lean
+```
+
+Solo se usa la biblioteca incluida con Lean. El primer comando incluye cinco pruebas ejecutables sobre cintas, certificados y agotamiento de pasos. El segundo comprueba con `#guard_msgs` las dependencias de axiomas de 14 teoremas. En esta versión aparecen como máximo `propext` y `Quot.sound`. Es un control de las pruebas escritas, independiente de la cuestión de si las definiciones representan el problema deseado.
