@@ -25,6 +25,8 @@
 
 ### From local conditions to a global result
 
+**[Verified circuit-to-3-CNF encoding](CIRCUITS.md).** An executable Tseitin transform for ordered circuits with arbitrary unary/binary Boolean truth tables preserves satisfiability in both directions; each gate adds at most four clauses and twelve literal occurrences. Composing with dense renaming gives a quadratic bound on the concrete bit-language representation and a proven accepting run of the eleven-state SAT verifier. This supplies a component for an eventual bounded-machine-computation reduction, not the full Cook–Levin theorem.
+
 **[Exact CNF transport and a fixed-verifier separation test](CNF_TRANSPORT.md).** The executable dense renumbering preserves satisfiability and yields an output of at most (2L+4)L+C bits for L literal occurrences and C clauses, with L-bit certificates. We also prove that every accepted input is a canonical encoding of a satisfiable CNF. A single decidable finite obstruction predicate for this fixed 11-state verifier characterizes nonmembership of its language in P; success at all resource levels would separate P from NP. No such all-level success is established.
 
 **[Concrete CNF satisfiability verifier](CNF.md).** We implement an 11-state verifier in the original transition model, prove exact clause semantics, establish a linear transition budget in the explicit unary-return encoding, and prove that the resulting NP language agrees with ordinary CNF satisfiability on canonical encodings. This makes satisfiability concrete without treating a Lean evaluation or an oracle as a machine step.

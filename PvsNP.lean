@@ -21,3 +21,4 @@ import PvsNP.CNF
 import PvsNP.CNFRename
 import PvsNP.CNFParse
 import PvsNP.CNFTrial
+import PvsNP.CircuitCNF
