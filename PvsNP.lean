@@ -13,3 +13,4 @@ import PvsNP.FiniteCriterion
 import PvsNP.Uniformity
 import PvsNP.VariableTime
 import PvsNP.Stabilization
+import PvsNP.HaltingBridge
