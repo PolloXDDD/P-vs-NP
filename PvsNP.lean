@@ -12,3 +12,4 @@ import PvsNP.BitLanguages
 import PvsNP.FiniteCriterion
 import PvsNP.Uniformity
 import PvsNP.VariableTime
+import PvsNP.Stabilization

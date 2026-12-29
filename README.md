@@ -25,6 +25,8 @@
 
 ### El paso de lo local a lo global
 
+**[Nuevo: estabilización de las pruebas finitas](ESTABILIZACION.md).** Para un presupuesto fijo de verificador, se demuestra la existencia de un horizonte uniforme de parada y se clasifica cuándo una fila de ensayos finitos se vuelve permanentemente verdadera o falsa. La separación equivale a que algún presupuesto tenga una cola verdadera en cada fila; la igualdad equivale a que todos los presupuestos tengan una cola de niveles completamente vacía. Las equivalencias no deciden todavía P frente a NP.
+
 [La prueba de compacidad](PvsNP/Compactness.lean) adapta un [argumento de gln](GLN.md#de-condiciones-finitas-a-una-sola-máquina). Con una cota fija de estados y de tiempo, si cada conjunto finito de entradas admite una máquina correcta, una sola máquina funciona para todas las entradas. La condición exacta para separar las clases aparece en `separation_iff_obstructions`. Requiere que un único lenguaje de NP derrote cada nivel de recursos.
 
 El mismo análisis detecta [dos errores de cuantificación](GLN.md#dos-formas-de-invertir-los-cuantificadores). [La diagonal](PvsNP/Diagonal.lean) está fuera de P, pero no se ha probado que esté en NP. Cada truncación finita admite un [decisor de tiempo lineal](PvsNP/Prefix.lean) con una tabla de estados que depende de la truncación.
