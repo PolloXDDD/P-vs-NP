@@ -1,3 +1,5 @@
+import PvsNP.CompactSamples
+import PvsNP.LinearSamples
 import PvsNP.SynthesisSamples
 import PvsNP.FastSamples
 import PvsNP.GroupedSamples
@@ -61,5 +63,19 @@ theorem verified_grouped_trial {r horizon : Nat} (hr : 0<r) (ss : List Synthesis
     (proof : Array IntAction)
     (checked : verify (GroupedSamples.compile hr ss) proof=true) : CNFTrial r horizon :=
   GroupedSamples.unsat_implies_trial hr ss valid (verify_sound checked)
+
+theorem verified_linear_trial {r horizon : Nat} (hr : 0<r) (ss : List SynthesisSamples.Sample)
+    (valid : ∀ s ∈ ss, (r<s.word.length ∧ s.word.length≤horizon) ∧
+      s.time=(budget r).atSize s.word.length ∧ (LanguageOfCNF s.word ↔ s.label=true))
+    (proof : Array IntAction)
+    (checked : verify (LinearSamples.compile hr ss) proof=true) : CNFTrial r horizon :=
+  LinearSamples.unsat_implies_trial hr ss valid (verify_sound checked)
+
+theorem verified_compact_trial {r horizon : Nat} (hr : 0<r) (ss : List SynthesisSamples.Sample)
+    (valid : ∀ s ∈ ss, (r<s.word.length ∧ s.word.length≤horizon) ∧
+      s.time=(budget r).atSize s.word.length ∧ (LanguageOfCNF s.word ↔ s.label=true))
+    (proof : Array IntAction)
+    (checked : verify (CompactSamples.compile hr ss) proof=true) : CNFTrial r horizon :=
+  CompactSamples.unsat_implies_trial hr ss valid (verify_sound checked)
 
 end PvsNP.SynthesisCertificate

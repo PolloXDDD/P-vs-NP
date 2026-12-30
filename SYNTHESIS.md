@@ -208,3 +208,72 @@ lake env lean --run tests/GroupedTrial.lean export 2 /tmp/actual.cnf 10000 100
 
 The next resource-level bottlenecks are the quadratic row validity
 formula and long group guards. Neither P=NP nor P≠NP has been established.
+
+## 7. Linear head validity, materialized fields and the two-state threshold
+
+[Linear rows](PvsNP/LinearRows.lean) · [Linear samples](PvsNP/LinearSamples.lean) · [Field bits](PvsNP/FieldBits.lean) · [Compact samples](PvsNP/CompactSamples.lean)
+
+The three head-selection blocks in each row now use the proved linear
+one-hot encoding. The prefix values are forced by any satisfying model
+(`LinearOneHot.prefix_forced`), and one disjoint bank of 3(W+1) bits per
+row represents them. The exact row clause count changes from
+q²+3W²+10W+14 to **q²+19W+14**. In particular, for q=2, W=145,
+64,543 clauses per row become 2,773. The new sample compiler preserves
+the shared deterministic program semantics, including the real clock.
+
+The compact compiler also stores q+12 field predicates per time edge.
+Each selected action determines their truth values. The longer complement
+guards are replaced by a two-literal running-and-field guard. Theorems
+`FieldBits.lookup_correct`, `formula_correct`, `CompactTrace.trace_correct`
+and `CompactSamples.compile_correct` establish exact semantics.
+`FieldBits.clause_bound` adds (q+12)A to the grouped edge clause bound,
+in exchange for much shorter update clauses.
+`verified_compact_trial` transfers checked LRAT unsatisfiability to
+the original trial with valid samples and resource clocks.
+
+### Full-clock synthesis
+
+The earlier two-word instance (10000, 100) was re-exported at its
+actual clocks using the linear-row compiler: 1,857,840 clauses instead
+of 6,766,020. CaDiCaL returned SAT. Its fourth candidate table has a
+kernel-proved false positive on 1000. Adding that counterexample and
+using the compact compiler produced an actual-clock instance with
+176,763 variables, 2,739,947 clauses and a 67 MiB DIMACS file. It also
+returned SAT. The fifth candidate passes all three samples at their
+full clocks but incorrectly accepts 000; this is proved in Lean.
+
+A short-cap seven-sample experiment additionally returned SAT; the
+candidate failed 144 of 248 tested words through length seven. Finite
+candidate discovery is not equivalent to successful finite refutation.
+
+### A new exact negative result for the finite criterion
+
+A lightweight heuristic table search (`tools/two_state_hill.cpp`)
+found the control `TwoStateWitnesses.throughFive`. Independently of
+the search algorithm and its training labels, Lean's kernel proves
+`throughFive_check`: the actual program fits **every one of the 56
+words of lengths three through five** with the actual CNF labels and
+resource clocks. The theorem `not_trial_five` follows:
+
+```lean
+theorem not_trial_five : ¬ CNF.CNFTrial 2 5
+```
+
+By monotonicity, `not_trial_at_most_five` excludes every smaller
+horizon as well. Therefore any successful finite obstruction at
+resource level two must have horizon **at least six**. This differs
+from level one, whose exact threshold is five. It is not a proof
+of a general polynomial-time decision procedure, or a proof that
+the level-two row is empty at every horizon.
+
+Reproduction:
+
+```sh
+lake env lean -DwarningAsError=true PvsNP/TwoStateWitnesses.lean
+lake env lean --run tests/CompactTrial.lean export 2 /tmp/compact.cnf 10000 100 1000
+cadical /tmp/compact.cnf > /tmp/compact.model
+lake env lean --run tests/CompactTrial.lean candidate 2 /tmp/compact.model 7
+```
+
+P versus NP and the existence of a successful finite obstruction at
+resource level two remain open in this project.

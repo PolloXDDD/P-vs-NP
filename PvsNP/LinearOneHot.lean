@@ -142,4 +142,28 @@ theorem original_of_model {n : Nat} {id : Fin n → Nat} {prefixId : Fin (n+1) �
     (h : Model a (formula id prefixId)) : Model a (Clauses.oneHot id) :=
   (Clauses.oneHot_correct _ _).mpr (formula_sound h)
 
+/-- In a model of the linear formula the prefix bank is in fact unique:
+    before the chosen element it must be false (otherwise propagation
+    violates the exclusion clause at that element), and afterwards true. -/
+theorem prefix_forced {n : Nat} {a : Assignment} {id : Fin n → Nat}
+    {prefixId : Fin (n+1) → Nat} {i : Fin n}
+    (hi : Selected a id i) (h : Model a (formula id prefixId)) :
+    PrefixMatches a prefixId i := by
+  have hc : ∀ j : Fin n, Model a (cell id prefixId j) := by
+    intro j
+    exact (Clauses.model_flatMap _ _ _).mp ((model_append _ _ _).mp h).2 j (by simp)
+  intro k
+  by_cases lt : i.val<k.val
+  · have p := (cell_correct a id prefixId i).mp (hc i) |>.1 ((Clauses.selected_true hi).mpr rfl)
+    have hk := prefix_propagates a id prefixId hc (i.val+1) k.val (by omega) (by omega) p
+    simpa [lt] using hk
+  · have hk : a (prefixId k)=false := by
+      cases he : a (prefixId k) with
+      | false => rfl
+      | true =>
+        have p := prefix_propagates a id prefixId hc k.val i.val (by omega) (by omega) he
+        exact ((cell_correct a id prefixId i).mp (hc i) |>.2.2
+          ⟨p,(Clauses.selected_true hi).mpr rfl⟩).elim
+    simp [lt,hk]
+
 end PvsNP.LinearOneHot
