@@ -109,3 +109,45 @@ P versus NP open.
 lake build PvsNP.TimeSpace.Many
 lake env lean -DwarningAsError=true Audit.lean
 ```
+
+## A common witness before choosing a machine
+
+One can reverse two more quantifiers at the cost of a factor of two
+in the inequality. For each n ≥ 6,553,600 choose a single canonical
+unsatisfiable formula F_n of length n. The same F_n works simultaneously
+for every q-state control satisfying
+
+    24,576 q floor(log₂ n)² ≤ n
+
+and eventually for every fixed control. Require the control to accept
+every satisfiable canonical word of length n at some time. On F_n,
+**every** rejection within T steps and work diameter s obeys
+
+    n² ≤ 512 T (floor(log₂ q) + 4s + 4) floor(log₂ n).
+
+If the computation never rejects, the conditional statement about
+rejecting runs is vacuous. For a decider all the runs in question
+eventually halt with the required answer.
+
+Here is the finite intersection step behind the result. Write
+b = k 2^k, and consider all machines with at most 2^k / 128 states.
+A violation needs 1 ≤ T < n² and 0 ≤ s < n².
+[Population](PvsNP/TimeSpace/Population.lean) uses the exact count
+q (2 + 81q)^(27q) of control tables to bound the entire population
+of triples (machine, T, s) by 2^(b/4). For each triple, the strengthened
+inequality leaves at least b/2 transcript bits missing. Consequently
+at most a 2^(-b/2) fraction of the family can violate it for that
+triple. The union occupies at most a 2^(-b/4) fraction. This proves
+[common_family](PvsNP/TimeSpace/Simultaneous.lean), even counting
+exceptions repeatedly.
+
+The finite simultaneous conditions recall the
+[compactness argument from gln](GLN.md#from-finite-conditions-to-one-machine).
+Here the chosen object is a hard word and a quantitative union bound
+shows nonemptiness. [Sequence](PvsNP/TimeSpace/Sequence.lean) takes
+a classical choice at each length. The proof makes no efficiency
+claim about generating the resulting sequence. It does not replace
+the all-polynomial obstruction required by the fixed SAT criterion.
+
+Check the concrete two-way crossing examples and the selector edge
+cases with `lake env lean -DwarningAsError=true tests/TimeSpace.lean`.

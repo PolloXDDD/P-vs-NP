@@ -113,3 +113,4 @@ import PvsNP.CutRank.Components
 import PvsNP.TimeSpace.Counting
 import PvsNP.TimeSpace.Lower
 import PvsNP.TimeSpace.Many
+import PvsNP.TimeSpace.Sequence
