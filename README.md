@@ -14,7 +14,7 @@ The remaining question can be stated using one fixed eleven-state verifier. Lean
 
 For the [NP-complete SAT language itself](CNF_BOUND.md), every fixed deterministic machine fails within n+⌊n/(256·⌊log₂ n⌋)⌋ queries on a canonical formula of **every sufficiently large length n**. The certified lower bound still allows a larger linear time budget. A separate [ten-word obstruction](CNF_BOUND.md#the-exact-first-threshold) proves the exact first threshold, `CNFTrial 1 t ↔ 5 ≤ t`.
 
-The [time-space tradeoff](TIME_SPACE.md) holds on a common sequence of canonical unsatisfiable words. The [cumulative version](CUMULATIVE.md) allows erasure. Even after [deleting the most expensive ⌊n/4⌋ crossings](TRIMMED.md), the remaining crossings of the middle region must carry a total charge of at least n²/(1024 ⌊log₂ n⌋). This still permits polynomial time.
+The [time-space tradeoff](TIME_SPACE.md) holds on a common sequence of canonical unsatisfiable words. The [cumulative version](CUMULATIVE.md) allows erasure. Even after [deleting the most expensive ⌊n/4⌋ crossings](TRIMMED.md), the remaining crossings of the middle region must carry a total charge of at least n²/(1024 ⌊log₂ n⌋). The [nonblank-cell bound](SPARSE.md) shows that a linear-time rejection requires Ω(n/(log n log log n)) simultaneously occupied cells at crossings of more than n/4 distinct boundaries, for fixed control and a fixed linear time constant. These bounds still permit polynomial time.
 
 [The tree version](TREE.md) shares prefixes and yields a gap proportional to input length. A verifier halts in n+1 steps, whereas every decider without a certificate fails within n+⌊n/128⌋ steps on arbitrarily long inputs. The precise statement is [`separation_at_fixed_rate`](PvsNP/Tree/LowerBound.lean).
 

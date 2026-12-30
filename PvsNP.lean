@@ -116,6 +116,8 @@ import PvsNP.TimeSpace.Many
 import PvsNP.TimeSpace.Sequence
 import PvsNP.Cumulative.Lower
 import PvsNP.Trimmed.Deletion
+import PvsNP.Trimmed.Spread
+import PvsNP.Sparse.Linear
 import PvsNP.SignedFrontier
 import PvsNP.SignedFrontierBounds
 import PvsNP.SignedProject
