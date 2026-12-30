@@ -132,3 +132,11 @@ import PvsNP.SignedGroupProject
 import PvsNP.SignedGroupShape
 import PvsNP.SignedGroupBounds
 import PvsNP.SignedGroupMass
+import PvsNP.BooleanPolynomial
+import PvsNP.BooleanNormal
+import PvsNP.BooleanCNF
+import PvsNP.BooleanInterpolation
+import PvsNP.BooleanWeighted
+import PvsNP.BooleanMobius
+import PvsNP.BooleanWide
+import PvsNP.BooleanHitting
