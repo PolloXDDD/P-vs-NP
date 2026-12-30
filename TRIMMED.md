@@ -1,93 +1,100 @@
-# Storage costs after removing expensive steps
+# Storage after removing expensive steps
 
-**Status.** Paper proof extending [the cumulative bound](CUMULATIVE.md).
-The new inequalities have not been checked in Lean.
-
-A large total bill could in principle come from one very expensive
-step. The crossing argument rules this out. We can discard the
-most expensive quarter of an input length's worth of steps and
-still recover half the original lower bound.
+The [cumulative bound](CUMULATIVE.md) still holds within a factor
+of two after deleting the most expensive ⌊n/4⌋ steps. Lean proves a
+stronger version that charges only actual crossings of the middle
+region. Giving a halted machine more time adds no charge.
 
 ## Statement
 
-For each sufficiently large length n, use the scale k and a word x
-from [together](PvsNP/Cumulative/Lower.lean) as in the proof of
-`select`. Keep the same machine eligibility, acceptance hypothesis,
-rejection budget t and admissible radius schedule r as in that proof.
-Write
+For each n ≥ 6,553,600, choose one canonical unsatisfiable word x
+of length n. Use the [time-space construction](TIME_SPACE.md) with
+scale k, payload b = k 2^k and middle length g. Write
 
-    L = floor(log₂ n),    g = middle k n,    d = 2 margin k,
-    A = floor(log₂ q) + 5,    wᵢ = A + 5 rᵢ    (1 ≤ i ≤ t).
+    L = floor(log₂ n),    d = b/2,    A = floor(log₂ q) + 5.
 
-For every subset E of the budget indices with |E| ≤ floor(n/4),
+The same x works for every q-state machine with 24,576 q L² ≤ n
+or `outset q ≤ n`, provided the machine eventually accepts every
+satisfiable canonical word of length n. In particular this covers
+every fixed decider at all sufficiently large lengths.
 
-    n² ≤ 1024 L Σ_{i outside E} min(d, wᵢ).                 (1)
+Suppose it rejects x within t queries. Let V be the set of steps
+that cross any of the g middle input boundaries in either direction.
+Number the steps from one. At each live time i, let rᵢ be any radius
+containing all nonblank work symbols around the current work head
+**after** step i. Set wᵢ = A + 5rᵢ.
 
-The choice of E may depend on the entire run and schedule. The
-witness also retains the peak-space guarantee. This statement uses
-the witness construction inside `select`. Its exported conclusion
-alone does not guarantee this extra property for `Cumulative.word`,
-which uses classical choice on the weaker specification.
+For every subset E of V with |E| ≤ ⌊n/4⌋,
+
+    n² ≤ 1024 L Σ_{i in V outside E} min(d, wᵢ).            (1)
+
+[Sample.trimmed_radius](PvsNP/Trimmed/Deletion.lean) permits E to
+depend on the entire run and schedule. `Sample.trimmed_budget` gives
+the original statement over all t indices by inclusion. The witness
+retains the peak-space guarantee. It can differ from `Cumulative.word`
+since the new choice satisfies a stronger specification.
 
 ## Proof
 
-By [Scale.lo](PvsNP/TimeSpace/Words.lean), g ≥ n/2. As in
-`typical_charge`, the square estimate and `margin_eq` give
+1. [Unclocked](PvsNP/Trimmed/Unclocked.lean) chooses a common observation
+   budget U for each machine on the finite diagonal family. Every
+   member that ever rejects has rejected by U. Diverging members impose
+   no condition. This is an existence argument with no computability
+   claim. Keep the window radius 2U fixed. At any rejecting budget t,
+   the list of marks agrees with that at U by `crossings_stable`.
+   At each middle boundary, equal descriptions would allow replay on
+   a satisfiable crossed word. Thus fewer than 2^d diagonal words can
+   reject with a description shorter than d bits there.
+2. [Family](PvsNP/Trimmed/Family.lean) counts exceptions for all
+   eligible controls and boundaries. For a menu of h uniquely
+   decodable packet schemes chosen before x, at most a fraction
+   (h+1) / 2^(b/4) of the family is lost, including exceptions to
+   the old peak-space bound. The radius result uses h = 1.
+3. [Events](PvsNP/Trimmed/Events.lean) proves that at most one
+   selected boundary is crossed at each step. Halts, unused budget
+   slots, stationary steps and movements outside the selected
+   boundaries contribute nothing. Each crossing contributes at most
+   wᵢ bits by the [packet estimate](PvsNP/Cumulative/Packet.lean).
+   Clipping a sum at d costs at most the sum of the clipped terms.
+   This clips the accounting only. The encoded packets stay intact.
+4. For **any** subset P of middle boundaries and their crossing
+   indices V(P), `local_bound` gives a sum of at least d |P|. Each
+   deleted event removes at most d, so `after_deletion` yields
 
-    n² ≤ 512 L d g.
+       Σ_{i in V(P) outside E} min(d, wᵢ) ≥ d max(0, |P| − |E|).   (2)
 
-Suppose t < n². For each of the g middle boundaries p, let Iₚ
-contain the indices of transitions crossing p in either direction.
-These sets are disjoint by [unique_boundary](PvsNP/Cumulative/Charge.lean).
-Halting queries and unused budget slots belong to none of them.
-
-By [typical_long](PvsNP/Cumulative/Intersection.lean), each stream
-has at least d bits. By `stream_step` and the packet estimate in
-`total_charge`, each crossing contributes at most wᵢ bits, using
-the configuration **after** the transition. Consequently
-
-    Σ_{i in Iₚ} min(d, wᵢ) ≥ d.
-
-Indeed, either one term reaches the cap or clipping changes nothing.
-This clips the accounting only. The encoded packets stay intact.
-
-At most |E| boundaries lose any crossing. Summing over the untouched
-boundaries gives the sharper estimate
-
-    Σ_{i outside E} min(d, wᵢ) ≥ d max(0, g − |E|).           (2)
-
-This holds for arbitrary E in the short-budget case. For (1),
-|E| ≤ n/4 ≤ g/2, so the sum is at least dg/2.
-
-If t ≥ n², every capped term is at least one since d is positive.
-At least t − floor(n/4) ≥ n²/2 terms remain and L ≥ 1. This proves
-(1) without assuming a transcript bound for long budgets. As in
-the original theorem, the time term counts the supplied budget.
-Taking the first halting budget removes unused slots.
+   Here E is any subset of V(P). There is no upper limit on t.
+   For the full middle, [Scale.bounds and Scale.square](PvsNP/TimeSpace/Words.lean)
+   give g ≥ n/2 and n² ≤ 512 L d g. Deleting at most n/4 events
+   leaves at least dg/2, proving (1).
 
 ## How often must storage be large?
 
-For any integer R ≥ 0, let H count indices with rᵢ > R. If
-H ≤ floor(n/4), delete precisely those indices in (1). Then
+For any integer R ≥ 0, let H count crossings in V with rᵢ > R.
+If H ≤ ⌊n/4⌋, delete precisely those crossings in (1). Then
 
-    n² ≤ 1024 L (t − H) (A + 5R).
+    n² ≤ 1024 L (|V| − H) (A + 5R).
 
-Thus whenever 1024 L t (A + 5R) < n², **more than n/4 indices**
-must exceed R. Choose the minimum occupied radius at live times and
-zero elsewhere to obtain a statement about actual storage. For a
-fixed control and t ≤ Cn with fixed C ≥ 1, taking
-R = floor(n / (10240 C L)) satisfies the strict inequality for
-all sufficiently large n, since 1024 C L A < n/2 eventually.
+Thus whenever 1024 L |V| (A + 5R) < n², **more than n/4 crossings**
+must exceed R. This is `Sample.frequent_radius`. The condition also
+suffices with t in place of |V|. Choose the minimum occupied radius
+at live times to obtain a statement about actual storage. For
+example, with fixed control and t ≤ Cn for fixed C ≥ 1, take
+R = floor(n / (10240 C L)). The strict inequality holds eventually
+since 1024 C L A < n/2 eventually.
 
-The linear count has a limitation. In the abstract disjoint-set
-argument, one crossing of weight d per boundary attains (2) with
-equality when deletions target distinct crossings. Improving this
-count needs additional information about runs. These estimates
-remain compatible with polynomial time.
+One crossing of weight d per boundary realizes equality in (2)
+in the abstract disjoint-set model. These bounds remain compatible
+with polynomial time. P versus NP is open.
 
 ## Reproduction
 
-Run `python3 checks/trimmed.py` from the repository root. The script
-exhausts small disjoint crossing assignments, weights and deletions
-for (2), including unused indices. It checks the combinatorial step
-only. It does not simulate machines or verify the Lean dependencies.
+```sh
+lake build PvsNP.Trimmed.Deletion
+lake env lean -DwarningAsError=true tests/Trimmed.lean
+python3 checks/trimmed.py
+```
+
+The Lean tests cover reversals, stationary steps, halting and deletion.
+The Python script independently exhausts small disjoint assignments,
+weights and deletion masks for the combinatorial step in (2).

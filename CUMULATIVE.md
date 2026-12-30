@@ -61,5 +61,6 @@ Run `lake build PvsNP.Cumulative.Lower` for this dependency chain.
 The numerical bound is compatible with polynomial-time algorithms.
 It assumes neither ETH nor SETH. P versus NP remains open.
 
-[Storage after deleting expensive steps](TRIMMED.md) gives a paper proof
-of a capped bound and a frequency consequence for large radii.
+[Storage after deleting expensive steps](TRIMMED.md) proves a capped
+bound in Lean using only actual crossings. It also bounds how often
+the occupied radius must be large.
