@@ -87,6 +87,8 @@ The existential witnesses are the original verifier and its bounds, not a postul
 
 ## 5. What remains open
 
+**Subsequent progress.** [Composition in the original model](REDUCTIONS.md) now proves closure under reductions printed by a fixed finite family of stacks. The paragraph below records the state at the compiler checkpoint.
+
 The source-to-target map is explicit and builds a polynomial number of local constraints. In a conventional implementation it is a polynomial-size tableau construction with straightforward polynomial-time list operations. The current formal theorem proves **semantic correctness and output size**, not a transition-count bound for a machine implementing the compiler on a binary input tape. That cost-preserving implementation theorem, and the closure of this exact machine model under the resulting reductions, remain to be formalized before claiming a fully internal Cook–Levin polynomial-time reduction theorem.
 
 Even a completed Cook–Levin theorem would prove NP-completeness of SAT, not P=NP or P≠NP. The unresolved decision problem is to construct a deterministic polynomial-time SAT decider, or to prove our finite obstruction test succeeds at every resource level. The new compiler does not perform deterministic witness discovery.
