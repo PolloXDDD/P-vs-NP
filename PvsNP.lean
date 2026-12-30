@@ -39,3 +39,4 @@ import PvsNP.Printing.Dense
 import PvsNP.Printing.Slots
 import PvsNP.CookLevin
 import PvsNP.CNFBound.Lower
+import PvsNP.FirstTrial.Exact

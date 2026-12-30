@@ -47,3 +47,25 @@ For k ≥ 10, q ≤ 2^k and t ≤ (k·2^k)·16k this is impossible when r is the
 Tautologies on variable zero and variable one occupy 9 and 13 bits. Repeating them realizes every padding length from 104 onward. For a requested large n choose k with size(k)+104 ≤ n < size(k+1)+104. Printing a common harmless prefix fills the gap while preserving the answers. The estimates give n ≤ (k·2^k)·16k and k ≤ floor(log₂ n), which imply the displayed time bound.
 
 At k=10 the unpadded length is 472544. The same counting proof gives `CNF.CNFTrial 1 472544` without enumerating the candidate machines. The clock at resource level one is n+1. Higher levels allow much more time, so the proof cannot be extrapolated to all resource levels.
+
+## The exact first threshold
+
+[Marks](PvsNP/FirstTrial/Marks.lean) · [Forced paths](PvsNP/FirstTrial/Paths.lean) · [Last queries](PvsNP/FirstTrial/Terminal.lean) · [Conflict](PvsNP/FirstTrial/Conflict.lean) · [Threshold](PvsNP/FirstTrial/Exact.lean)
+
+The large counting horizon above is unnecessary at level one. A separate proof gives
+
+```lean
+theorem first_threshold (t : Nat) : CNFTrial 1 t ↔ 5 ≤ t
+```
+
+One fixed test set of ten words works for **all** one-state tables.
+
+| Must accept | Must reject |
+| --- | --- |
+| `10000`, `11000` | `10`, `11`, `100`, `110`, `1000`, `1100`, `01`, `00100` |
+
+The positive words encode a single literal of index zero. A nonempty accepted word must start with a literal and contain at least five bits. This also proves minimality, because the constant rejector satisfies all tests before length five. Level zero has no machines and its trial holds vacuously.
+
+A correct table must read rightward on every step through each positive word's four-bit prefix. Otherwise it would fail to distinguish the negative prefix by its own halting deadline. As there is just one control state, the work symbol alone determines what happens at an end marker. The proof records the end symbols forced to reject, along with the work symbols on which reading a zero forces a right move.
+
+`finite_check` exhausts only the possible writes and work moves relevant to these paths. There are nine possible edits at a given symbol. Lean evaluates the check with `decide +kernel`. The general path proof translates the finite disjunction into contradictory answers on the ten listed inputs. This includes the case where the fifth input symbol can trigger a halt before reading the blank.
