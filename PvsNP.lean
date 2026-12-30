@@ -55,6 +55,7 @@ import PvsNP.GroupedUpdate
 import PvsNP.GroupedTrace
 import PvsNP.GroupedSamples
 import PvsNP.LinearOneHot
+import PvsNP.FastLabels
 import PvsNP.TwoStateWitnesses
 import PvsNP.LinearRows
 import PvsNP.LinearTrace
@@ -62,3 +63,4 @@ import PvsNP.LinearSamples
 import PvsNP.FieldBits
 import PvsNP.CompactTrace
 import PvsNP.CompactSamples
+import PvsNP.TwoStateLimits

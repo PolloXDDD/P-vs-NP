@@ -277,3 +277,61 @@ lake env lean --run tests/CompactTrial.lean candidate 2 /tmp/compact.model 7
 
 P versus NP and the existence of a successful finite obstruction at
 resource level two remain open in this project.
+
+## 8. Smaller exact label search and a two-state witness through length eight
+
+The original label generator searches all certificates through the general
+verifier bound. For this specific encoding that is unnecessarily costly.
+In `PvsNP/FastLabels.lean`, Lean proves that any occurrence of variable
+index (j) forces the formula encoding to have length at least 2j+5.
+A satisfiable formula of bit length n therefore has an accepting
+certificate of length exactly `(n - 3) / 2` (natural-number arithmetic).
+This statement covers empty formulas and malformed input via
+`language_exact`. The smaller executable search `fastLabel` is proved
+equivalent to `LanguageOfCNF` on every binary word, and
+`fastSamples_eq` establishes equality of the whole labelled sample list
+with the original trial construction. It still enumerates exponentially
+many assignments in the worst case.
+
+The external heuristic search now consumes labels and actual resource
+clocks exported directly by Lean, rather than relying on hand-written
+training labels. Its proposed tables are independently checked by the
+kernel. The fast label path exported all 1,016 words of lengths three
+through nine, byte-for-byte identical to the original label path.
+
+Three new distinct two-state witnesses were found and proved:
+
+| Maximum word length | Complete sample list | Kernel theorem |
+| --- | ---: | --- |
+| 6 | 120 | `not_trial_six` |
+| 7 | 248 | `not_trial_seven` |
+| 8 | 504 | `not_trial_eight` |
+
+In particular, `not_trial_at_most_eight` rules out every level-two
+obstruction with horizon at most eight. The length-eight table is
+`[8,0,13,19,35,18,53,22,43,1,29,15,28,16,21,28,0,47]`.
+These are full-clock checks of both the machine output and the exact
+CNF label. This table is **not** a global decider: the word
+`100010100` has a false label but receives true, as proved by
+`throughEight_refuted` in `PvsNP/TwoStateLimits.lean`. A 1,016-word
+experiment through length nine found ten errors in this table.
+The particular witness is refuted, not the existence of another
+two-state program that fits all length-nine samples.
+
+Reproduction:
+
+```sh
+lake build
+lake env lean -DwarningAsError=true Audit.lean
+lake env lean --run tests/TrialLabels.lean 2 9 > /tmp/labels.txt
+c++ -O3 tools/two_state_hill.cpp -o /tmp/hill
+/tmp/hill 8 100 < /tmp/labels.txt
+/tmp/hill 9 120 < /tmp/labels.txt
+```
+
+The search is time-limited, and its results can depend on the run.
+The proof of the length-eight witness does not depend on a
+successful heuristic replay. The build completed 113 jobs and the
+axiom audit passed for 3,206 theorem declarations. No successful
+level-two trial or all-resource separation argument has been proved.
+P versus NP remains open.
