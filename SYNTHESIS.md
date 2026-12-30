@@ -4,7 +4,7 @@
 
 The Cook–Levin theorem now proves equivalence between P versus NP and the fixed CNF trial criterion. The first resource level succeeds at horizon five. Higher levels remain unresolved.
 
-This work targets the finite obstruction strategy: instead of enumerating enormous complete tables, encode one unknown reduced deterministic table and constrain its behavior on a finite collection of inputs. A proof of unsatisfiability for such a fitting problem can certify a finite trial, once the trace-fitting equivalence is established.
+This work targets the finite obstruction strategy: instead of enumerating enormous complete tables, encode one unknown reduced deterministic table and constrain its behavior on a finite collection of inputs. A proof of unsatisfiability for such a fitting problem can certify a finite trial, using the trace-fitting equivalence now established below.
 
 ## 1. Exact normalization
 
@@ -42,21 +42,36 @@ The exact table validity formula has
 
 clauses, using the existing pairwise one-hot encoding. At r=2 this is 1,008 Boolean variables and 56,466 clauses, verified by executable checks. This count does not include sample traces.
 
-## 3. Next obligation: shared-table trace fitting
+## 3. Exact shared-table trace fitting
 
-The preceding trace compiler encodes a known machine's transitions. The symbolic fitting compiler must instead guard a local case by its *unknown* table entry's selected instruction bit. A sample trace may only use the selected action. All sample traces must refer to that same table; independent copies of the table would make the test unsound.
+[Symbolic step](PvsNP/SymbolicStep.lean) · [Labelled trace](PvsNP/SymbolicTrace.lean) · [Joint samples](PvsNP/SynthesisSamples.lean) · [LRAT bridge](PvsNP/SynthesisCertificate.lean)
 
-The remaining proof should show that the joint sample CNF is satisfiable exactly when a single r-state reduced program returns the required answer for every sample within the prescribed clock. A verified UNSAT certificate for this formula would then prove a successful finite trial via the normalization theorem. A model would provide a candidate table, not a general SAT decider.
+The symbolic compiler guards each local running case with the selected instruction bit from its *shared* table entry. All other action alternatives are disabled. Already halted configurations copy all bits, and out-of-window actions are forbidden. The theorem `SymbolicStep.step_equivalent` proves equivalence to the existing known-machine step formula under a matching table, before assuming any valid rows. Consequently `step_correct` gives exact transition semantics.
 
-The aim is to advance beyond the first resource level with certificate-backed symbolic counterexample search. No result here establishes a successful trial for r≥2, and no finite collection of successful levels proves the outer universal quantifier.
+The symbolic trace constrains initial state zero, every adjacent row, and a requested final Boolean result. Both accepting and rejecting labels require actual halting; an exhausted computation cannot satisfy either label. The theorem `SymbolicTrace.eval_iff_chain` extends finite-window correctness to both Boolean outcomes.
 
-P vs NP remains open.
+Each sample has disjoint input, empty certificate and trace blocks. Only the table-choice block is shared. We prove that any satisfying assignment decodes to a single program passing every sample, and conversely that any one passing program extends to a satisfying assignment preserving previous blocks. In particular:
 
-## Verification
+* `SynthesisSamples.compile_correct`: satisfiability iff one reduced program returns every requested result within the individual clock.
+* `unsat_implies_trial`: a finite UNSAT instance with valid CNF labels, resource clocks and length bounds implies the original finite trial.
+* `trial_iff_unsat`: for r>0, the complete finite trial is equivalent to unsatisfiability of one executable shared-table CNF containing all words of the relevant lengths. The labels are computed by finite certificate search, not by a presumed efficient SAT algorithm.
+
+The compiler is exact but not yet efficient: the underlying case enumeration includes all three head positions, all three read symbols and every instruction, with complete row updates. At larger horizons this is too large to run directly. Factoring read-symbol selection, action choice and independently updated fields is the next engineering obligation.
+
+## 4. Certificate-backed verification
+
+The conversion to Lean's standard SAT formula preserves every literal and clause in order, with `model_iff_eval` establishing semantic equivalence. The standard DIMACS exporter uses positive identifiers (one plus each internal zero-based index). `verify_sound` transfers the soundness theorem of Lean's standard LRAT checker to this exact formula, and `verified_trial` transfers a successful checker proof to the finite trial with validated labels and clocks.
+
+The reproducible smoke instance has 277 variables and 7,639 clauses. It requires a zero-clock computation to halt true, so is deliberately UNSAT and does **not** meet the finite-trial clock. CaDiCaL generated an LRAT certificate, and Lean's checker accepted it. The smoke test also gives an independent kernel proof of unsatisfiability via `compile_correct`. The executable checker acceptance is not itself a kernel-reduced proof of a new trial; a future actual trial must establish the checker result in the kernel or use a separately audited certificate reconstruction path.
 
 ```sh
 lake build
-lake env lean -DwarningAsError=true PvsNP/TrialNormal.lean
-lake env lean -DwarningAsError=true PvsNP/SynthesisTable.lean
 lake env lean -DwarningAsError=true Audit.lean
+lake env lean -DwarningAsError=true tests/SynthesisCertificateSmoke.lean
+lake env lean --run tests/SynthesisCertificateSmoke.lean export /tmp/synthesis.cnf
+# CaDiCaL exits 20 on UNSAT.
+cadical --lrat --no-binary /tmp/synthesis.cnf /tmp/synthesis.lrat
+lake env lean --run tests/SynthesisCertificateSmoke.lean check /tmp/synthesis.lrat
 ```
+
+No new resource level r≥2 is proved here. Even a successful finite collection of levels would not establish the universal quantifier required to separate P from NP. P vs NP remains open.
