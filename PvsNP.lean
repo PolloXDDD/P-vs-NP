@@ -83,3 +83,5 @@ import PvsNP.VariableElimination
 import PvsNP.ParityProjection
 import PvsNP.ParityExtension
 import PvsNP.EliminationCleanup
+import PvsNP.InterfaceTable
+import PvsNP.InterfaceCNF

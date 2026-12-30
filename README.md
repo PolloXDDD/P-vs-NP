@@ -33,6 +33,8 @@ For the [NP-complete SAT language itself](CNF_BOUND.md), every fixed determinist
 
 ### From local conditions to a global result
 
+**[Finite boundary interfaces and exact bucket elimination](INTERFACES.md).** A concrete verified SAT solver joins only the factors containing the eliminated variable and enumerates boundary assignments. At boundary width w, the relation-probe count is at most 2·2^w·(m+k), for m initial factors and k elimination steps. A trivially satisfiable positive 2-CNF clique nevertheless forces width at least n−1 at the first elimination. This is an exact width-sensitive algorithm and representation-specific obstruction, not a general polynomial-time solver or a separation theorem.
+
 **[Exact existential projection and an exponential representation obstruction](PROJECTION.md).** Resolution-based variable elimination is proved exact on every surviving assignment. A linear-clause extended XOR chain (quadratic concrete bit encoding) projects to parity, which requires exponentially many clauses in ordinary CNF without auxiliary variables. The lower bound survives semantics-preserving cleanup. This is a representation obstruction, not a separation of P and NP.
 
 **[Residual SAT, witness extraction, and local-to-global compatibility](LOCAL_TO_GLOBAL.md).** Exact residual semantics give a verified decision-to-witness self-reduction with at most (n-3)/2+1 canonical CNF queries, each of at most n bits (truncated natural arithmetic). A uniform width-two cycle is globally inconsistent although all subfamilies of any prescribed bounded size are satisfiable. A precise gluing theorem identifies the additional overlap compatibility required. The efficient construction of compatible witnesses is not established.
