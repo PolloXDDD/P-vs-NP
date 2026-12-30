@@ -31,4 +31,4 @@ theorem NPComplete.criterion {K : Language}
 
 The project also proves transitivity of the reductions. A verified printer for reversal followed by itself supplies the identity map and reflexivity. The proofs of composition work for arbitrary input words, including the empty word.
 
-The next obligation for the [bounded computation compiler](COMPUTATION_SAT.md) is a uniform polynomial-time printer for its encoded formula. The reduction theorem requires a bound on execution as well as semantic correctness.
+For the [bounded computation compiler](COMPUTATION_SAT.md), the [uniform printer](SAT_TIME.md) now discharges the time obligation. The reduction theorem uses that bound on execution together with semantic correctness.

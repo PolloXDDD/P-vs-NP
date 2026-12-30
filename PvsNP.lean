@@ -37,3 +37,4 @@ import PvsNP.Printer.Compile
 import PvsNP.Printer.Tests
 import PvsNP.Printing.Dense
 import PvsNP.Printing.Slots
+import PvsNP.CookLevin

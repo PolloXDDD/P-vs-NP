@@ -87,7 +87,7 @@ The existential witnesses are the original verifier and its bounds, not a postul
 
 ## 5. What remains open
 
-**Subsequent progress.** [Composition in the original model](REDUCTIONS.md) now proves closure under reductions printed by a fixed finite family of stacks. The paragraph below records the state at the compiler checkpoint.
+**Subsequent progress.** The [polynomial printer](SAT_TIME.md) and [composition theorem](REDUCTIONS.md) complete both time obligations for this exact map. The [Cook–Levin theorem](PvsNP/CookLevin.lean) proves NP-completeness in the project. The paragraphs below record the state at the original compiler checkpoint.
 
 The source-to-target map is explicit and builds a polynomial number of local constraints. In a conventional implementation it is a polynomial-size tableau construction with straightforward polynomial-time list operations. The current formal theorem proves **semantic correctness and output size**, not a transition-count bound for a machine implementing the compiler on a binary input tape. That cost-preserving implementation theorem, and the closure of this exact machine model under the resulting reductions, remain to be formalized before claiming a fully internal Cook–Levin polynomial-time reduction theorem.
 

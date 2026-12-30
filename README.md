@@ -4,6 +4,12 @@
 
 [Analysis of gln](GLN.md) · [Declaration inventory](inventory.txt) · [Binary dictionary](LOOKUP.md) · [Axiom audit](Audit.lean)
 
+## Cook–Levin and the fixed SAT criterion
+
+[The formal theorem](PvsNP/CookLevin.lean) proves **NP-completeness of the concrete CNF language** for the [verified polynomial reductions](REDUCTIONS.md). The [time proof](SAT_TIME.md) uses the existing compiler and its exact dense numbering. It links a polynomial-time printer to an arbitrary original decider and counts their combined cost on a single work tape.
+
+The remaining question can be stated using one fixed eleven-state verifier. Lean proves `¬ PEqualsNP ↔ ∀ r, ∃ t, CNF.CNFTrial r t`. Each individual trial is decidable. The all-level statement is open.
+
 ## A separation under a restricted time budget
 
 [The tree version](TREE.md) shares prefixes and yields a gap proportional to input length. A verifier halts in n+1 steps, whereas every decider without a certificate fails within n+⌊n/128⌋ steps on arbitrarily long inputs. The precise statement is [`separation_at_fixed_rate`](PvsNP/Tree/LowerBound.lean).
@@ -33,15 +39,15 @@
 
 **[Finite work alphabets on the binary tape](SIMULATION.md).** Any fixed finite work alphabet can be implemented with constant overhead in the original machine. Lean proves equality of the answers at all scaled budgets, including timeout. A finite family of parallel stacks, with copies and internal blanks, has a verified quadratic simulation on that same tape.
 
-**[Bounded original-machine acceptance → SAT](COMPUTATION_SAT.md).** The executable CNF compiler is now sound and complete for arbitrary machines, input words, certificate-size bounds, and transition horizons. It combines fixed input, genuine variable-length certificates, all actual transitions, and final acceptance. Its output clause and literal counts are bounded by explicit polynomials; the encoded SAT instance has polynomial output length for every NP verifier in the original model. This formalizes the semantic and size parts of a Cook–Levin construction. The compiler's own transition-time bound is not yet formalized; P vs NP remains open.
+**[Bounded original-machine acceptance → SAT](COMPUTATION_SAT.md).** The executable CNF compiler is now sound and complete for arbitrary machines, input words, certificate-size bounds, and transition horizons. It combines fixed input, genuine variable-length certificates, all actual transitions, and final acceptance. Its output clause and literal counts are bounded by explicit polynomials; the encoded SAT instance has polynomial output length for every NP verifier in the original model. This formalizes the semantic and size parts of a Cook–Levin construction. The [subsequent time proof](SAT_TIME.md) uses this exact encoding.
 
 **[Exact transition and trace CNF](TRANSITIONS.md).** We encode each real local machine transition by guarded Boolean writes and frame copies, with 27qW³+2 cases for W=2B+1 tape positions. Lean proves the CNF equivalent to the actual tick, including halted padding and window errors, and proves polynomial clause/literal bounds. The combined trace formula is sound and complete for a prescribed read-only tape assignment.
 
-**[Finite tableau fields as CNF](ROWS.md).** Executable one-hot and guarded-clause constructors encode each finite snapshot and read-only tape. The row constraints decode to a unique real snapshot, disjoint time rows can share one Boolean assignment, and a polynomial length-selector construction represents exactly the binary certificates within the chosen bound. Explicit clause and literal counts are proved. The remaining operation is the local tick-to-CNF translation.
+**[Finite tableau fields as CNF](ROWS.md).** Executable one-hot and guarded-clause constructors encode each finite snapshot and read-only tape. The row constraints decode to a unique real snapshot, disjoint time rows can share one Boolean assignment, and a polynomial length-selector construction represents exactly the binary certificates within the chosen bound. Explicit clause and literal counts are proved. The [transition proof](TRANSITIONS.md) uses these fields for the local tick-to-CNF translation.
 
 **[Exact finite computation windows](WINDOW.md).** A radius-T tape window reproduces every result of T transitions of the original three-tape machine. Its padded trace has exactly T+1 rows, and acceptance is equivalent to initial, local adjacency and final constraints on that trace. Lean also proves that unknown certificates can be truncated to at most min(b,T+1) bits for a prescribed size bound b. This prepares a polynomial tableau encoding without enumerating tape contents.
 
-**[Verified circuit-to-3-CNF encoding](CIRCUITS.md).** An executable Tseitin transform for ordered circuits with arbitrary unary/binary Boolean truth tables preserves satisfiability in both directions; each gate adds at most four clauses and twelve literal occurrences. Composing with dense renaming gives a quadratic bound on the concrete bit-language representation and a proven accepting run of the eleven-state SAT verifier. This supplies a component for an eventual bounded-machine-computation reduction, not the full Cook–Levin theorem.
+**[Verified circuit-to-3-CNF encoding](CIRCUITS.md).** An executable Tseitin transform for ordered circuits with arbitrary unary/binary Boolean truth tables preserves satisfiability in both directions; each gate adds at most four clauses and twelve literal occurrences. Composing with dense renaming gives a quadratic bound on the concrete bit-language representation and a proven accepting run of the eleven-state SAT verifier. The separate [Cook–Levin proof](PvsNP/CookLevin.lean) uses the direct machine tableau.
 
 **[Exact CNF transport and a fixed-verifier separation test](CNF_TRANSPORT.md).** The executable dense renumbering preserves satisfiability and yields an output of at most (2L+4)L+C bits for L literal occurrences and C clauses, with L-bit certificates. We also prove that every accepted input is a canonical encoding of a satisfiable CNF. A single decidable finite obstruction predicate for this fixed 11-state verifier characterizes nonmembership of its language in P; success at all resource levels would separate P from NP. No such all-level success is established.
 
@@ -82,6 +88,7 @@ With Lean **4.34.1** and Lake, run from this directory:
 ```sh
 lake build
 lake env lean -DwarningAsError=true Audit.lean
+lake env leanchecker --fresh --verbose PvsNP
 ```
 
-Only the libraries bundled with Lean are used. The first command includes executable tests for tapes, certificates and exhausted step budgets. The second uses `#guard_msgs` to check the axiom dependencies of 14 theorems and inspects all theorem declarations in the `PvsNP` namespace. It rejects local axioms and dependencies other than `propext`, `Quot.sound`, and `Classical.choice`. This checks the written proofs independently of whether the definitions capture the intended problem.
+Only the libraries bundled with Lean are used. The first command includes executable tests for tapes, certificates and exhausted step budgets. The second uses `#guard_msgs` to check the axiom dependencies of 14 theorems and inspects all theorem declarations in the `PvsNP` namespace. It rejects local axioms and dependencies other than `propext`, `Quot.sound`, and `Classical.choice`. The third replays the imported declarations in a fresh Lean kernel environment. This checks the written proofs independently of whether the definitions capture the intended problem.
