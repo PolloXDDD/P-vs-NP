@@ -101,9 +101,9 @@ edges,
 The proof is uniform and requires no assumption about the existence
 of a special graph family. In a bounded-degree graph family with a
 large boundary at every balanced cut, it would yield a lower bound
-for **every** variable order. Establishing a suitable explicit family
-and its balanced-cut combinatorics is the next target. No such
-uniform all-order lower bound is claimed yet.
+for **every** variable order. The subsequent [grid-width result](GRID_WIDTH.md) closes this
+all-order family gap constructively, using same-parity mixed lines
+in a square grid.
 
 ## Reproducibility
 

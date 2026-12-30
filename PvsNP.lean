@@ -91,3 +91,8 @@ import PvsNP.MatchingWidth
 import PvsNP.InducedMatching
 import PvsNP.GreedyCut
 import PvsNP.GraphDegree
+import PvsNP.GridBalance
+import PvsNP.GridGeometry
+import PvsNP.GridWidth
+import PvsNP.GridOrder
+import PvsNP.GridGrowth

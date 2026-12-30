@@ -33,6 +33,8 @@ For the [NP-complete SAT language itself](CNF_BOUND.md), every fixed determinist
 
 ### From local conditions to a global result
 
+**[Explicit all-order superpolynomial diagram width](GRID_WIDTH.md).** The positive 2-CNF of the n-by-n grid requires exact deterministic ordered diagram width at least 2^ceil(n/8) under every variable permutation. Balanced cuts construct sufficiently large induced matchings, and the canonical input has polynomial bit length. A quantified theorem excludes every polynomial width cap for this representation. The graph formulas are trivially SAT, so this is not a lower bound on general SAT algorithms.
+
 **[Shared symbolic interfaces and residual-state lower bounds](DIAGRAMS.md).** Exact finite-state ordered diagrams must distinguish inequivalent prefixes. Block-order equality needs 2^n states whereas an interleaved diagram uses three; parity uses two. A uniform induced-matching and greedy cut theorem extends the state lower bound to positive graph CNFs with bounded neighborhoods and crossing incidence. This concerns exact relation representations, not general SAT runtime.
 
 **[Finite boundary interfaces and exact bucket elimination](INTERFACES.md).** A concrete verified SAT solver joins only the factors containing the eliminated variable and enumerates boundary assignments. At boundary width w, the relation-probe count is at most 2·2^w·(m+k), for m initial factors and k elimination steps. A trivially satisfiable positive 2-CNF clique nevertheless forces width at least n−1 at the first elimination. This is an exact width-sensitive algorithm and representation-specific obstruction, not a general polynomial-time solver or a separation theorem.
