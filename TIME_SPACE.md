@@ -88,6 +88,10 @@ expanding n² as ng + 32bkn gives n² ≤ 256 bg floor(log₂ n).
 This establishes the stated inequality without rounding away an
 infinite set of lengths.
 
+The [single-cut upper bound](CUT_CAPACITY.md) proves that the order
+b = Θ(n/log n) is optimal for any such family in this language,
+even allowing arbitrary distinguishing continuations.
+
 ## How many hard words?
 
 [Many](PvsNP/TimeSpace/Many.lean) proves that the diagonal words

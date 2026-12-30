@@ -118,6 +118,7 @@ import PvsNP.Cumulative.Lower
 import PvsNP.Trimmed.Deletion
 import PvsNP.Trimmed.Spread
 import PvsNP.Sparse.Linear
+import PvsNP.CutCapacity.Sharp
 import PvsNP.SignedFrontier
 import PvsNP.SignedFrontierBounds
 import PvsNP.SignedProject

@@ -16,6 +16,8 @@ For the [NP-complete SAT language itself](CNF_BOUND.md), every fixed determinist
 
 The [time-space tradeoff](TIME_SPACE.md) holds on a common sequence of canonical unsatisfiable words. The [cumulative version](CUMULATIVE.md) allows erasure. Even after [deleting the most expensive ⌊n/4⌋ crossings](TRIMMED.md), the remaining crossings of the middle region must carry a total charge of at least n²/(1024 ⌊log₂ n⌋). The [nonblank-cell bound](SPARSE.md) shows that a linear-time rejection requires Ω(n/(log n log log n)) simultaneously occupied cells at crossings of more than n/4 distinct boundaries, for fixed control and a fixed linear time constant. These bounds still permit polynomial time.
 
+The [single-cut capacity theorem](CUT_CAPACITY.md) explains the logarithm in this approach. Among prefixes of length at most n, the maximum number distinguishable by shared suffixes is 2^Θ(n/log n). The upper bound includes arbitrary binary inputs. The lower bound uses canonical formulas of one common total length.
+
 [The tree version](TREE.md) shares prefixes and yields a gap proportional to input length. A verifier halts in n+1 steps, whereas every decider without a certificate fails within n+⌊n/128⌋ steps on arbitrarily long inputs. The precise statement is [`separation_at_fixed_rate`](PvsNP/Tree/LowerBound.lean).
 
 **The tree language is in P.** A [25-state decider](PvsNP/Tree/Deterministic/Correct.lean) establishes the upper bound max(3, ⌊10n/3⌋) without a certificate and in the same model. This limits the scope of the preceding gap.
