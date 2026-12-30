@@ -85,3 +85,9 @@ import PvsNP.ParityExtension
 import PvsNP.EliminationCleanup
 import PvsNP.InterfaceTable
 import PvsNP.InterfaceCNF
+import PvsNP.DecisionDiagram
+import PvsNP.EqualityDiagram
+import PvsNP.MatchingWidth
+import PvsNP.InducedMatching
+import PvsNP.GreedyCut
+import PvsNP.GraphDegree
