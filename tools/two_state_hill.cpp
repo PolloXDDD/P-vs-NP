@@ -35,6 +35,7 @@ int main(int argc,char**argv){
  if(words.empty()){cerr<<"No labelled samples supplied\n";return 1;}
  stable_sort(words.begin(),words.end(),[](const Word&a,const Word&b){return a.label>b.label;});
  vector<array<int,18>> seeds={
+ {0,22,42,19,35,18,53,28,19,1,14,47,28,16,21,28,0,7},
  {8,0,13,19,35,18,53,22,43,1,29,15,28,16,21,28,0,47},
  {0,40,49,19,35,18,53,43,15,1,38,14,28,16,21,28,0,20},
  {0,3,37,19,44,18,53,4,0,1,37,14,28,45,23,28,16,2},

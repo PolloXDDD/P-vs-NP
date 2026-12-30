@@ -64,3 +64,8 @@ import PvsNP.FieldBits
 import PvsNP.CompactTrace
 import PvsNP.CompactSamples
 import PvsNP.TwoStateLimits
+import PvsNP.PartialControl
+import PvsNP.DemandCriterion
+
+import PvsNP.PartialWitness
+import PvsNP.PartialRefute

@@ -335,3 +335,96 @@ successful heuristic replay. The build completed 113 jobs and the
 axiom audit passed for 3,206 theorem declarations. No successful
 level-two trial or all-resource separation argument has been proved.
 P versus NP remains open.
+
+## 9. Exact demand-driven control search
+
+A separate search path dispenses with the shared-table CNF and explores
+only table entries actually reached by a sample execution. Its unknown
+entry is a branch point, not a rejection. For each partial control
+`p : Key q → Option (Index q)`, the evaluator in
+`PvsNP/PartialControl.lean` returns either a finished result (including
+clock exhaustion) or the first missing transition. Lean proves:
+
+- `done_sound`: every total extension has exactly the same finished result.
+- `query_unknown`: a requested entry is genuinely unassigned.
+- `pass_sound` and `fail_sound`: completed sample checks transfer to every
+  total extension; an erroneous completed trace eliminates the entire
+  partial-control subtree.
+- `unknowns_decrease`: assigning a queried entry strictly reduces the
+  remaining finite set. The initial number of entries is exactly 9q.
+- `search_sound` and `search_complete`: the recursive Boolean search
+  is sound at any assignment depth and complete when that depth covers
+  the remaining entries. Branches enumerate all 2+27q possible actions.
+- `solve_correct`: the full search returns true exactly when one
+  deterministic table fits every sample.
+- `solve_false_iff`: with the exact labels and resource clocks,
+  a false result is equivalent to the original `CNFTrial`.
+
+The inspector checks every sample for an already determined failure
+before branching, even if another sample has queried an unknown entry.
+The assignment-depth bound is distinct from the actual resource clock
+of every sample. All simulation is still in the original machine model.
+The worst case remains exponential.
+
+`PvsNP/DemandCriterion.lean` connects this exact executable procedure
+to the existing Cook–Levin theorem:
+
+```lean
+theorem separation_iff_demand :
+    ¬ PEqualsNP ↔ ∀ r (hr : 0<r), ∃ t,
+      solve hr (CNF.fastSamples r t)=false
+
+theorem equality_iff_demand :
+    PEqualsNP ↔ ∃ r, ∃ hr : 0<r, ∀ t,
+      solve hr (CNF.fastSamples r t)=true
+```
+
+Neither quantified side has been established. Unlike the SAT encoding,
+this route needs no external SAT solver or certificate parser.
+`PvsNP/PartialRefute.lean` also supplies composable refutation rules
+that do not depend on the search's fixed branching order:
+`refutes_trace` excludes all completions using one actual erroneous trace,
+`refutes_split` combines all choices at any entry, and
+`refutes_empty_trial` transfers a full partial-control refutation with
+valid samples directly to the finite criterion.
+
+### Experiments
+
+The original ten-input first-level obstruction was reproduced using
+the executable Lean search in about 8.4 seconds. The independent C++
+mirror (`tools/partial_control.cpp`) explored 49,939 nodes, pruning
+48,217, in about 0.014 seconds and reported UNSAT. The full kernel
+reduction of this experiment was not completed within 120 seconds;
+the previously proved first-level theorem remains the formal result.
+Three small smoke results (empty samples, zero-clock failure and
+incompatible one-clock outcomes) are independently proved with
+kernel reduction in `PvsNP/PartialWitness.lean`.
+
+At level two the C++ search found a full-clock table fitting twelve
+selected words (including length-nine positives and negatives) after
+15,481,927 nodes, 15,205,453 prunes and about 20.4 seconds. Lean proves
+that the proposed table satisfies every selected sample
+(`demandCandidate_fits`), and independently refutes the table using
+the negative word `000000011` (`demandCandidate_refuted`).
+It is not a witness for the whole length-nine horizon. An expanded
+eighteen-sample search reached 39,374,848 nodes (38,671,716 prunes)
+in 60 seconds and returned INCONCLUSIVE.
+Heuristic search through length nine still returned best weighted
+score six, not a complete witness. There is no new positive trial.
+
+Reproduction:
+
+```sh
+lake build
+lake env lean -DwarningAsError=true Audit.lean
+lake env lean --run tests/PartialTrial.lean first
+lake env lean --run tests/TrialLabels.lean 1 5 > /tmp/first-labels.txt
+awk '$1=="10000"||$1=="11000"||$1=="10"||$1=="11"||$1=="100"||$1=="110"||$1=="1000"||$1=="1100"||$1=="01"||$1=="00100"' /tmp/first-labels.txt > /tmp/first-samples.txt
+c++ -O3 tools/partial_control.cpp -o /tmp/partial-control
+/tmp/partial-control 1 30 < /tmp/first-samples.txt
+```
+
+The C++ mirror is experimental, and its UNSAT reports require
+independent proof before use in a new trial. A timeout is explicitly
+inconclusive. The verified build completed 117 jobs and the axiom audit
+passed for 3,285 theorem declarations. P versus NP remains open.
