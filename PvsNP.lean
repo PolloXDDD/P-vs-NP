@@ -140,3 +140,9 @@ import PvsNP.BooleanWeighted
 import PvsNP.BooleanMobius
 import PvsNP.BooleanWide
 import PvsNP.BooleanHitting
+import PvsNP.BooleanModular
+import PvsNP.BooleanResidues
+import PvsNP.SignedGroupModular
+import PvsNP.ModulusCover
+import PvsNP.SmallModuli
+import PvsNP.SignedGroupResidueOps

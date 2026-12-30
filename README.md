@@ -37,6 +37,8 @@ The [single-cut capacity theorem](CUT_CAPACITY.md) explains the logarithm in thi
 
 ### From local conditions to a global result
 
+**[Deterministic small-modulus SAT criterion](MODULAR_COUNT.md).** A single integer point modulo an odd modulus recovers the exact model count. An elementary finite-difference proof then shows that the n+1 odd moduli 2n+3 through 4n+3 detect every positive count on n variables. Executable weighted and grouped evaluators are proved correct, including a grouped implementation that reduces scalar operations at each merge and projection. This replaces large integer arithmetic by logarithmic-bit residues and a polynomial number of specified evaluations; the complexity of the general state search is still open.
+
 **[Boolean quotient and weighted identity testing](BOOLEAN_POLYNOMIAL.md).** Exact CNF arithmetization, unique square-free normal forms, Möbius coefficient bounds and a weighted clause-event evaluator are proved in Lean. A finite integer-grid root bound gives a conditional one-sided-error SAT route if the extension can be evaluated efficiently. One wide clause has exponentially many monomials but a compact exact scalar evaluation. Neither the efficient general evaluator nor deterministic P vs NP is resolved.
 
 **[Dynamic row-histogram quotient](SIGNED_GROUPS.md).** Variables with equal remaining coverage masks become exchangeable for the scalar signed transform. Their permission histograms merge when suffix rows become equal; expired groups are summed out exactly. A fixed shape of g row types has at most (n+1)^(2g) keys and coefficients of O(n+k) bits. The verified structural solver reduces 256 projected states to nine in the eight-variable units-then-OR example. General polynomial time is not established.
