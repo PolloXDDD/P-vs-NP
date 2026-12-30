@@ -12,6 +12,8 @@ The remaining question can be stated using one fixed eleven-state verifier. Lean
 
 ## A separation under a restricted time budget
 
+For the [NP-complete SAT language itself](CNF_BOUND.md), every fixed deterministic machine fails within n+⌊n/(256·⌊log₂ n⌋)⌋ queries on a canonical formula of **every sufficiently large length n**. The certified lower bound still allows a larger linear time budget. The proof supplies a concrete successful trial at resource level one.
+
 [The tree version](TREE.md) shares prefixes and yields a gap proportional to input length. A verifier halts in n+1 steps, whereas every decider without a certificate fails within n+⌊n/128⌋ steps on arbitrarily long inputs. The precise statement is [`separation_at_fixed_rate`](PvsNP/Tree/LowerBound.lean).
 
 **The tree language is in P.** A [25-state decider](PvsNP/Tree/Deterministic/Correct.lean) establishes the upper bound max(3, ⌊10n/3⌋) without a certificate and in the same model. This limits the scope of the preceding gap.
