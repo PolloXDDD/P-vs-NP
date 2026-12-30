@@ -25,7 +25,7 @@
 
 ### From local conditions to a global result
 
-**[Finite work alphabets on the binary tape](SIMULATION.md).** Any fixed finite work alphabet can be implemented with constant overhead in the original machine. Lean proves equality of the answers at all scaled budgets, including timeout.
+**[Finite work alphabets on the binary tape](SIMULATION.md).** Any fixed finite work alphabet can be implemented with constant overhead in the original machine. Lean proves equality of the answers at all scaled budgets, including timeout. A finite family of parallel stacks, with copies and internal blanks, has a verified quadratic simulation on that same tape.
 
 **[Bounded original-machine acceptance → SAT](COMPUTATION_SAT.md).** The executable CNF compiler is now sound and complete for arbitrary machines, input words, certificate-size bounds, and transition horizons. It combines fixed input, genuine variable-length certificates, all actual transitions, and final acceptance. Its output clause and literal counts are bounded by explicit polynomials; the encoded SAT instance has polynomial output length for every NP verifier in the original model. This formalizes the semantic and size parts of a Cook–Levin construction. The compiler's own transition-time bound is not yet formalized; P vs NP remains open.
 

@@ -31,3 +31,4 @@ import PvsNP.TraceCNF
 import PvsNP.ComputeCNF
 import PvsNP.PolyBounds
 import PvsNP.Simulation.Alphabet
+import PvsNP.Simulation.Sweep
