@@ -428,3 +428,90 @@ The C++ mirror is experimental, and its UNSAT reports require
 independent proof before use in a new trial. A timeout is explicitly
 inconclusive. The verified build completed 117 jobs and the axiom audit
 passed for 3,285 theorem declarations. P versus NP remains open.
+
+## 10. Uniform symmetry reduction of the control space
+
+The table search includes many descriptions of the same computation.
+Three symmetries of the reduced model are now proved in
+`PvsNP/ControlSymmetry.lean` for **arbitrary positive state count**:
+
+1. A bijection of the finite states that fixes initial state zero.
+2. Exchanging false and true on the work tape while preserving blank.
+3. Reflecting the work tape, changing its head coordinate from i
+   to -i and exchanging left and right work-head moves.
+
+The input bits, input tape coordinates, certificate tape, and Boolean
+halting answers are unchanged. The theorem `config_advance` commutes
+the transformed configuration with a real machine step, and
+`run_same` / `eval_same` preserve the outcome at **every** clock,
+including timeout, rather than only preserving eventual acceptance.
+
+For partial controls, `Neutral` requires each already specified
+address and decoded instruction to be fixed pointwise. The
+`represent_extension` theorem reconstructs a total table preserving
+the actual assigned indices without assuming that the instruction
+decoder is injective. The general `refutes_orbit` theorem makes a
+restricted branch set complete whenever every excluded action has a
+symmetry representative in the allowed set.
+
+`PvsNP/OrbitRules.lean` establishes three safe concrete rules:
+
+- Before any assigned key reads a nonblank work symbol and before any
+  instruction writes one, a query reading blank can exclude writes of
+  true (false is the representative).
+- Before any assigned instruction moves the work head away from stay,
+  a new action can exclude left moves (right is the representative).
+- If all assigned source and target states lie below a given fresh
+  state number, and the new query is also in the named prefix, all
+  unnamed target states can be represented by the first fresh one.
+
+These rules apply only under their stated conditions. They are not
+global restrictions on all machines.
+
+### Verified executable orbit search
+
+`PvsNP/OrbitSearch.lean` implements the joint color/reflection rule.
+The executable checks the assigned portion before every branch.
+`allowed_cover` proves that all omitted choices are represented by
+a simultaneous symmetry. `orbit_sound` proves that a successful
+search has a real fitting completion, and `orbit_refute` proves
+that a full-depth failure excludes every completion.
+`orbitSolve_eq` proves equality with the unrestricted demand
+solver for every sample list. The fresh-state rule is also proved,
+but is not yet incorporated into this Lean executable.
+
+`PvsNP/OrbitCriterion.lean` transfers the exact equivalence to
+`CNFTrial` and to both unbounded Cook–Levin criteria. No new
+assumption is introduced, and the outer resource and horizon
+quantifiers remain unresolved.
+
+### Experimental comparison
+
+For the ten-input first-level obstruction, the C++ mirror with
+orbit pruning visited 12,826 nodes and pruned 12,364, versus 49,939
+nodes in the unrestricted run: about 3.9 times fewer visited nodes.
+The Lean executable returned false in about 7.5 seconds, versus
+8.4 seconds for the earlier demand solver. The theoretical
+correctness proof is uniform; these timings are only local
+measurements, not a proof of a worst-case speedup.
+
+The eighteen-sample level-two run with orbit pruning still reached
+a 60-second timeout (37,482,496 visited nodes) and reported
+INCONCLUSIVE. No new positive trial or complete horizon-nine
+witness was found. The experimental C++ mirror optionally also
+chooses the most frequent queried entry (35,808 nodes at level one;
+35,672,064 nodes before the level-two timeout), but its external results
+do not constitute Lean proofs.
+
+Reproduction:
+
+```sh
+lake build
+lake env lean -DwarningAsError=true Audit.lean
+lake env lean --run tests/OrbitTrial.lean first
+c++ -O3 tools/partial_control.cpp -o /tmp/partial-control
+/tmp/partial-control 1 30 orbit < /tmp/first-samples.txt
+```
+
+The build completed 121 jobs with 3,402 audited theorem
+declarations. The P versus NP question remains open.

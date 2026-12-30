@@ -69,3 +69,7 @@ import PvsNP.DemandCriterion
 
 import PvsNP.PartialWitness
 import PvsNP.PartialRefute
+import PvsNP.ControlSymmetry
+import PvsNP.OrbitRules
+import PvsNP.OrbitSearch
+import PvsNP.OrbitCriterion

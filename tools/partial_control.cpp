@@ -13,7 +13,8 @@ using namespace std;
 struct Sample { string word; int label, fuel; };
 vector<Sample> samples;
 vector<int> table;
-uint64_t nodes=0, pruned=0;
+uint64_t nodes=0, pruned=0, orbitSkipped=0;
+bool useOrbit=false, useFrequency=false;
 int actions=0;
 chrono::steady_clock::time_point deadline;
 // -1 is an incorrect finished/expired trace, 0 is a correct trace,
@@ -35,13 +36,44 @@ int search(){
     ++nodes;
     if((nodes&4095)==0 && chrono::steady_clock::now()>=deadline) return -1;
     int k=-1;
+    vector<int> counts(useFrequency?table.size():0);
+    int best=0;
     for(const auto &s:samples){
         int r=inspect(s);
         if(r<0){++pruned;return 0;}
-        if(r>0 && k<0) k=r-1;
+        if(r>0){
+            if(k<0) k=r-1;
+            if(useFrequency){
+                counts[r-1]+=s.label?2:1;
+                if(counts[r-1]>best){best=counts[r-1];k=r-1;}
+            }
+        }
     }
     if(k<0)return 1;
+    bool colorFree=useOrbit && k%3==0, reflectFree=useOrbit;
+    int next=1;
+    if(useOrbit){
+        for(size_t j=0;j<table.size();++j){
+            int v=table[j];
+            if(v<0)continue;
+            next=max(next,int(j/9)+1);
+            if(j%3!=0)colorFree=false;
+            if(v>=2){
+                int z=v-2;
+                next=max(next,z/27+1);
+                if((z%27)/9!=0)colorFree=false;
+                if(z%3!=1)reflectFree=false;
+            }
+        }
+        next=max(next,k/9+1);
+    }
     for(int a=0;a<actions;a++){
+        if(useOrbit && a>=2){
+            int z=a-2;
+            if((colorFree && (z%27)/9==2) || (reflectFree && z%3==0) || z/27>next){
+                ++orbitSkipped; continue;
+            }
+        }
         table[k]=a;
         int r=search();
         if(r!=0)return r;
@@ -53,6 +85,8 @@ int main(int argc,char**argv){
     if(argc<3){cerr<<"expected states seconds\n";return 2;}
     int q=stoi(argv[1]), seconds=stoi(argv[2]);
     if(q<1 || q>1000 || seconds<1)return 2;
+    useFrequency=argc>3 && string(argv[3])=="orbit-frequency";
+    useOrbit=useFrequency || (argc>3 && string(argv[3])=="orbit");
     table.assign(9*q,-1);actions=2+27*q;
     Sample s;
     while(cin>>s.word>>s.label>>s.fuel){
@@ -67,7 +101,7 @@ int main(int argc,char**argv){
     });
     deadline=chrono::steady_clock::now()+chrono::seconds(seconds);
     int r=search();
-    cout<<"nodes="<<nodes<<" pruned="<<pruned<<" result="<<(r==1?"SAT":r==0?"UNSAT":"INCONCLUSIVE")<<"\n";
+    cout<<"nodes="<<nodes<<" pruned="<<pruned<<" orbit-skipped="<<orbitSkipped<<" result="<<(r==1?"SAT":r==0?"UNSAT":"INCONCLUSIVE")<<"\n";
     if(r==1){for(auto a:table)cout<<max(0,a)<<" ";cout<<"\n";}
     return 0;
 }
