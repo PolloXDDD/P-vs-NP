@@ -25,6 +25,8 @@
 
 ### From local conditions to a global result
 
+**[Time for dense CNF encoding](SAT_TIME.md).** Given a polynomial traversal of the original literal indices, two verified passes produce exactly the existing dense encoding. The proof charges every dictionary lookup.
+
 **[Verified word-program compiler](PRINTING.md).** Assignments, tests and loops compile to fixed finite control. A proved polynomial execution bound for a word program gives a polynomial-time map usable by the original decider.
 
 **[Polynomial-time reductions in the original model](REDUCTIONS.md).** A verified finite-stack transducer can feed an arbitrary original decider. The proof counts both phases on the single work tape. The resulting reductions are reflexive and transitive, and P is closed under their preimages.
