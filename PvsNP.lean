@@ -125,3 +125,10 @@ import PvsNP.SignedFrontierBounds
 import PvsNP.SignedProject
 import PvsNP.SignedBoundary
 import PvsNP.SignedProjectBounds
+import PvsNP.SignedHistogram
+import PvsNP.SignedGroupStep
+import PvsNP.SignedGroupFrontier
+import PvsNP.SignedGroupProject
+import PvsNP.SignedGroupShape
+import PvsNP.SignedGroupBounds
+import PvsNP.SignedGroupMass

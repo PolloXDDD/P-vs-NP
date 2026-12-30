@@ -37,6 +37,8 @@ The [single-cut capacity theorem](CUT_CAPACITY.md) explains the logarithm in thi
 
 ### From local conditions to a global result
 
+**[Dynamic row-histogram quotient](SIGNED_GROUPS.md).** Variables with equal remaining coverage masks become exchangeable for the scalar signed transform. Their permission histograms merge when suffix rows become equal; expired groups are summed out exactly. A fixed shape of g row types has at most (n+1)^(2g) keys and coefficients of O(n+k) bits. The verified structural solver reduces 256 projected states to nine in the eight-variable units-then-OR example. General polynomial time is not established.
+
 **[Signed frontiers and past/future boundary projection](SIGNED_FRONTIER.md).** Equal domain keys merge by adding signed coefficients; expired variables are summed out exactly. The scalar transform has at most 3^b states at a stage with b observed, still-live variable rows, and coefficient magnitudes have O(n+k) bits after k processed clauses. The result is a verified structural algorithm, not a uniform polynomial-time bound.
 
 **[Signed algebraic counting and independent components](SIGNED_COUNT.md).** An exact integer inclusion-exclusion identity over uncovered-clause events gives model counting without materializing assignment masks. A verified domain recursion cancels identical child states and prunes impossible events. Repeated unit clauses need exactly 2m+1 nodes rather than 2^m terms. Independent factors multiply, and an executable component decomposition is proved exact for every CNF. This yields structural speedups, not a general polynomial-time bound.
