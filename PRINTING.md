@@ -21,3 +21,15 @@ theorem Printable.polyMap {f : Bits → Bits} (h : Printable f) : PolyMap f
 ```
 
 Together with `InP.preimage`, this turns a polynomial bound on source execution into a time bound in the original model for the composed decider.
+
+## Uniform word builders
+
+[Word routines](PvsNP/Printer/Words.lean) · [Builders](PvsNP/Printer/Build.lean) · [Bounded iteration](PvsNP/Printer/Iteration.lean) · [Unary arithmetic](PvsNP/Printer/Arithmetic.lean) · [Tests](PvsNP/Printer/Tests.lean)
+
+`Build Γ f` simultaneously bounds the length of the word and the work to construct it. A builder works with arbitrary scratch values and arbitrary locations of its inputs below the output register. It preserves every earlier register. This lets a nested program reuse the same temporary storage on every iteration. The program and polynomial are fixed independently of the data.
+
+A transfer moves m bits in 3m+1 source steps. Two transfers through an empty temporary register prepend a string of length m in 6m+3 steps. A separate routine drops m positions in 3m+1 steps, even if the data ends earlier.
+
+`Build.range` supports dependent indices i of type `Fin (n x)`. A single body must work on all valid pairs (x,i). Its context size stays the size of x. For a body with cost and length at most q, the countdown loop prepends n fragments in n·(7q+5)+1 source steps, after initializing the accumulator and counter. A prefix invariant proves that their final order agrees exactly with `List.finRange`.
+
+Numbers use unary strings of true bits. The proof covers addition, truncated subtraction, minimum, multiplication, a fixed power, the original polynomial bounds, symbol tests and comparison. In particular `verifier_horizon` builds the unary word for p(|x|+b(|x|)) with polynomial cost.
