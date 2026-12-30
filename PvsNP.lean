@@ -73,3 +73,9 @@ import PvsNP.ControlSymmetry
 import PvsNP.OrbitRules
 import PvsNP.OrbitSearch
 import PvsNP.OrbitCriterion
+import PvsNP.Residual
+
+import PvsNP.SelfReduction
+import PvsNP.LocalObstruction
+import PvsNP.AssignmentGluing
+import PvsNP.SelfReductionCost
