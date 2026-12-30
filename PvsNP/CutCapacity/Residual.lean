@@ -85,22 +85,35 @@ noncomputable def name (n k : Nat) (x : Bits) : Bits :=
     true :: (Classical.choose (decompose h.1 h.2)).name k
   else []
 
-theorem same_continuations {n k : Nat} (hk : 0 < k) {x y : Bits}
-    (hx : x.length ≤ n) (hy : y.length ≤ n) (eq : name n k x = name n k y) (z : Bits) :
-    LanguageOfCNF (x ++ z) ↔ LanguageOfCNF (y ++ z) := by
+def Fresh (x y : Bits) : Prop :=
+  ∀ w z : Bits, scan w (.boundary .fresh) 0 (x ++ z) = scan w (.boundary .fresh) 0 (y ++ z)
+
+theorem same_scan {n k : Nat} (hk : 0 < k) {x y : Bits}
+    (hx : x.length ≤ n) (hy : y.length ≤ n) (eq : name n k x = name n k y) :
+    Fresh x y := by
+  intro w z
   classical
   by_cases a : Live x
   · by_cases b : Live y
     · rw [name,name,dite_eq_left ⟨hx,a⟩,dite_eq_left ⟨hy,b⟩] at eq
       have ex := Classical.choose_spec (decompose hx a)
       have ey := Classical.choose_spec (decompose hy b)
-      rw [ex,ey,language_scan,language_scan]
-      apply exists_congr
-      intro w
-      rw [Frame.agree hk (List.cons.inj eq).2]
+      rw [ex,ey,Frame.agree hk (List.cons.inj eq).2]
     · simp [name,hx,hy,a,b] at eq
   · by_cases b : Live y
     · simp [name,hx,hy,a,b] at eq
-    · exact ⟨fun h => False.elim (a ⟨z,h⟩),fun h => False.elim (b ⟨z,h⟩)⟩
+    · apply Bool.eq_iff_iff.mpr
+      exact ⟨fun h => False.elim (a ⟨z,(language_scan _).mpr ⟨w,h⟩⟩),
+        fun h => False.elim (b ⟨z,(language_scan _).mpr ⟨w,h⟩⟩)⟩
+
+theorem Fresh.language {x y : Bits} (h : Fresh x y) (z : Bits) :
+    LanguageOfCNF (x ++ z) ↔ LanguageOfCNF (y ++ z) := by
+  rw [language_scan,language_scan]
+  exact exists_congr fun w => by rw [h w z]
+
+theorem same_continuations {n k : Nat} (hk : 0 < k) {x y : Bits}
+    (hx : x.length ≤ n) (hy : y.length ≤ n) (eq : name n k x = name n k y) (z : Bits) :
+    LanguageOfCNF (x ++ z) ↔ LanguageOfCNF (y ++ z) :=
+  (same_scan hk hx hy eq).language z
 
 end PvsNP.CutCapacity

@@ -63,26 +63,24 @@ theorem name_size {n k : Nat} (positive : 0 < k) (small : 32*k ≤ n.log2)
     simp only [List.length_nil,Nat.zero_add,Nat.mul_one]
     omega
 
-/-- A bounded description for every prefix up to n bits, preserving
-    the full (unbounded) residual language. -/
-theorem descriptions (n : Nat) :
+/-- Preserve the verifier separately for every certificate. -/
+theorem scanner_descriptions (n : Nat) :
     ∃ (d : Nat) (f : Bits → Bits), d*n.log2 ≤ 512*n ∧
       (∀ x : Bits, x.length ≤ n → (f x).length < d) ∧
-      ∀ x y : Bits, x.length ≤ n → y.length ≤ n → f x = f y →
-        ∀ z, LanguageOfCNF (x ++ z) ↔ LanguageOfCNF (y ++ z) := by
+      ∀ x y : Bits, x.length ≤ n → y.length ≤ n → f x = f y → Fresh x y := by
   by_cases short : n.log2 < 32
   · refine ⟨n+1,id,?_,by intro x hx; exact Nat.lt_succ_of_le hx,?_⟩
     · rw [Nat.succ_mul]
       have := Nat.mul_le_mul_left n (Nat.le_of_lt short)
       have := Nat.log2_le_self n
       omega
-    · intro x y _ _ eq z
+    · intro x y _ _ eq w z
       rw [show x = y from eq]
   · let k := n.log2 / 32
     have pos : 0 < k := by unfold k; omega
     have small : 32*k ≤ n.log2 := by unfold k; omega
     have big : n.log2 ≤ 64*k := by unfold k; omega
-    refine ⟨8*n/k,name n k,?_,?_,fun _ _ hx hy eq => same_continuations pos hx hy eq⟩
+    refine ⟨8*n/k,name n k,?_,?_,fun _ _ hx hy eq => same_scan pos hx hy eq⟩
     · apply Nat.le_trans (Nat.mul_le_mul_left _ big)
       rw [Nat.mul_left_comm]
       have := Nat.div_mul_le_self (8*n) k
@@ -91,5 +89,15 @@ theorem descriptions (n : Nat) :
       apply (Nat.le_div_iff_mul_le pos).mpr
       rw [Nat.mul_comm]
       exact name_size pos small big hx
+
+/-- A bounded description for every prefix up to n bits, preserving
+    the full (unbounded) residual language. -/
+theorem descriptions (n : Nat) :
+    ∃ (d : Nat) (f : Bits → Bits), d*n.log2 ≤ 512*n ∧
+      (∀ x : Bits, x.length ≤ n → (f x).length < d) ∧
+      ∀ x y : Bits, x.length ≤ n → y.length ≤ n → f x = f y →
+        ∀ z, LanguageOfCNF (x ++ z) ↔ LanguageOfCNF (y ++ z) := by
+  obtain ⟨d,f,budget,cost,read⟩ := scanner_descriptions n
+  exact ⟨d,f,budget,cost,fun x y hx hy eq => (read x y hx hy eq).language⟩
 
 end PvsNP.CutCapacity

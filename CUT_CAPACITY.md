@@ -105,3 +105,6 @@ lake build PvsNP.CutCapacity.Sharp
 lake env lean -DwarningAsError=true tests/CutCapacity.lean
 lake env leanchecker --verbose PvsNP.CutCapacity
 ```
+
+[Several pieces and arbitrary contexts](CONTEXTS.md) extends the
+upper bound to interleaved inputs and two-sided comparisons.
