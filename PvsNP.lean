@@ -108,3 +108,5 @@ import PvsNP.SignedDomains
 import PvsNP.SignedFactors
 import PvsNP.SignedComponents
 import PvsNP.SignedExample
+
+import PvsNP.CutRank.Components
