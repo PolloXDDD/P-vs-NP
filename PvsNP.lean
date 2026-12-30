@@ -46,3 +46,7 @@ import PvsNP.SymbolicStep
 import PvsNP.SymbolicTrace
 import PvsNP.SynthesisSamples
 import PvsNP.SynthesisCertificate
+import PvsNP.FastRead
+import PvsNP.FastUpdate
+import PvsNP.FastTrace
+import PvsNP.FastSamples

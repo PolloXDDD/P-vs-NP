@@ -1,4 +1,5 @@
 import PvsNP.SynthesisSamples
+import PvsNP.FastSamples
 import Std.Sat.CNF.Dimacs
 import Std.Tactic.BVDecide.LRAT.Checker
 import Std.Tactic.BVDecide.LRAT.Parser
@@ -45,5 +46,12 @@ theorem verified_trial {r horizon : Nat} (hr : 0<r) (ss : List SynthesisSamples.
     (proof : Array IntAction)
     (checked : verify (SynthesisSamples.compile hr ss) proof=true) : CNFTrial r horizon :=
   SynthesisSamples.unsat_implies_trial hr ss valid (verify_sound checked)
+
+theorem verified_fast_trial {r horizon : Nat} (hr : 0<r) (ss : List SynthesisSamples.Sample)
+    (valid : ∀ s ∈ ss, (r<s.word.length ∧ s.word.length≤horizon) ∧
+      s.time=(budget r).atSize s.word.length ∧ (LanguageOfCNF s.word ↔ s.label=true))
+    (proof : Array IntAction)
+    (checked : verify (FastSamples.compile hr ss) proof=true) : CNFTrial r horizon :=
+  FastSamples.unsat_implies_trial hr ss valid (verify_sound checked)
 
 end PvsNP.SynthesisCertificate

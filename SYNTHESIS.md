@@ -75,3 +75,65 @@ lake env lean --run tests/SynthesisCertificateSmoke.lean check /tmp/synthesis.lr
 ```
 
 No new resource level r≥2 is proved here. Even a successful finite collection of levels would not establish the universal quantifier required to separate P from NP. P vs NP remains open.
+
+## 5. Factored trace compiler
+
+[Read selection](PvsNP/FastRead.lean) · [Independent updates](PvsNP/FastUpdate.lean) · [Trace layout](PvsNP/FastTrace.lean) · [Joint fitting](PvsNP/FastSamples.lean)
+
+The earlier exact encoder is retained as a reference. The new encoder replaces
+the product of head positions, symbols and unknown instructions with an
+auxiliary record of only `6 + A` bits per time edge, where `A = 2 + 27q`.
+The two three-way symbol selectors read the actual input and work cells; the
+action selector is exactly the shared table entry for the actual state and
+read symbols. The certificate symbol and head are irrelevant to the lookup.
+
+The updates are independent: each head movement checks its old position and
+forces its new position; leaving the finite window is forbidden. A work cell
+is written when its own head-membership bit is true and copied otherwise.
+The state and result fields are updated, and the certificate head is copied.
+A halted row is absorbing. All assertions are actual CNF clauses.
+
+* `FastRead.formula_correct` proves that the auxiliary selectors are exactly
+  the evaluated lookup, including halted rows.
+* `FastUpdate.formula_correct` proves equivalence to the original machine's
+  local transition under valid rows, tape and shared table. `extend_step`
+  constructs the auxiliary assignment without changing any outside variable.
+* `FastTrace.trace_correct` and `encode_matches` assemble the time-indexed
+  lookup banks with disjoint ranges. `FastSamples.compile_correct` proves
+  joint fitting in both directions, and `compile_equivalent` proves that the
+  optimized and reference formulas are equisatisfiable.
+* `FastSamples.trial_iff_unsat` and `SynthesisCertificate.verified_fast_trial`
+  preserve the exact finite criterion and its LRAT bridge.
+
+The proved clause upper bound for a single factored edge, excluding row
+validity and the shared table, is
+
+```
+21 + A² + 6W + 9qA + 4R + A(2W + 3R)
+W = 2B + 1; R = q + 6W + 3.
+```
+
+For q=2 and B=72, this is 171,775 clauses per edge. The corresponding
+straightforward enumerative upper bound is approximately 16.1 trillion.
+These are bounds, not measured clause counts. The row validity constraints
+still use quadratic pairwise one-hot clauses, and the remaining per-action
+update repetition is significant.
+
+The reproducible two-word, one-transition test contains 455 variables and
+12,988 clauses. Its LRAT certificate is accepted by the standard checker;
+`smoke_unsat` also independently proves the instance UNSAT in the kernel.
+Both words begin with the same symbol and have different CNF labels; one
+transition cannot distinguish them. This deliberately shortened clock is
+not the resource-level clock and does not prove a new finite trial.
+
+```sh
+lake env lean -DwarningAsError=true tests/FastSynthesisSmoke.lean
+lake env lean --run tests/FastSynthesisSmoke.lean export /tmp/fast.cnf
+cadical --lrat --no-binary /tmp/fast.cnf /tmp/fast.lrat
+lake env lean --run tests/FastSynthesisSmoke.lean check /tmp/fast.lrat
+```
+
+Next: factor instruction fields (move, write, next state and halt) rather
+than repeating updates for every action, replace quadratic row one-hot
+validity with a linear-size representation or a proved inductive invariant,
+and reconstruct actual finite UNSAT proofs without native axioms.

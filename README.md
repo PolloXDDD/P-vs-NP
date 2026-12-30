@@ -33,7 +33,7 @@ For the [NP-complete SAT language itself](CNF_BOUND.md), every fixed determinist
 
 ### From local conditions to a global result
 
-**[Reduced deterministic trials and symbolic table synthesis](SYNTHESIS.md).** We prove an exact normalization of every machine with at most r states to a zero-start r-state table with only 9r entries and 2+27r actions each. The new finite trial is equivalent to the original one. A single shared-table CNF now exactly represents joint labelled traces, and verified UNSAT implies the original finite trial. The complete finite trial is equivalent to symbolic UNSAT; a standard LRAT checker bridge and smoke test are included. No new resource level is proved yet.
+**[Reduced deterministic trials and symbolic table synthesis](SYNTHESIS.md).** We prove an exact normalization of every machine with at most r states to a zero-start r-state table with only 9r entries and 2+27r actions each. The new finite trial is equivalent to the original one. A single shared-table CNF now exactly represents joint labelled traces, and verified UNSAT implies the original finite trial. The complete finite trial is equivalent to symbolic UNSAT; a standard LRAT checker bridge and smoke tests are included. The factored edge compiler has a proved clause bound and the entire optimized joint compiler is equisatisfiable with the reference implementation. No new resource level is proved yet.
 
 **[Time for dense CNF encoding](SAT_TIME.md).** Given a polynomial traversal of the original literal indices, two verified passes produce exactly the existing dense encoding. The proof charges every dictionary lookup.
 
