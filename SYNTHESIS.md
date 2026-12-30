@@ -137,3 +137,74 @@ Next: factor instruction fields (move, write, next state and halt) rather
 than repeating updates for every action, replace quadratic row one-hot
 validity with a linear-size representation or a proved inductive invariant,
 and reconstruct actual finite UNSAT proofs without native axioms.
+
+## 6. Grouped instruction fields and actual two-state synthesis
+
+[Grouped updates](PvsNP/GroupedUpdate.lean) · [Trace](PvsNP/GroupedTrace.lean) · [Samples](PvsNP/GroupedSamples.lean) · [Linear one-hot](PvsNP/LinearOneHot.lean) · [Two-state witnesses](PvsNP/TwoStateWitnesses.lean)
+
+A selected action is one-hot. Therefore a field is active precisely when
+all action variables outside its group are false. We use this equivalence
+to group the next state, input movement, work movement, write symbol,
+continuation and halt result. Each group generates its update once,
+without adding any variables to the previous layout.
+
+Theorems `guard_correct`, `field_correct`, `fields_correct` and
+`updates_equivalent` prove this transformation against the factored
+reference. `GroupedSamples.model_equivalent` is pointwise equivalence
+on the very same assignment, not just existential equisatisfiability.
+The finite-trial and certificate-transfer theorems remain unchanged in meaning.
+
+The new proved per-edge clause bound (again excluding the row and table
+validity constraints) is
+
+```
+24 + A² + 41W + 9qA + 8R + q².
+```
+
+At q=2, B=72 this is 17,117 clauses, compared with the former bound of
+171,775. Group guards are longer, so this is a reduction in clause count,
+not necessarily the same reduction in encoded bytes.
+
+The new `LinearOneHot` module also establishes a fresh-prefix encoding
+with exactly 1+3n clauses for an n-way choice, instead of 1+n².
+`formula_sound` proves any model selects exactly one member; `extend`
+constructs a satisfying extension from any original one-hot model.
+This module is not yet wired into the row layout.
+
+### Actual resource-clock and counterexample-guided experiments
+
+The two-state trial clock is 2(n+1)². We exported the actual-clock sample
+set {10000 (true, 72), 100 (false, 32)} using the grouped compiler:
+85,626 variables and 6,766,020 clauses (297 MiB DIMACS on disk, rounded).
+CaDiCaL with LRAT output was interrupted by a 90-second timeout; it
+reported **neither** SAT nor UNSAT within that limit. The trace is not an
+UNSAT certificate.
+
+A separate candidate search used a clock cap of twelve transitions.
+A SAT model at this shorter clock can be checked at the full clock;
+UNSAT at the shortened clock would not imply a real trial. Three
+successive finite sample sets produced SAT models:
+
+| Samples | Clauses | Tested words (lengths 3–7) | Incorrect/timeout |
+|---|---:|---:|---:|
+| 10000, 100 | 267,940 | 248 | 24 |
+| Previous + 00000 | 373,677 | 248 | 142 |
+| Previous + 000, 0000, 11000 | 690,888 | 248 | 75 |
+
+The candidate tables are preserved in `TwoStateWitnesses.lean`. Lean
+proves their sample outputs and their respective false positives on
+00000, 000 and 1000 at the **full** resource clock, using kernel-evaluated
+proofs. These refute individual candidates, not the entire two-state pool.
+The failure counts are executable diagnostics, not a universal lower bound.
+
+Reproduce using the CLI:
+
+```sh
+lake env lean --run tests/GroupedTrial.lean short:12 2 /tmp/candidate.cnf 10000 100
+cadical /tmp/candidate.cnf > /tmp/candidate.model
+lake env lean --run tests/GroupedTrial.lean candidate 2 /tmp/candidate.model 7
+lake env lean --run tests/GroupedTrial.lean export 2 /tmp/actual.cnf 10000 100
+```
+
+The next resource-level bottlenecks are the quadratic row validity
+formula and long group guards. Neither P=NP nor P≠NP has been established.

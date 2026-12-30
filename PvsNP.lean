@@ -50,3 +50,9 @@ import PvsNP.FastRead
 import PvsNP.FastUpdate
 import PvsNP.FastTrace
 import PvsNP.FastSamples
+
+import PvsNP.GroupedUpdate
+import PvsNP.GroupedTrace
+import PvsNP.GroupedSamples
+import PvsNP.LinearOneHot
+import PvsNP.TwoStateWitnesses
