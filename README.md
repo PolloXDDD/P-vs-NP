@@ -33,6 +33,8 @@ For the [NP-complete SAT language itself](CNF_BOUND.md), every fixed determinist
 
 ### From local conditions to a global result
 
+**[Signed frontiers and past/future boundary projection](SIGNED_FRONTIER.md).** Equal domain keys merge by adding signed coefficients; expired variables are summed out exactly. The scalar transform has at most 3^b states at a stage with b observed, still-live variable rows, and coefficient magnitudes have O(n+k) bits after k processed clauses. The result is a verified structural algorithm, not a uniform polynomial-time bound.
+
 **[Signed algebraic counting and independent components](SIGNED_COUNT.md).** An exact integer inclusion-exclusion identity over uncovered-clause events gives model counting without materializing assignment masks. A verified domain recursion cancels identical child states and prunes impossible events. Repeated unit clauses need exactly 2m+1 nodes rather than 2^m terms. Independent factors multiply, and an executable component decomposition is proved exact for every CNF. This yields structural speedups, not a general polynomial-time bound.
 
 **[Exact dominance pruning and its limits](DOMINANCE.md).** An executable antichain search retains only maximal clause-coverage masks, preserving satisfiability for every CNF. Positive grids collapse to one maximal mask; opposed singleton pairs have exactly 2^n surviving masks and polynomial encoded input length. A quantified theorem excludes every polynomial frontier cap for this algorithm, not for arbitrary SAT algorithms.

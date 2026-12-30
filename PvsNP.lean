@@ -115,3 +115,8 @@ import PvsNP.TimeSpace.Lower
 import PvsNP.TimeSpace.Many
 import PvsNP.TimeSpace.Sequence
 import PvsNP.Cumulative.Lower
+import PvsNP.SignedFrontier
+import PvsNP.SignedFrontierBounds
+import PvsNP.SignedProject
+import PvsNP.SignedBoundary
+import PvsNP.SignedProjectBounds
