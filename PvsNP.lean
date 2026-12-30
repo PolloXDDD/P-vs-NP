@@ -40,3 +40,5 @@ import PvsNP.Printing.Slots
 import PvsNP.CookLevin
 import PvsNP.CNFBound.Lower
 import PvsNP.FirstTrial.Exact
+import PvsNP.TrialNormal
+import PvsNP.SynthesisTable

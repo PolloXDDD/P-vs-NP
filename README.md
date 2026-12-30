@@ -33,6 +33,8 @@ For the [NP-complete SAT language itself](CNF_BOUND.md), every fixed determinist
 
 ### From local conditions to a global result
 
+**[Reduced deterministic trials and symbolic table synthesis](SYNTHESIS.md).** We prove an exact normalization of every machine with at most r states to a zero-start r-state table with only 9r entries and 2+27r actions each. The new finite trial is equivalent to the original one. A shared CNF table encodes unknown instructions without enumerating all possible tables; this is the first stage of symbolic fitting of finite SAT test sets, not yet a proof of any new resource level.
+
 **[Time for dense CNF encoding](SAT_TIME.md).** Given a polynomial traversal of the original literal indices, two verified passes produce exactly the existing dense encoding. The proof charges every dictionary lookup.
 
 **[Verified word-program compiler](PRINTING.md).** Assignments, tests and loops compile to fixed finite control. A proved polynomial execution bound for a word program gives a polynomial-time map usable by the original decider.
