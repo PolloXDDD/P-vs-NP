@@ -33,3 +33,4 @@ import PvsNP.PolyBounds
 import PvsNP.Simulation.Alphabet
 import PvsNP.Simulation.Sweep
 import PvsNP.Reduction
+import PvsNP.Printer.Compile

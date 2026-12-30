@@ -25,6 +25,8 @@
 
 ### From local conditions to a global result
 
+**[Verified word-program compiler](PRINTING.md).** Assignments, tests and loops compile to fixed finite control. A proved polynomial execution bound for a word program gives a polynomial-time map usable by the original decider.
+
 **[Polynomial-time reductions in the original model](REDUCTIONS.md).** A verified finite-stack transducer can feed an arbitrary original decider. The proof counts both phases on the single work tape. The resulting reductions are reflexive and transitive, and P is closed under their preimages.
 
 **[Finite work alphabets on the binary tape](SIMULATION.md).** Any fixed finite work alphabet can be implemented with constant overhead in the original machine. Lean proves equality of the answers at all scaled budgets, including timeout. A finite family of parallel stacks, with copies and internal blanks, has a verified quadratic simulation on that same tape.
