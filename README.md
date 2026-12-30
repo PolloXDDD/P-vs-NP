@@ -33,6 +33,8 @@ For the [NP-complete SAT language itself](CNF_BOUND.md), every fixed determinist
 
 ### From local conditions to a global result
 
+**[Signed algebraic counting and independent components](SIGNED_COUNT.md).** An exact integer inclusion-exclusion identity over uncovered-clause events gives model counting without materializing assignment masks. A verified domain recursion cancels identical child states and prunes impossible events. Repeated unit clauses need exactly 2m+1 nodes rather than 2^m terms. Independent factors multiply, and an executable component decomposition is proved exact for every CNF. This yields structural speedups, not a general polynomial-time bound.
+
 **[Exact dominance pruning and its limits](DOMINANCE.md).** An executable antichain search retains only maximal clause-coverage masks, preserving satisfiability for every CNF. Positive grids collapse to one maximal mask; opposed singleton pairs have exactly 2^n surviving masks and polynomial encoded input length. A quantified theorem excludes every polynomial frontier cap for this algorithm, not for arbitrary SAT algorithms.
 
 **[Compact universal branching and paired coverage tables](UNIVERSAL.md).** Two states per clause represent every CNF exactly with universal acceptance; a concrete quadratic-size encoded coverage table preserves shared-word nonemptiness. The power-set simulation is exact, and the grid family provably reaches exponentially many distinct masks for every order. Independent clause witnesses do not imply a common word. This isolates the unresolved SAT decision step without a representation-size assumption.
