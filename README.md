@@ -33,6 +33,8 @@ For the [NP-complete SAT language itself](CNF_BOUND.md), every fixed determinist
 
 ### From local conditions to a global result
 
+**[Compact universal branching and paired coverage tables](UNIVERSAL.md).** Two states per clause represent every CNF exactly with universal acceptance; a concrete quadratic-size encoded coverage table preserves shared-word nonemptiness. The power-set simulation is exact, and the grid family provably reaches exponentially many distinct masks for every order. Independent clause witnesses do not imply a common word. This isolates the unresolved SAT decision step without a representation-size assumption.
+
 **[Explicit all-order superpolynomial diagram width](GRID_WIDTH.md).** The positive 2-CNF of the n-by-n grid requires exact deterministic ordered diagram width at least 2^ceil(n/8) under every variable permutation. Balanced cuts construct sufficiently large induced matchings, and the canonical input has polynomial bit length. A quantified theorem excludes every polynomial width cap for this representation. The graph formulas are trivially SAT, so this is not a lower bound on general SAT algorithms.
 
 **[Shared symbolic interfaces and residual-state lower bounds](DIAGRAMS.md).** Exact finite-state ordered diagrams must distinguish inequivalent prefixes. Block-order equality needs 2^n states whereas an interleaved diagram uses three; parity uses two. A uniform induced-matching and greedy cut theorem extends the state lower bound to positive graph CNFs with bounded neighborhoods and crossing incidence. This concerns exact relation representations, not general SAT runtime.

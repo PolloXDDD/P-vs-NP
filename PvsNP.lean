@@ -96,3 +96,8 @@ import PvsNP.GridGeometry
 import PvsNP.GridWidth
 import PvsNP.GridOrder
 import PvsNP.GridGrowth
+import PvsNP.UniversalDiagram
+import PvsNP.ClauseBranches
+import PvsNP.UniversalMasks
+import PvsNP.CoverTable
+import PvsNP.CoverTransport
