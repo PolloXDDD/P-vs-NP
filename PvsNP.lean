@@ -146,3 +146,12 @@ import PvsNP.SignedGroupModular
 import PvsNP.ModulusCover
 import PvsNP.SmallModuli
 import PvsNP.SignedGroupResidueOps
+import PvsNP.ResidueTable
+import PvsNP.ResidueElimination
+import PvsNP.ResidueShrink
+import PvsNP.ResidueSplit
+import PvsNP.ResidueSplitBounds
+import PvsNP.ResidueScalarBounds
+import PvsNP.ResidueAdaptive
+import PvsNP.ResidueWidth
+import PvsNP.ResidueEarly
