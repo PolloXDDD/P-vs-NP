@@ -285,3 +285,10 @@ import PvsNP.AffineFourierFreeTail
 import PvsNP.AffineFourierSemanticSolve
 import PvsNP.AffineFourierSemanticBounds
 import PvsNP.AffineFourierRelativeEvent
+import PvsNP.AffineFourierQuotientPlan
+import PvsNP.AffineFourierQuotientCube
+import PvsNP.AffineFourierQuotientCount
+import PvsNP.AffineFourierIndependent
+import PvsNP.AffineFourierIndependentWitness
+import PvsNP.AffineFourierIndependentSolve
+import PvsNP.AffineFourierIndependentProfile
