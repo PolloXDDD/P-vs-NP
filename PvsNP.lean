@@ -315,3 +315,13 @@ import PvsNP.AffineFourierPeriodRank
 import PvsNP.AffineFourierPeriodIrreducible
 import PvsNP.AffineFourierPeriodExamples
 import PvsNP.AffineFourierPeriodBarrier
+import PvsNP.AffineFourierPeriodQueries
+import PvsNP.AffineFourierPeriodOracleFamily
+import PvsNP.AffineFourierPeriodOracle
+import PvsNP.AffineFourierPeriodSelector
+import PvsNP.AffineFourierPeriodSelectorBounds
+import PvsNP.AffineFourierPeriodOrdinary
+import PvsNP.AffineFourierPeriodOrdinaryBounds
+import PvsNP.AffineFourierPeriodGenerators
+import PvsNP.AffineFourierPeriodWitness
+import PvsNP.AffineFourierPeriodOrdinaryGate
