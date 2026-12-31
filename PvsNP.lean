@@ -217,3 +217,10 @@ import PvsNP.AffinePropagation
 import PvsNP.AffineInference
 import PvsNP.AffineInferenceBounds
 import PvsNP.AffineInferenceExample
+import PvsNP.AffineOverlap
+import PvsNP.AffinePairCoverage
+import PvsNP.AffineDensityWitness
+import PvsNP.AffineMultiplicity
+import PvsNP.AffineTreeCharges
+import PvsNP.AffineChargedWitness
+import PvsNP.AffinePairWitness
