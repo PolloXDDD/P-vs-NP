@@ -193,3 +193,13 @@ import PvsNP.AffineCertificate
 import PvsNP.AffineResidual
 import PvsNP.AffineForms
 import PvsNP.AffineCount
+import PvsNP.AffineCanonical
+import PvsNP.AffineBasis
+import PvsNP.AffineIntersection
+import PvsNP.AffineFrontier
+import PvsNP.AffineFrontierBounds
+import PvsNP.AffineProjectionFrontier
+import PvsNP.AffineOrder
+import PvsNP.AffineFrontierDecision
+import PvsNP.AffineEventDominance
+import PvsNP.AffineProjectionExample
