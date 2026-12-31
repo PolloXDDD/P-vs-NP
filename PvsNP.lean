@@ -275,3 +275,13 @@ import PvsNP.AffineFourierPrimalGreedy
 import PvsNP.AffineFourierCoordinates
 import PvsNP.AffineFourierDenseCuts
 import PvsNP.AffineFourierCoordinateGreedy
+import PvsNP.AffineFourierConstantFold
+import PvsNP.AffineFourierRebase
+import PvsNP.AffineFourierPrepared
+import PvsNP.AffineFourierUnitPass
+import PvsNP.AffineFourierDenseReduction
+import PvsNP.AffineFourierSeedWitness
+import PvsNP.AffineFourierFreeTail
+import PvsNP.AffineFourierSemanticSolve
+import PvsNP.AffineFourierSemanticBounds
+import PvsNP.AffineFourierRelativeEvent
