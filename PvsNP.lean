@@ -251,3 +251,10 @@ import PvsNP.AffineFourierSupport
 import PvsNP.AffineFourierPrune
 import PvsNP.AffineFourierKernel
 import PvsNP.AffineFourierProjected
+import PvsNP.AffineFourierBoundary
+import PvsNP.AffineFourierCuts
+import PvsNP.AffineFourierMass
+import PvsNP.AffineFourierCache
+import PvsNP.AffineFourierWork
+import PvsNP.AffineFourierWide
+import PvsNP.AffineFourierStream
