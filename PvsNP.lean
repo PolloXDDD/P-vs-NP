@@ -350,3 +350,14 @@ import PvsNP.WritableMachineClasses
 import PvsNP.BooleanRefutation
 import PvsNP.BooleanRefutationCost
 import PvsNP.BooleanRefutationLower
+import PvsNP.ResolutionProof
+import PvsNP.ResolutionComplete
+import PvsNP.ResolutionAlgebra
+import PvsNP.ResolutionDAG
+import PvsNP.ResolutionWide
+import PvsNP.ResolutionCapped
+import PvsNP.ResolutionCost
+import PvsNP.ResolutionCode
+import PvsNP.ResolutionCodeBounds
+import PvsNP.ResolutionGenerate
+import PvsNP.ResolutionDAGBounds
