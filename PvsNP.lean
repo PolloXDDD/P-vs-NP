@@ -239,3 +239,15 @@ import PvsNP.AffineWeightedWitness
 import PvsNP.AffineWeightedCost
 import PvsNP.AffineWeightedSolve
 import PvsNP.AffineTripleCover
+import PvsNP.AffineTripleMerge
+import PvsNP.AffineTripleScan
+import PvsNP.AffineTripleInference
+import PvsNP.AffineHub
+import PvsNP.AffineFourier
+import PvsNP.AffineFourierCount
+import PvsNP.AffineFourierDual
+import PvsNP.AffineTripleCost
+import PvsNP.AffineFourierSupport
+import PvsNP.AffineFourierPrune
+import PvsNP.AffineFourierKernel
+import PvsNP.AffineFourierProjected
