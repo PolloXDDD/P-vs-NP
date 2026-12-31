@@ -212,3 +212,8 @@ import PvsNP.AffineParallel
 import PvsNP.AffineFusionBounds
 import PvsNP.AffineUnitFusion
 import PvsNP.AffineCutRank
+import PvsNP.AffineUnion
+import PvsNP.AffinePropagation
+import PvsNP.AffineInference
+import PvsNP.AffineInferenceBounds
+import PvsNP.AffineInferenceExample
