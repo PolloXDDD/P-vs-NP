@@ -231,3 +231,11 @@ import PvsNP.AffineHigherWitness
 import PvsNP.AffineLevelTable
 import PvsNP.AffineLevelCost
 import PvsNP.AffineAdaptiveLevels
+import PvsNP.AffineWeightedLevel
+import PvsNP.AffineWeightedTable
+import PvsNP.AffineWeightedCharges
+import PvsNP.AffineWeightedCut
+import PvsNP.AffineWeightedWitness
+import PvsNP.AffineWeightedCost
+import PvsNP.AffineWeightedSolve
+import PvsNP.AffineTripleCover
