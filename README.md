@@ -4,6 +4,10 @@
 
 [Analysis of gln](GLN.md) · [Declaration inventory](inventory.txt) · [Binary dictionary](LOOKUP.md) · [Axiom audit](Audit.lean)
 
+## Machine-model equivalence
+
+**[Arbitrary finite work tapes and work alphabets](MULTITAPE.md).** A source machine with any fixed finite number of work tapes and any fixed finite work alphabet is simulated by one original machine at the exact mapped budget k·n(2n+2). Both actual read-only heads are preserved, including all certificates and timeouts. Lean proves equality of the corresponding P and NP classes with the original definitions and transfers the concrete Cook–Levin language and finite-trial criterion. The simulation preserves polynomial time, not an exact linear clock; the separate 2n+10 SAT proposition remains a hypothesis.
+
 ## Cook–Levin and the fixed SAT criterion
 
 [The formal theorem](PvsNP/CookLevin.lean) proves **NP-completeness of the concrete CNF language** for the [verified polynomial reductions](REDUCTIONS.md). The [time proof](SAT_TIME.md) uses the existing compiler and its exact dense numbering. It links a polynomial-time printer to an arbitrary original decider and counts their combined cost on a single work tape.
