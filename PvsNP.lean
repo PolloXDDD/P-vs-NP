@@ -299,3 +299,12 @@ import PvsNP.AffineFourierFiberCount
 import PvsNP.AffineFourierFiberSolve
 import PvsNP.AffineFourierFiberDecision
 import PvsNP.AffineFourierFiberBudget
+import PvsNP.AffineFourierRecursiveTree
+import PvsNP.AffineFourierRecursiveEnum
+import PvsNP.AffineFourierRecursiveProfile
+import PvsNP.AffineFourierMemoLeaf
+import PvsNP.AffineFourierMemoTable
+import PvsNP.AffineFourierMemoRecursive
+import PvsNP.AffineFourierMemoBudget
+import PvsNP.AffineFourierMemoKeys
+import PvsNP.AffineFourierMemoRepeat
