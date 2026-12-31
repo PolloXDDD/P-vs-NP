@@ -224,3 +224,10 @@ import PvsNP.AffineMultiplicity
 import PvsNP.AffineTreeCharges
 import PvsNP.AffineChargedWitness
 import PvsNP.AffinePairWitness
+import PvsNP.AffineLevels
+import PvsNP.AffineAlternating
+import PvsNP.AffineBonferroni
+import PvsNP.AffineHigherWitness
+import PvsNP.AffineLevelTable
+import PvsNP.AffineLevelCost
+import PvsNP.AffineAdaptiveLevels
