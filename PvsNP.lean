@@ -308,3 +308,10 @@ import PvsNP.AffineFourierMemoRecursive
 import PvsNP.AffineFourierMemoBudget
 import PvsNP.AffineFourierMemoKeys
 import PvsNP.AffineFourierMemoRepeat
+import PvsNP.AffineFourierPeriods
+import PvsNP.AffineFourierPeriodQuotient
+import PvsNP.AffineFourierPeriodCap
+import PvsNP.AffineFourierPeriodRank
+import PvsNP.AffineFourierPeriodIrreducible
+import PvsNP.AffineFourierPeriodExamples
+import PvsNP.AffineFourierPeriodBarrier
