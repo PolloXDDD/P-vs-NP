@@ -183,3 +183,13 @@ import PvsNP.UnaryProjective
 import PvsNP.UnaryPortfolio
 import PvsNP.UnaryCompressionElimination
 import PvsNP.UnaryNormalizeBounds
+import PvsNP.AffineSystem
+import PvsNP.AffineExtract
+import PvsNP.DecisionSimplify
+import PvsNP.AffinePlan
+import PvsNP.AffineDecision
+import PvsNP.AffineBounds
+import PvsNP.AffineCertificate
+import PvsNP.AffineResidual
+import PvsNP.AffineForms
+import PvsNP.AffineCount
