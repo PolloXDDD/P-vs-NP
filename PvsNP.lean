@@ -178,3 +178,8 @@ import PvsNP.UnaryAdaptive
 import PvsNP.UnaryHubProjection
 import PvsNP.UnaryWidth
 import PvsNP.UnaryUnique
+import PvsNP.UnaryNormalize
+import PvsNP.UnaryProjective
+import PvsNP.UnaryPortfolio
+import PvsNP.UnaryCompressionElimination
+import PvsNP.UnaryNormalizeBounds
