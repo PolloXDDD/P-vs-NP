@@ -292,3 +292,10 @@ import PvsNP.AffineFourierIndependent
 import PvsNP.AffineFourierIndependentWitness
 import PvsNP.AffineFourierIndependentSolve
 import PvsNP.AffineFourierIndependentProfile
+import PvsNP.AffineFourierFiberKernel
+import PvsNP.AffineFourierFiberRank
+import PvsNP.AffineFourierFiberPlan
+import PvsNP.AffineFourierFiberCount
+import PvsNP.AffineFourierFiberSolve
+import PvsNP.AffineFourierFiberDecision
+import PvsNP.AffineFourierFiberBudget
