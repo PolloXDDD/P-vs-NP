@@ -203,3 +203,12 @@ import PvsNP.AffineOrder
 import PvsNP.AffineFrontierDecision
 import PvsNP.AffineEventDominance
 import PvsNP.AffineProjectionExample
+import PvsNP.AffinePartition
+import PvsNP.AffineDimension
+import PvsNP.AffineFusion
+import PvsNP.AffineClauseCut
+import PvsNP.AffineFusionDecision
+import PvsNP.AffineParallel
+import PvsNP.AffineFusionBounds
+import PvsNP.AffineUnitFusion
+import PvsNP.AffineCutRank
