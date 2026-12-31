@@ -6,6 +6,8 @@
 
 ## Machine-model equivalence
 
+**[Initially populated writable tapes](WRITABLE_TAPES.md).** Lean now connects the conventional finite-tape model with input and certificate initially on two writable tapes to the original read-only-input model. The exact charged initialization is 2N+5 queries before the previous quadratic simulation; the reverse embedding costs one query per source query. Both P and NP coincide, and the exact 2n+10 SAT clock remains conditional.
+
 **[Arbitrary finite work tapes and work alphabets](MULTITAPE.md).** A source machine with any fixed finite number of work tapes and any fixed finite work alphabet is simulated by one original machine at the exact mapped budget k·n(2n+2). Both actual read-only heads are preserved, including all certificates and timeouts. Lean proves equality of the corresponding P and NP classes with the original definitions and transfers the concrete Cook–Levin language and finite-trial criterion. The simulation preserves polynomial time, not an exact linear clock; the separate 2n+10 SAT proposition remains a hypothesis.
 
 ## Cook–Levin and the fixed SAT criterion
@@ -40,6 +42,8 @@ The [single-cut capacity theorem](CUT_CAPACITY.md) explains the logarithm in thi
 | [p_subset_coNP](PvsNP/Complement.lean) | P ⊆ coNP. |
 
 ### From local conditions to a global result
+
+**[Boolean-quotient UNSAT refutations and an exact minimum-size obstruction](BOOLEAN_REFUTATION.md).** An explicit certificate with sparse integer multipliers is checked by coefficient consolidation, with soundness, completeness and bounded-width operation charges proved. For the n+1-clause conflict consisting of one n-variable positive clause and n opposite units, Lean proves the minimum certificate has exactly 2^n multiplier monomials, attained by an explicit construction. This is a representation-specific obstruction even for an elementary contradiction, not a lower bound on general SAT algorithms.
 
 **[Higher-order affine coverage and adaptive certificates](AFFINE_BONFERRONI.md).** The full finite alternating hierarchy is kernel-verified: odd orders upper-bound the forbidden union, even orders lower-bound it, and an empty next level certifies exact counting. A shared table avoids recomputing lower levels and gives fixed-order polynomial intersection-request bounds. Sound constructive witnesses carry the signed charges, and a certified scanner selects the first decisive order rather than assuming monotonicity. A 64-variable example with three-way overlap has exactly 3*2^60 solutions and tested construction/extraction charges of 38 and 100. Arbitrary depth can remain exponential.
 
