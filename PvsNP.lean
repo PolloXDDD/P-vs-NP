@@ -258,3 +258,14 @@ import PvsNP.AffineFourierCache
 import PvsNP.AffineFourierWork
 import PvsNP.AffineFourierWide
 import PvsNP.AffineFourierStream
+import PvsNP.AffineFourierTree
+import PvsNP.AffineFourierTreeCount
+import PvsNP.AffineFourierTreeBounds
+import PvsNP.AffineFourierTreeOrder
+import PvsNP.AffineFourierGroups
+import PvsNP.AffineFourierUnitTrees
+import PvsNP.AffineFourierPairChain
+import PvsNP.AffineFourierTreeWork
+import PvsNP.AffineFourierGreedyCost
+import PvsNP.AffineFourierMeasured
+import PvsNP.AffineFourierRoot

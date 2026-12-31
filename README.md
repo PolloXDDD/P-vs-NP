@@ -45,6 +45,9 @@ The [single-cut capacity theorem](CUT_CAPACITY.md) explains the logarithm in thi
 
 **[Spectral boundary dimension and executable cost](AFFINE_BOUNDARY.md).** The actual projected frontier at every clause cut has at most 2^b keys, where b is the Gaussian dimension of the common annihilator of prefix and suffix kernels. Integer mass, raw products and normalization comparisons are bounded; cached suffix kernels and streamed restriction rows avoid repeated normalization and large initialization. An all-size theorem shows that separated duplicate units attain exactly 2^n keys, while measured adjacent orders stay at two. The 128-variable independent hub maintains peak two with exact count 2^127+1. This is structural, not a general P versus NP result.
 
+**[Contextual spectral contraction on clause trees](AFFINE_TREE.md).** A contracted subtree is interchangeable with its full polynomial in every compatible exterior spectral context. The retained coefficients, exact count, Gaussian width bound, measured raw products and greedy leaf permutations are verified. The separated duplicate-unit family previously required 2^n retained keys; an explicit paired tree provably retains at most two for every n, with linear internal product/comparison charges. This avoids that representation obstruction, not the general complexity problem.
+
+
 
 
 
