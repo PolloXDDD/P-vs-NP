@@ -269,3 +269,9 @@ import PvsNP.AffineFourierTreeWork
 import PvsNP.AffineFourierGreedyCost
 import PvsNP.AffineFourierMeasured
 import PvsNP.AffineFourierRoot
+import PvsNP.AffineFourierNullity
+import PvsNP.AffineFourierRankIdentity
+import PvsNP.AffineFourierPrimalGreedy
+import PvsNP.AffineFourierCoordinates
+import PvsNP.AffineFourierDenseCuts
+import PvsNP.AffineFourierCoordinateGreedy
