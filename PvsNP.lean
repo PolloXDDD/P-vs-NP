@@ -361,3 +361,15 @@ import PvsNP.ResolutionCode
 import PvsNP.ResolutionCodeBounds
 import PvsNP.ResolutionGenerate
 import PvsNP.ResolutionDAGBounds
+import PvsNP.CNFDecode
+import PvsNP.CNFSyntax
+import PvsNP.CNFSyntaxMachine
+import PvsNP.ResolutionLanguage
+import PvsNP.Printer.TwoCompile
+import PvsNP.Printer.Iterate
+import PvsNP.Printer.WordAccess
+import PvsNP.Printer.UnaryRead
+import PvsNP.ResolutionMask
+import PvsNP.ResolutionMaskWord
+import PvsNP.ResolutionMaskBuild
+import PvsNP.ResolutionLocalMachine
