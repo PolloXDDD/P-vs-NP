@@ -533,3 +533,11 @@ import PvsNP.ResolutionWireRules
 import PvsNP.ResolutionAliasTransport
 import PvsNP.ResolutionLivePremises
 import PvsNP.ResolutionAllocatedGates
+
+import PvsNP.ResolutionComposedRules
+import PvsNP.ResolutionAccumulatorChains
+import PvsNP.ResolutionAccumulatorRewrite
+import PvsNP.ResolutionWholeRewrites
+import PvsNP.ResolutionEqualityPaths
+import PvsNP.ResolutionFactorRewrites
+import PvsNP.ResolutionFactorPlan
