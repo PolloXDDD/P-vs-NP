@@ -411,3 +411,15 @@ import PvsNP.BooleanCalculusIdentity
 import PvsNP.BooleanCalculusCompose
 import PvsNP.BooleanCalculusReplay
 import PvsNP.BooleanCalculusBounds
+
+import PvsNP.BooleanClosureLinear
+import PvsNP.BooleanClosureImage
+import PvsNP.BooleanClosurePolynomial
+import PvsNP.BooleanClosureOperator
+import PvsNP.BooleanClosureSpan
+import PvsNP.BooleanClosureSaturate
+import PvsNP.BooleanClosureCorrect
+import PvsNP.BooleanClosureCompleteness
+import PvsNP.BooleanClosureDual
+import PvsNP.BooleanClosureFull
+import PvsNP.BooleanClosureCost
