@@ -465,3 +465,7 @@ import PvsNP.BooleanPCIncidence
 import PvsNP.BooleanPCSample
 import PvsNP.BooleanPCBadSample
 import PvsNP.BooleanPCSampleExistence
+
+import PvsNP.BooleanPCBinomial
+import PvsNP.BooleanPCLinearRadius
+import PvsNP.BooleanPCLinearBarrier

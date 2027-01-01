@@ -117,6 +117,6 @@ This proves unbounded normalized polynomial-calculus degree at
 fixed clause width from first principles in Lean. It does not
 establish that no polynomial-time algorithm decides arbitrary CNFs.
 The nonconstructive formula choice is not an efficient generator.
-A substantially sharper mask-count estimate would allow a much
-larger expansion radius relative to n and is an independent next
-proof-complexity problem.
+A substantially sharper mask-count estimate now gives a linear
+expansion radius relative to n; see the subsequent
+[linear-radius proof](BOOLEAN_PC_LINEAR_RADIUS.md).

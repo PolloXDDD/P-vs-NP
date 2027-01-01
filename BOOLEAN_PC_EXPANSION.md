@@ -62,7 +62,9 @@ to an established theorem, not a new proof of that theorem:
 at round 64 neither the probabilistic expander construction nor the
 complete dynamic lower-bound argument had been kernel-formalized.
 Round 65 proves the deterministic dynamic argument below; the
-probabilistic linear-radius existence statement remains external.
+probabilistic linear-radius existence statement remained external
+at round 65. The subsequent finite-counting proof establishes it in
+[BOOLEAN_PC_LINEAR_RADIUS.md](BOOLEAN_PC_LINEAR_RADIUS.md).
 Round 66 proves a coarser finite-counting existence result in
 [BOOLEAN_PC_SAMPLING.md](BOOLEAN_PC_SAMPLING.md).
 
@@ -216,8 +218,8 @@ mathematical obligation was to construct an unsatisfiable expanding
 family with growing r and a fixed positive expansion ratio. This is
 now proved by finite counting for an explicit polynomial relation
 between r and the ambient size; see
-[BOOLEAN_PC_SAMPLING.md](BOOLEAN_PC_SAMPLING.md). The stronger
-linear-radius theorem remains outside the formalization.
+[BOOLEAN_PC_SAMPLING.md](BOOLEAN_PC_SAMPLING.md). Round 67 also proves the stronger linear-radius theorem in
+[BOOLEAN_PC_LINEAR_RADIUS.md](BOOLEAN_PC_LINEAR_RADIUS.md).
 
 ### Regression
 
