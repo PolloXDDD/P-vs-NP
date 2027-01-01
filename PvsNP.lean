@@ -423,3 +423,9 @@ import PvsNP.BooleanClosureCompleteness
 import PvsNP.BooleanClosureDual
 import PvsNP.BooleanClosureFull
 import PvsNP.BooleanClosureCost
+
+import PvsNP.BooleanClosureReplay
+import PvsNP.BooleanClosureExport
+import PvsNP.BooleanClosureTraceSpec
+import PvsNP.BooleanClosureTraceComplete
+import PvsNP.BooleanClosureProofSize
