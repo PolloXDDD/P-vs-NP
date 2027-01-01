@@ -543,3 +543,7 @@ import PvsNP.ResolutionFactorRewrites
 import PvsNP.ResolutionFactorPlan
 import PvsNP.ResolutionFactorProof
 import PvsNP.ResolutionNormalizationProof
+import PvsNP.ResolutionFactorReplacement
+import PvsNP.ResolutionMonomialReplacement
+import PvsNP.ResolutionMonomialRegistry
+import PvsNP.ResolutionMaskFactors
