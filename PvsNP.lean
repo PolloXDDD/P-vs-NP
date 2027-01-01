@@ -481,3 +481,9 @@ import PvsNP.BooleanPCTraceSize
 import PvsNP.BooleanPCTraceIncidence
 import PvsNP.BooleanPCSizeDegree
 import PvsNP.BooleanPCSparseBarrier
+
+import PvsNP.BooleanPCResize
+import PvsNP.BooleanPCResizeTrace
+import PvsNP.BooleanPCEncodedSize
+import PvsNP.BooleanPCExplicitRows
+import PvsNP.BooleanPCCompressedGap
