@@ -547,3 +547,8 @@ import PvsNP.ResolutionFactorReplacement
 import PvsNP.ResolutionMonomialReplacement
 import PvsNP.ResolutionMonomialRegistry
 import PvsNP.ResolutionMaskFactors
+import PvsNP.ResolutionXorMultiplicity
+import PvsNP.ResolutionPolynomialReduction
+import PvsNP.ResolutionPolynomialRegistry
+import PvsNP.ResolutionPolynomialAllocation
+import PvsNP.ResolutionPolynomialAllocatedReduction
