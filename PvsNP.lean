@@ -506,3 +506,8 @@ import PvsNP.BooleanPCClauseStrip
 import PvsNP.BooleanPCResolutionNamed
 import PvsNP.BooleanPCClausePack
 import PvsNP.BooleanPCClauseInput
+
+import PvsNP.BooleanPCResolutionCompile
+import PvsNP.BooleanPCResolutionCompileInvariant
+import PvsNP.BooleanPCResolutionCompileSim
+import PvsNP.BooleanPCResolutionCompileSize
