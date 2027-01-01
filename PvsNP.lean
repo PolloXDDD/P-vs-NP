@@ -524,3 +524,12 @@ import PvsNP.ExtendedResolutionCode
 import PvsNP.ExtendedResolutionSimulation
 import PvsNP.ExtendedPCCode
 import PvsNP.ExtendedPCSize
+
+import PvsNP.ResolutionLocalConsequence
+import PvsNP.ResolutionLocalTransport
+import PvsNP.ResolutionSubsumptionTransport
+import PvsNP.ResolutionWireGadgets
+import PvsNP.ResolutionWireRules
+import PvsNP.ResolutionAliasTransport
+import PvsNP.ResolutionLivePremises
+import PvsNP.ResolutionAllocatedGates
