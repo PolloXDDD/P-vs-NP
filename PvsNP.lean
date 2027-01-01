@@ -437,3 +437,7 @@ import PvsNP.BooleanClosureDistinctEdges
 import PvsNP.BooleanClosureChainBarrier
 import PvsNP.BooleanClosureWalk
 import PvsNP.BooleanClosureThreshold
+
+import PvsNP.BooleanClosureHyperedgePolys
+import PvsNP.BooleanClosureHypergraph
+import PvsNP.BooleanClosureHypergraphExamples
