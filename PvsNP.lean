@@ -373,3 +373,10 @@ import PvsNP.ResolutionMask
 import PvsNP.ResolutionMaskWord
 import PvsNP.ResolutionMaskBuild
 import PvsNP.ResolutionLocalMachine
+import PvsNP.ResolutionTraceLayout
+import PvsNP.ResolutionTraceSemantics
+import PvsNP.ResolutionTraceBuild
+import PvsNP.ResolutionTraceEncode
+import PvsNP.ResolutionTraceComplete
+import PvsNP.ResolutionTraceMachine
+import PvsNP.ResolutionTraceBounds
