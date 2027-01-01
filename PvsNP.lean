@@ -441,3 +441,12 @@ import PvsNP.BooleanClosureThreshold
 import PvsNP.BooleanClosureHyperedgePolys
 import PvsNP.BooleanClosureHypergraph
 import PvsNP.BooleanClosureHypergraphExamples
+
+import PvsNP.BooleanPCVariable
+import PvsNP.BooleanPCTranslation
+import PvsNP.BooleanPCRestriction
+import PvsNP.BooleanPCIdeal
+import PvsNP.BooleanPCPeeling
+import PvsNP.BooleanPCSupport
+import PvsNP.BooleanPCSupportPeel
+import PvsNP.BooleanPCSupportAxioms
