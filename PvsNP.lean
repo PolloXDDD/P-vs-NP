@@ -496,3 +496,13 @@ import PvsNP.BooleanPCUnitSubstitution
 import PvsNP.BooleanPCExtensionPropagation
 import PvsNP.BooleanPCExtensionPinned
 import PvsNP.BooleanPCExtensionPinnedSize
+
+import PvsNP.BooleanPCResolutionWires
+import PvsNP.BooleanPCClauseWires
+import PvsNP.BooleanPCWireTransport
+import PvsNP.BooleanPCClauseTransport
+import PvsNP.BooleanPCStripLocal
+import PvsNP.BooleanPCClauseStrip
+import PvsNP.BooleanPCResolutionNamed
+import PvsNP.BooleanPCClausePack
+import PvsNP.BooleanPCClauseInput
