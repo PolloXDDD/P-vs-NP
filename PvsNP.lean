@@ -459,3 +459,9 @@ import PvsNP.BooleanPCGlobalAxioms
 import PvsNP.BooleanPCGlobalProduct
 import PvsNP.BooleanPCGlobalInvariant
 import PvsNP.BooleanPCExpansionBarrier
+
+import PvsNP.FiniteSampling
+import PvsNP.BooleanPCIncidence
+import PvsNP.BooleanPCSample
+import PvsNP.BooleanPCBadSample
+import PvsNP.BooleanPCSampleExistence

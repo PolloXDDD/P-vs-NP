@@ -62,7 +62,9 @@ to an established theorem, not a new proof of that theorem:
 at round 64 neither the probabilistic expander construction nor the
 complete dynamic lower-bound argument had been kernel-formalized.
 Round 65 proves the deterministic dynamic argument below; the
-probabilistic existence statement remains external.
+probabilistic linear-radius existence statement remains external.
+Round 66 proves a coarser finite-counting existence result in
+[BOOLEAN_PC_SAMPLING.md](BOOLEAN_PC_SAMPLING.md).
 
 ## Formal local support ingredients
 
@@ -210,8 +212,12 @@ This establishes the deterministic expansion-to-degree implication
 behind the previous literature connection. It does not establish the
 probabilistic existence of expanding unsatisfiable 3-CNFs in Lean yet,
 nor a lower bound for arbitrary algorithms. The next independent
-mathematical obligation is to construct an unsatisfiable expanding
-family with growing r and a fixed positive expansion ratio.
+mathematical obligation was to construct an unsatisfiable expanding
+family with growing r and a fixed positive expansion ratio. This is
+now proved by finite counting for an explicit polynomial relation
+between r and the ambient size; see
+[BOOLEAN_PC_SAMPLING.md](BOOLEAN_PC_SAMPLING.md). The stronger
+linear-radius theorem remains outside the formalization.
 
 ### Regression
 
