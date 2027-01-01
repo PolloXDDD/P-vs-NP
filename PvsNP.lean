@@ -450,3 +450,12 @@ import PvsNP.BooleanPCPeeling
 import PvsNP.BooleanPCSupport
 import PvsNP.BooleanPCSupportPeel
 import PvsNP.BooleanPCSupportAxioms
+import PvsNP.BooleanPCNormalForm
+import PvsNP.BooleanPCMonomialOrder
+import PvsNP.BooleanPCIdealSpace
+import PvsNP.BooleanPCLocalNormal
+import PvsNP.BooleanPCGlobalNormal
+import PvsNP.BooleanPCGlobalAxioms
+import PvsNP.BooleanPCGlobalProduct
+import PvsNP.BooleanPCGlobalInvariant
+import PvsNP.BooleanPCExpansionBarrier

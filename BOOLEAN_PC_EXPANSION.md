@@ -59,8 +59,10 @@ fixed-width formulas with growing required PC degree. The
 variable-only translation explains why the complement operation
 does not circumvent the classical bound. This is a connection
 to an established theorem, not a new proof of that theorem:
-the probabilistic expander construction and the complete dynamic
-lower-bound argument have not yet been kernel-formalized here.
+at round 64 neither the probabilistic expander construction nor the
+complete dynamic lower-bound argument had been kernel-formalized.
+Round 65 proves the deterministic dynamic argument below; the
+probabilistic existence statement remains external.
 
 ## Formal local support ingredients
 
@@ -127,3 +129,99 @@ also instantiates the general ideal-localization theorem.
 
 All the new results concern mathematical proof formats. They
 do not imply P=NP or P≠NP; the problem remains open.
+
+## Kernel-checked dynamic degree barrier (round 65)
+
+The local-to-global argument is now complete for any formula supplied
+with the stated boundary-expansion property. No external theorem is
+imported and no assumption of polynomial-time computation is made.
+The original numbered checker and closure detector are unchanged.
+
+For a clause-position set S, let ∂S be its variables occurring in exactly
+one selected clause. For integers a > 0, b ≥ 0, r > 0, assume
+
+    a |S| ≤ b |∂S|    for every S with |S| ≤ r.
+
+The Lean theorem
+[expansion_no_refutation](PvsNP/BooleanPCExpansionBarrier.lean)
+states that for every proof sequence ss,
+
+    2 b (d+1) ≤ a r  ⟹  Calculus.verify n d f ss = false.
+
+The same hypotheses imply
+[expansion_detect_false](PvsNP/BooleanPCExpansionBarrier.lean):
+the exact degree-d closure detector returns false. This includes
+its simultaneous linear combinations with cancelling overflow, because
+the prior proof exporter connects all accepted closure results to genuine
+numbered derivations at the same degree.
+
+### Proof structure
+
+1. [BooleanPCNormalForm.lean](PvsNP/BooleanPCNormalForm.lean):
+   construct a triangular normal form for an arbitrary F₂ subspace
+   using a pivot at the highest occupied coordinate. Prove uniqueness,
+   linearity, exact kernel, congruence, idempotence, every-prefix
+   nonincrease, and support preservation when allowed pivots have
+   allowed witnesses. This is a classical existence construction,
+   not an efficient algorithm.
+2. [BooleanPCMonomialOrder.lean](PvsNP/BooleanPCMonomialOrder.lean):
+   inject fixed-width square-free masks into an ordered coordinate
+   space by degree times the cube size plus the mask's binary
+   enumeration index. A degree prefix contains precisely the masks
+   at or below its bound. Invalid coordinates are zero.
+3. [BooleanPCIdealSpace.lean](PvsNP/BooleanPCIdealSpace.lean):
+   local Boolean vanishing ideals are coefficient subspaces. Normal
+   forms represent actual square-free polynomials, and leading
+   reducibility under a small clause set agrees with leading
+   reducibility under the monomial's maximal relevant support.
+4. [BooleanPCLocalNormal.lean](PvsNP/BooleanPCLocalNormal.lean):
+   prove that reduction of a monomial uses only its own variables
+   and the variables of its maximal support. Via support locality,
+   all its remaining coefficients are irreducible even in a larger
+   small set containing that support. Consequently its normal form
+   agrees with reduction modulo any such larger ideal.
+5. [BooleanPCGlobalNormal.lean](PvsNP/BooleanPCGlobalNormal.lean):
+   extend local normal forms linearly over the full Boolean monomial
+   basis to obtain a single global operator R. It respects the
+   equivalence of polynomial representations and agrees with ordinary
+   ideal reduction when all the monomial supports lie inside one
+   small set.
+6. [BooleanPCGlobalAxioms.lean](PvsNP/BooleanPCGlobalAxioms.lean):
+   show R(1)=1 and R(initial clause polynomial)=0, using the actual
+   distinct-variable scope guard rather than a restriction excluding
+   clauses with duplicate literals.
+7. [BooleanPCGlobalProduct.lean](PvsNP/BooleanPCGlobalProduct.lean)
+   and [BooleanPCGlobalInvariant.lean](PvsNP/BooleanPCGlobalInvariant.lean):
+   for a degree-d monomial m and its representative R(m), use the
+   maximal support of m multiplied by x_i to compare both products
+   in one small ideal. Their difference belongs to that ideal.
+   Extend the relation linearly through arbitrary degree-d rows.
+   Consequently R(p)=0 implies R(x_i p)=0 and R((1+x_i)p)=0.
+   All individual monomial products are covered by the spare
+   degree layer D=d+1; we do not assume each such product would
+   have been legal at degree d.
+8. [BooleanPCExpansionBarrier.lean](PvsNP/BooleanPCExpansionBarrier.lean):
+   induct over actual raw instructions, normalization, and replay.
+   Every derived row is killed by R; hence no accepted row can be 1.
+   The same conclusion applies to the variable-only checker and
+   to the proof-exporting closure detector.
+
+This establishes the deterministic expansion-to-degree implication
+behind the previous literature connection. It does not establish the
+probabilistic existence of expanding unsatisfiable 3-CNFs in Lean yet,
+nor a lower bound for arbitrary algorithms. The next independent
+mathematical obligation is to construct an unsatisfiable expanding
+family with growing r and a fixed positive expansion ratio.
+
+### Regression
+
+Run `lake env lean -DwarningAsError=true --run tests/BooleanPCExpansionBarrier.lean`.
+The file proves boundary expansion for two disjoint signed binary
+clauses at n=4, r=3, a=2, b=1, instantiates the degree-two barrier,
+and instantiates the one-variable product invariant with a cubic
+raw product. It also proves the exact normal form of a two-coordinate
+linear relation using the generic uniqueness theorem. These are
+kernel-checked instances, not executions of the noncomputable
+operator. The executable portion checks four legal replay rows,
+the closure detector, 127 monomial ranks and 769 degree-prefix
+comparisons over widths zero through six.
