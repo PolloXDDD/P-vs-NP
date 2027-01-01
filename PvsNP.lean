@@ -541,3 +541,5 @@ import PvsNP.ResolutionWholeRewrites
 import PvsNP.ResolutionEqualityPaths
 import PvsNP.ResolutionFactorRewrites
 import PvsNP.ResolutionFactorPlan
+import PvsNP.ResolutionFactorProof
+import PvsNP.ResolutionNormalizationProof

@@ -3,7 +3,7 @@ import PvsNP.ResolutionFactorRewrites
 /-! Materialize the combinatorial trace as a list of intermediate
 factor words. This accounts for the fresh gate budget needed to
 represent all intermediate chains; the global proof transport
-through these allocated blocks is a separate next step. -/
+through these allocated blocks is proved in ResolutionNormalizationProof. -/
 set_option autoImplicit false
 namespace PvsNP.CNF.ResolutionProof
 open PvsNP.CircuitCNF (WellFormed constraints)
@@ -101,7 +101,7 @@ theorem plan_gates_length {p : Bool} {start L : Nat} {states : List (List Nat)}
 /-- Allocate a genuine fresh block for the original word and every
 intermediate normalized word. At most cubic gate growth in the
 original factor word length; actual numbered equality proofs of
-the complete trace are not yet composed in this theorem. -/
+the complete trace are composed in the subsequent proof module. -/
 theorem allocated_normalization_plan {p : Bool} {start : Nat} {xs : List Nat}
     (fit : ∀ a∈xs,a<start) :
     ∃ states,MovePlan p xs states (normalizeFactors p xs) ∧

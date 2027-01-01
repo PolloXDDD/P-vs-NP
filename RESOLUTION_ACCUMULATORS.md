@@ -99,7 +99,8 @@ normalization proof with an explicit polynomial step bound. After
 that, the normalized factor chains must be connected to actual
 polynomial-calculus instructions and their encoded certificate sizes.
 
-This round does not yet establish a complete reverse simulation or
+The subsequent [normalization proof](RESOLUTION_NORMALIZATION.md) completes
+the allocated-block bridge. This round does not yet establish a complete reverse simulation or
 a general proof complexity separation. P vs NP remains open.
 
 ## Verification
