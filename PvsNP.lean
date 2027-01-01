@@ -556,3 +556,8 @@ import PvsNP.ResolutionZeroConcatenation
 import PvsNP.ResolutionPolynomialRows
 import PvsNP.ResolutionPolynomialAdd
 import PvsNP.ResolutionPolynomialAddStep
+import PvsNP.ResolutionDistributiveRule
+import PvsNP.ResolutionDistributiveChain
+import PvsNP.ResolutionDistributiveAllocation
+import PvsNP.ResolutionDistributiveFactors
+import PvsNP.ResolutionMonomialAppend
