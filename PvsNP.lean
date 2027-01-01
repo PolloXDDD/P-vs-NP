@@ -386,3 +386,12 @@ import PvsNP.ResolutionTseitin
 import PvsNP.ResolutionGrid
 import PvsNP.ResolutionGridBounds
 import PvsNP.ResolutionParityCertificate
+
+import PvsNP.AffineDual
+import PvsNP.AffineDualCheck
+import PvsNP.AffineDualParity
+import PvsNP.AffineDualExtract
+import PvsNP.AffineDualComplete
+import PvsNP.AffineDualBounds
+import PvsNP.AffineDualGrid
+import PvsNP.AffineDualDecision

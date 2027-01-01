@@ -47,6 +47,9 @@ The [single-cut capacity theorem](CUT_CAPACITY.md) explains the logarithm in thi
 
 **[Resolution width barriers and parity certificates](RESOLUTION_WIDTH.md).** A verified local-to-global critical-support argument shows that every ordinary numbered resolution proof of the odd-charge n×n grid needs a clause of at least ceil(n/4) distinct variables, despite initial width at most four and at most 16n² clauses. No fixed width cap suffices. A separate checked XOR certificate accepts the same family with n² bounded-scope claims and at most 4n² variable-index slots; its soundness holds for arbitrary CNFs. This proves a restricted proof-system width obstruction, not a general proof-size or SAT-time lower bound.
 
+**[Primal and dual Gaussian certificates](AFFINE_DUAL.md).** A verified provenance-tracked Gaussian solver now returns either an assignment or a contradiction selection in one pass. Its independent dual checker is complete for finite affine systems. The automatic CNF extractor produces checked UNSAT certificates with at most twice the input clause count in parity claims, and a three-way controller returns an original checked SAT witness, an independently checked UNSAT certificate, or UNKNOWN. It is complete on canonical bounded-scope parity CNFs, including repeated contradictory scopes; arbitrary nonlinear CNF remains open.
+
+
 
 **[Actual machine-level local resolution checking](RESOLUTION_MACHINE.md).** Canonical CNF syntax now has a five-state original machine with clock N+1; the parser is exact on every binary word. A fixed-width Boolean resolution database removes literal multiplicity growth. A real finite-register word program checks a local inference on two encoded words, with a proved polynomial transition bound in the original machine. Charged two-word loading and verified stateful loops prepare end-to-end proof checking; a full verifier and a general polynomial proof-size bound are still outstanding.
 
