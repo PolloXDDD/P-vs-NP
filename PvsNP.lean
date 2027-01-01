@@ -511,3 +511,10 @@ import PvsNP.BooleanPCResolutionCompile
 import PvsNP.BooleanPCResolutionCompileInvariant
 import PvsNP.BooleanPCResolutionCompileSim
 import PvsNP.BooleanPCResolutionCompileSize
+
+import PvsNP.BooleanPCClauseSet
+import PvsNP.BooleanPCResolutionCanonical
+import PvsNP.BooleanPCResolutionCanonicalCompile
+import PvsNP.BooleanPCResolutionCanonicalInvariant
+import PvsNP.BooleanPCResolutionCanonicalSim
+import PvsNP.BooleanPCResolutionCanonicalSize
