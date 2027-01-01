@@ -552,3 +552,7 @@ import PvsNP.ResolutionPolynomialReduction
 import PvsNP.ResolutionPolynomialRegistry
 import PvsNP.ResolutionPolynomialAllocation
 import PvsNP.ResolutionPolynomialAllocatedReduction
+import PvsNP.ResolutionZeroConcatenation
+import PvsNP.ResolutionPolynomialRows
+import PvsNP.ResolutionPolynomialAdd
+import PvsNP.ResolutionPolynomialAddStep
