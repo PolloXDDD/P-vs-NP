@@ -49,6 +49,9 @@ The [single-cut capacity theorem](CUT_CAPACITY.md) explains the logarithm in thi
 
 **[Primal and dual Gaussian certificates](AFFINE_DUAL.md).** A verified provenance-tracked Gaussian solver now returns either an assignment or a contradiction selection in one pass. Its independent dual checker is complete for finite affine systems. The automatic CNF extractor produces checked UNSAT certificates with at most twice the input clause count in parity claims, and a three-way controller returns an original checked SAT witness, an independently checked UNSAT certificate, or UNKNOWN. It is complete on canonical bounded-scope parity CNFs, including repeated contradictory scopes; arbitrary nonlinear CNF remains open.
 
+**[Boolean polynomial degree hierarchy](BOOLEAN_DEGREE.md).** A degree-bounded monomial matrix over F₂ now yields independent nonlinear UNSAT certificates, with direct basis enumeration, monotonicity and exact full-degree completeness. The former nonlinear UNKNOWN instance has a formal degree-two model and a kernel-checked degree-three refutation. Adaptive full-degree SAT decision and original witness extraction are verified, but full degree can be exponential; P vs NP remains open.
+
+
 
 
 **[Actual machine-level local resolution checking](RESOLUTION_MACHINE.md).** Canonical CNF syntax now has a five-state original machine with clock N+1; the parser is exact on every binary word. A fixed-width Boolean resolution database removes literal multiplicity growth. A real finite-register word program checks a local inference on two encoded words, with a proved polynomial transition bound in the original machine. Charged two-word loading and verified stateful loops prepare end-to-end proof checking; a full verifier and a general polynomial proof-size bound are still outstanding.

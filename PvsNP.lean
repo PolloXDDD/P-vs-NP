@@ -395,3 +395,12 @@ import PvsNP.AffineDualComplete
 import PvsNP.AffineDualBounds
 import PvsNP.AffineDualGrid
 import PvsNP.AffineDualDecision
+
+import PvsNP.BooleanDegreeBasis
+import PvsNP.BooleanDegreeLinear
+import PvsNP.BooleanDegreeSystem
+import PvsNP.BooleanDegreeComplete
+import PvsNP.BooleanDegreeCost
+import PvsNP.BooleanDegreeHierarchy
+import PvsNP.BooleanDegreeDecision
+import PvsNP.BooleanDegreeLimits
