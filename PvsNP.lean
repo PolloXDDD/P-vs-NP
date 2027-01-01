@@ -487,3 +487,12 @@ import PvsNP.BooleanPCResizeTrace
 import PvsNP.BooleanPCEncodedSize
 import PvsNP.BooleanPCExplicitRows
 import PvsNP.BooleanPCCompressedGap
+
+import PvsNP.BooleanPCExtensionGate
+import PvsNP.BooleanPCExtensionModel
+import PvsNP.BooleanPCExtensionBridge
+import PvsNP.BooleanPCExtensionTransfer
+import PvsNP.BooleanPCUnitSubstitution
+import PvsNP.BooleanPCExtensionPropagation
+import PvsNP.BooleanPCExtensionPinned
+import PvsNP.BooleanPCExtensionPinnedSize
