@@ -380,3 +380,9 @@ import PvsNP.ResolutionTraceEncode
 import PvsNP.ResolutionTraceComplete
 import PvsNP.ResolutionTraceMachine
 import PvsNP.ResolutionTraceBounds
+
+import PvsNP.ResolutionWidth
+import PvsNP.ResolutionTseitin
+import PvsNP.ResolutionGrid
+import PvsNP.ResolutionGridBounds
+import PvsNP.ResolutionParityCertificate
