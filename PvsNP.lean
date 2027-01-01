@@ -429,3 +429,11 @@ import PvsNP.BooleanClosureExport
 import PvsNP.BooleanClosureTraceSpec
 import PvsNP.BooleanClosureTraceComplete
 import PvsNP.BooleanClosureProofSize
+
+import PvsNP.BooleanClosureBarrier
+import PvsNP.BooleanClosureEdgeMasks
+import PvsNP.BooleanClosureEdgePolys
+import PvsNP.BooleanClosureDistinctEdges
+import PvsNP.BooleanClosureChainBarrier
+import PvsNP.BooleanClosureWalk
+import PvsNP.BooleanClosureThreshold
