@@ -518,3 +518,9 @@ import PvsNP.BooleanPCResolutionCanonicalCompile
 import PvsNP.BooleanPCResolutionCanonicalInvariant
 import PvsNP.BooleanPCResolutionCanonicalSim
 import PvsNP.BooleanPCResolutionCanonicalSize
+
+import PvsNP.ExtendedResolution
+import PvsNP.ExtendedResolutionCode
+import PvsNP.ExtendedResolutionSimulation
+import PvsNP.ExtendedPCCode
+import PvsNP.ExtendedPCSize
