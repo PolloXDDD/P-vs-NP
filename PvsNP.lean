@@ -404,3 +404,10 @@ import PvsNP.BooleanDegreeCost
 import PvsNP.BooleanDegreeHierarchy
 import PvsNP.BooleanDegreeDecision
 import PvsNP.BooleanDegreeLimits
+
+import PvsNP.BooleanCalculus
+import PvsNP.BooleanCalculusChains
+import PvsNP.BooleanCalculusIdentity
+import PvsNP.BooleanCalculusCompose
+import PvsNP.BooleanCalculusReplay
+import PvsNP.BooleanCalculusBounds
