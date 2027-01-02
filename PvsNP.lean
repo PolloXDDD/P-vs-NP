@@ -602,3 +602,7 @@ import PvsNP.WidthThreeSize
 import PvsNP.WidthThreeTrace
 import PvsNP.WidthThreeBuild
 import PvsNP.WidthThreeComplexity
+
+import PvsNP.WidthThreeProof
+import PvsNP.WidthThreeTransport
+import PvsNP.WidthThreeEquivalence
