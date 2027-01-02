@@ -1,5 +1,7 @@
 # A polynomial-transition verifier for extended resolution
 
+**Follow-up:** the [verified width-three bridge](WIDTH_THREE_TRACE.md) now establishes the corresponding conditional implication from short proofs restricted to width-three CNFs.
+
 The [proof-size equivalence theorem](EXTENDED_PROOF_EQUIVALENCE.md)
 counts actual gate records and numbered references. This development
 adds a verifier whose transition clock is proved in the project's

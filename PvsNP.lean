@@ -596,3 +596,9 @@ import PvsNP.ExtendedTraceSize
 import PvsNP.ExtendedTraceBuild
 import PvsNP.ExtendedTraceMachine
 import PvsNP.ExtendedTraceComplexity
+
+import PvsNP.WidthThreeSlots
+import PvsNP.WidthThreeSize
+import PvsNP.WidthThreeTrace
+import PvsNP.WidthThreeBuild
+import PvsNP.WidthThreeComplexity
