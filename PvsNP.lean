@@ -573,3 +573,11 @@ import PvsNP.ResolutionPolynomialFinal
 
 import PvsNP.ResolutionClauseInput
 import PvsNP.ResolutionVariableEquality
+
+import PvsNP.ResolutionSumEquality
+import PvsNP.ResolutionComplementEquality
+import PvsNP.ResolutionClauseCoefficient
+import PvsNP.ResolutionLiteralEquality
+import PvsNP.ResolutionClauseRow
+import PvsNP.ResolutionFullReplay
+import PvsNP.ResolutionClauseSize
