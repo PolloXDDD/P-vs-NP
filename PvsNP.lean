@@ -606,3 +606,8 @@ import PvsNP.WidthThreeComplexity
 import PvsNP.WidthThreeProof
 import PvsNP.WidthThreeTransport
 import PvsNP.WidthThreeEquivalence
+
+import PvsNP.BooleanPCSubstitution
+import PvsNP.BooleanPCExtensionElimination
+import PvsNP.BooleanPCWireDegrees
+import PvsNP.BooleanPCExtensionDegreeBarrier
