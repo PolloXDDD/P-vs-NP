@@ -616,3 +616,8 @@ import PvsNP.BooleanPCGatePullback
 import PvsNP.BooleanPCNonlinearCount
 import PvsNP.BooleanPCNonlinearDepth
 import PvsNP.BooleanPCWireCountExact
+
+import PvsNP.BooleanPCResolutionWidth
+import PvsNP.BooleanPCERTradeoff
+import PvsNP.BooleanPCCircuitSubstitution
+import PvsNP.BooleanPCAdditiveER
