@@ -15,11 +15,17 @@ def addRawGates (start : Nat) (a b : RowWires) : List PvsNP.CircuitCNF.Gate :=
 def addReducedStart (start : Nat) (a b : RowWires) : Nat :=
   start+(addRawGates start a b).length
 
+def sumTargetResult (start : Nat) (a b : RowWires) (r : Poly) : RowWires :=
+  allocatedRow (addReducedStart start a b) r
+
+def sumTargetBase (start : Nat) (a b : RowWires) (r : Poly) : List PvsNP.CircuitCNF.Gate :=
+  addRawGates start a b++rowGates (addReducedStart start a b) r
+
 def addResult (start : Nat) (a b : RowWires) (p q : Poly) : RowWires :=
-  allocatedRow (addReducedStart start a b) (reduce (p++q))
+  sumTargetResult start a b (reduce (p++q))
 
 def addBase (start : Nat) (a b : RowWires) (p q : Poly) : List PvsNP.CircuitCNF.Gate :=
-  addRawGates start a b++rowGates (addReducedStart start a b) (reduce (p++q))
+  sumTargetBase start a b (reduce (p++q))
 
 def addGateCost (n r s : Nat) : Nat :=
   r+1+(n+2)*s+1+wordGateBound r+wordGateBound s
@@ -65,27 +71,29 @@ theorem add_raw_wf {start : Nat} {a b : RowWires}
   · exact eb.2 m h
 
 /-- All new gates are conservative fresh definitions. The checked
-resolution run derives the actual reduced addition row's zero unit
+resolution run derives the chosen explicit target row's zero unit
 from previously covered operand zero units, not by adding a unit
 to the extension formula. The returned row interface and all old
-rows remain usable by a later inference. -/
-theorem allocated_polynomial_add {db : Formula} {n start : Nat} {p q : Poly} {a b : RowWires}
-    (le : n≤start) (hp : BooleanPolynomial.Fits n p) (hq : BooleanPolynomial.Fits n q)
+rows remain usable by a later inference. The target must have the
+same normalized coefficient word for every representative key. -/
+theorem allocated_sum_target {db : Formula} {n start : Nat} {p q r : Poly} {a b : RowWires}
+    (le : n≤start) (rp : BooleanPolynomial.Fits n r)
+    (same : ∀ key : Bits→Nat,normalizeFactors true (polynomialWord key r)=
+      normalizeFactors true (polynomialWord key (p++q)))
     (ap : a.Proved db n p) (bp : b.Proved db n q)
     (ea : a.Earlier start) (eb : b.Earlier start) :
     ∃ extra : List PvsNP.CircuitCNF.Gate,
-      let gs := addBase start a b p q++extra
+      let gs := sumTargetBase start a b r++extra
       WellFormed start gs ∧
-      gs.length≤addGateCost n (p.length+q.length) (reduce (p++q)).length ∧
-      (addResult start a b p q).Earlier (start+gs.length) ∧
+      gs.length≤addGateCost n (p.length+q.length) r.length ∧
+      (sumTargetResult start a b r).Earlier (start+gs.length) ∧
       ∃ ss out,run (db++constraints start gs) ss=some out ∧
-        ss.length≤addProofCost n (p.length+q.length) (reduce (p++q)).length ∧
-        (addResult start a b p q).Proved out n (reduce (p++q)) := by
+        ss.length≤addProofCost n (p.length+q.length) r.length ∧
+        (sumTargetResult start a b r).Proved out n r := by
   let raw := addRawGates start a b
   let v := addReducedStart start a b
-  let r := reduce (p++q)
-  let result := addResult start a b p q
-  let base := addBase start a b p q
+  let result := sumTargetResult start a b r
+  let base := sumTargetBase start a b r
   let fresh := start+base.length
   let mid := db++constraints start base
   let xs := a.plans++b.plans
@@ -103,7 +111,6 @@ theorem allocated_polynomial_add {db : Formula} {n start : Nat} {p q : Poly} {a 
     change c∈constraints start (raw++rowGates v r)
     rw [ExtendedResolution.constraints_append]
     exact List.mem_append_right _ hc
-  have rp : BooleanPolynomial.Fits n r := fits_reduce (fits_append hp hq)
   have covered : result.Covered mid n r := allocated_row_covered rp rowInc
   have va : ∀ m∈a.plans,m.Valid mid n := (ap.extend old).1.2.1
   have vb : ∀ m∈b.plans,m.Valid mid n := (bp.extend old).1.2.1
@@ -118,7 +125,7 @@ theorem allocated_polynomial_add {db : Formula} {n start : Nat} {p q : Poly} {a 
     have h := allocated_row_earlier v r
     change result.Earlier (v+(rowGates v r).length) at h
     have eq : fresh=v+(rowGates v r).length := by
-      unfold fresh base addBase v addReducedStart
+      unfold fresh base sumTargetBase v addReducedStart
       rw [List.length_append,Nat.add_assoc]
     rwa [eq]
   have past : ∀ m∈ms,m.output<fresh := by
@@ -141,9 +148,9 @@ theorem allocated_polynomial_add {db : Formula} {n start : Nat} {p q : Poly} {a 
     rw [monomial_outputs_length,monomial_outputs_length] at zero
     exact pin_proof_weaken (by simpa only [xs,monomial_outputs_append] using zero)
       (concat_zero_cost_mono (by omega))
-  obtain ⟨extra,ew,elen,eq⟩ := allocated_reduce_comparison (start := fresh) valid
+  obtain ⟨extra,ew,elen,eq⟩ := allocated_aligned_comparison (start := fresh) valid
     (fun m hm => List.mem_append_left result.plans hm) (fun m hm => List.mem_append_right xs hm)
-    past rawRows covered.2.2 (aligned_append ap.1.1 bp.1.1) covered.1
+    past rawRows covered.2.2 (aligned_append ap.1.1 bp.1.1) covered.1 same
   let full := mid++constraints fresh extra
   have midInc : ∀ c∈mid,c∈full := fun c hc => List.mem_append_left _ hc
   have comb := pin_proof_transport (pin_proof_embed rawZero midInc) (eq_proof_symm eq)
@@ -175,5 +182,22 @@ theorem allocated_polynomial_add {db : Formula} {n start : Nat} {p q : Poly} {a 
   · unfold addProofCost
     simp only [List.length_append] at count
     exact count
+
+
+/-- Actual addition is the particular target selected by reduce. -/
+theorem allocated_polynomial_add {db : Formula} {n start : Nat} {p q : Poly} {a b : RowWires}
+    (le : n≤start) (hp : BooleanPolynomial.Fits n p) (hq : BooleanPolynomial.Fits n q)
+    (ap : a.Proved db n p) (bp : b.Proved db n q)
+    (ea : a.Earlier start) (eb : b.Earlier start) :
+    ∃ extra : List PvsNP.CircuitCNF.Gate,
+      let gs := addBase start a b p q++extra
+      WellFormed start gs ∧
+      gs.length≤addGateCost n (p.length+q.length) (reduce (p++q)).length ∧
+      (addResult start a b p q).Earlier (start+gs.length) ∧
+      ∃ ss out,run (db++constraints start gs) ss=some out ∧
+        ss.length≤addProofCost n (p.length+q.length) (reduce (p++q)).length ∧
+        (addResult start a b p q).Proved out n (reduce (p++q)) := by
+  exact allocated_sum_target le (fits_reduce (fits_append hp hq))
+    (fun key => polynomial_word_reduce key (p++q)) ap bp ea eb
 
 end PvsNP.CNF.ResolutionProof

@@ -75,6 +75,31 @@ theorem polynomial_compare_cost_mono {L a b c d : Nat} (ha : a≤c) (hb : b≤d)
   unfold polynomialCompareCost
   omega
 
+/-- A coefficient-word equality for every representative-key map
+suffices to discharge the actual registry comparison. This remains
+a syntactic parity comparison, not a free semantic-equivalence rule. -/
+theorem allocated_aligned_comparison {db : Formula} {L start u v : Nat}
+    {ms xs ys : List MonomialPlan} {p q : Poly}
+    (valid : ∀ m∈ms,m.Valid db L) (lx : ∀ m∈xs,m∈ms) (ly : ∀ m∈ys,m∈ms)
+    (fit : ∀ m∈ms,m.output<start)
+    (lb : BlockRows db true u (monomialOutputs xs))
+    (rb : BlockRows db true v (monomialOutputs ys))
+    (hx : RowAlignment p xs) (hy : RowAlignment q ys)
+    (same : ∀ key : Bits→Nat,normalizeFactors true (polynomialWord key q)=
+      normalizeFactors true (polynomialWord key p)) :
+    ∃ gs : List PvsNP.CircuitCNF.Gate,WellFormed start gs ∧
+      gs.length≤wordGateBound p.length+wordGateBound q.length ∧
+      EqProof (db++constraints start gs)
+        (blockOutput u (monomialOutputs xs)) (blockOutput v (monomialOutputs ys))
+        (polynomialCompareCost L p.length q.length) := by
+  have eq : normalizeFactors true (registryWord ms xs)=normalizeFactors true (registryWord ms ys) := by
+    rw [aligned_word lx hx,aligned_word ly hy,same]
+  obtain ⟨gs,wf,len,proof⟩ := allocate_registry_comparison valid lx ly fit lb rb eq
+  have l := aligned_length hx
+  have r := aligned_length hy
+  exact ⟨gs,wf,Nat.le_trans len (Nat.add_le_add (word_gate_bound_mono l) (word_gate_bound_mono r)),
+    eq_proof_weaken proof (polynomial_compare_cost_mono l r)⟩
+
 /-- The unreduced and reduced explicit polynomial rows have equal
 output wires by an actual numbered proof, once the given original
 row and monomial blocks are covered. No canonical representative
@@ -96,12 +121,8 @@ theorem allocated_reduce_comparison {db : Formula} {L start u v : Nat}
       EqProof (db++constraints start gs)
         (blockOutput u (monomialOutputs xs)) (blockOutput v (monomialOutputs ys))
         (polynomialCompareCost L p.length (reduce p).length) := by
-  obtain ⟨gs,wf,len,eq⟩ := allocate_registry_comparison valid lx ly fit lb rb
-    (aligned_reduce_words lx ly hx hy)
-  have l := aligned_length hx
-  have r := aligned_length hy
-  exact ⟨gs,wf,Nat.le_trans len (Nat.add_le_add (word_gate_bound_mono l) (word_gate_bound_mono r)),
-    eq_proof_weaken eq (polynomial_compare_cost_mono l r)⟩
+  exact allocated_aligned_comparison valid lx ly fit lb rb hx hy
+    (fun key => polynomial_word_reduce key p)
 
 /-- Explicit addition followed by the real reduce implementation:
 the source is the XOR block of the concatenated odd terms of both

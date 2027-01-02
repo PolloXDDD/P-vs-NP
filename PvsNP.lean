@@ -567,3 +567,6 @@ import PvsNP.ResolutionVariableRawProduct
 import PvsNP.ResolutionRowReductionZero
 import PvsNP.ResolutionVariableMultiplyStep
 import PvsNP.ResolutionComplementWord
+import PvsNP.ResolutionComplementMultiplyStep
+import PvsNP.ResolutionDerivedReplay
+import PvsNP.ResolutionPolynomialFinal
