@@ -621,3 +621,7 @@ import PvsNP.BooleanPCResolutionWidth
 import PvsNP.BooleanPCERTradeoff
 import PvsNP.BooleanPCCircuitSubstitution
 import PvsNP.BooleanPCAdditiveER
+
+import PvsNP.BooleanPCChronologicalMultiply
+import PvsNP.BooleanPCSemanticReplay
+import PvsNP.BooleanPCSemanticDensity
