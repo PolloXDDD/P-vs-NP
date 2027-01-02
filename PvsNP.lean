@@ -627,3 +627,9 @@ import PvsNP.BooleanPCSemanticReplay
 import PvsNP.BooleanPCSemanticDensity
 
 import PvsNP.BooleanPCWireSparsity
+
+import PvsNP.ResolutionWidthTransport
+import PvsNP.ResolutionLocalSplit
+import PvsNP.ResolutionGuardedAccumulators
+import PvsNP.ResolutionSharedStrip
+import PvsNP.ResolutionSharedJoin
