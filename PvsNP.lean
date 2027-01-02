@@ -611,3 +611,8 @@ import PvsNP.BooleanPCSubstitution
 import PvsNP.BooleanPCExtensionElimination
 import PvsNP.BooleanPCWireDegrees
 import PvsNP.BooleanPCExtensionDegreeBarrier
+
+import PvsNP.BooleanPCGatePullback
+import PvsNP.BooleanPCNonlinearCount
+import PvsNP.BooleanPCNonlinearDepth
+import PvsNP.BooleanPCWireCountExact
