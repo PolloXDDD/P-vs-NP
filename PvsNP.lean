@@ -588,3 +588,11 @@ import PvsNP.ResolutionCostPolynomial
 import PvsNP.ResolutionExplicitSimulation
 import PvsNP.ExtendedPCReverse
 import PvsNP.ExtendedProofEquivalence
+
+import PvsNP.ExtendedTracePadding
+import PvsNP.ExtendedTraceLayout
+import PvsNP.ExtendedTraceEncode
+import PvsNP.ExtendedTraceSize
+import PvsNP.ExtendedTraceBuild
+import PvsNP.ExtendedTraceMachine
+import PvsNP.ExtendedTraceComplexity

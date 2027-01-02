@@ -1,5 +1,7 @@
 # Polynomial-size equivalence of the actual encoded extended proof systems
 
+**Follow-up:** the [actual polynomial-transition verifier and conditional complexity-class implication](EXTENDED_TRACE_MACHINE.md) are now formalized.
+
 The [complete reverse replay](RESOLUTION_FULL_REPLAY.md) constructed
 an actual numbered resolution refutation of the declared extension.
 It still charged the intermediate source clause expansions. This
