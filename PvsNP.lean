@@ -561,3 +561,9 @@ import PvsNP.ResolutionDistributiveChain
 import PvsNP.ResolutionDistributiveAllocation
 import PvsNP.ResolutionDistributiveFactors
 import PvsNP.ResolutionMonomialAppend
+import PvsNP.ResolutionVariableSupport
+import PvsNP.ResolutionVariableFactorAllocation
+import PvsNP.ResolutionVariableRawProduct
+import PvsNP.ResolutionRowReductionZero
+import PvsNP.ResolutionVariableMultiplyStep
+import PvsNP.ResolutionComplementWord
