@@ -570,3 +570,6 @@ import PvsNP.ResolutionComplementWord
 import PvsNP.ResolutionComplementMultiplyStep
 import PvsNP.ResolutionDerivedReplay
 import PvsNP.ResolutionPolynomialFinal
+
+import PvsNP.ResolutionClauseInput
+import PvsNP.ResolutionVariableEquality
