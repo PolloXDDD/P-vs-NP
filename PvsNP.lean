@@ -625,3 +625,5 @@ import PvsNP.BooleanPCAdditiveER
 import PvsNP.BooleanPCChronologicalMultiply
 import PvsNP.BooleanPCSemanticReplay
 import PvsNP.BooleanPCSemanticDensity
+
+import PvsNP.BooleanPCWireSparsity
