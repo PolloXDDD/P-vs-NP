@@ -581,3 +581,10 @@ import PvsNP.ResolutionLiteralEquality
 import PvsNP.ResolutionClauseRow
 import PvsNP.ResolutionFullReplay
 import PvsNP.ResolutionClauseSize
+
+import PvsNP.ResolutionUniformReplay
+import PvsNP.ResolutionUniformCode
+import PvsNP.ResolutionCostPolynomial
+import PvsNP.ResolutionExplicitSimulation
+import PvsNP.ExtendedPCReverse
+import PvsNP.ExtendedProofEquivalence

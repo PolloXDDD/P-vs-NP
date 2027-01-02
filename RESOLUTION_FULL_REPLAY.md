@@ -1,5 +1,7 @@
 # Complete numbered replay from polynomial calculus to extended resolution
 
+**Follow-up:** the [uniform encoded size and equivalence theorem](EXTENDED_PROOF_EQUIVALENCE.md) now closes the intermediate clause-expansion and encoded-size gaps described in this historical stage.
+
 The [preceding input work](RESOLUTION_CLAUSE_INPUT.md) proved the
 zero output of an actual clause-falsity circuit and arbitrary
 variable multiplication equality. This round completes the input
